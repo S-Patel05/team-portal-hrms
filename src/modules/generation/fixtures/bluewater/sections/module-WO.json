@@ -1,0 +1,340 @@
+{
+  "sectionKey": "module:WO",
+  "classification": "build",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Work orders replace the Google Sheet job tracker. The operations manager creates and assigns jobs, the owner and the operations manager see every open job and who is checked in, owners are kept informed by email, and extra work follows the approval limits Bluewater confirmed.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Permissions",
+      "columns": [
+        "Action",
+        "Owner",
+        "Operations manager",
+        "Office admin",
+        "Yacht manager",
+        "Field technician"
+      ],
+      "rows": [
+        [
+          "Create and assign jobs",
+          "Yes",
+          "Yes",
+          "",
+          "",
+          ""
+        ],
+        [
+          "See all open jobs",
+          "Yes",
+          "Yes",
+          "Yes",
+          "",
+          ""
+        ],
+        [
+          "Approve extra work up to $1,000",
+          "",
+          "",
+          "",
+          "Own vessels",
+          ""
+        ],
+        [
+          "Record owner's written approval",
+          "Yes",
+          "Yes",
+          "",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "WO-R1",
+      "kind": "functional",
+      "title": "Create a job",
+      "statement": "When the operations manager records a new request, the system shall create a job with a job number, vessel, work requested and date in, in status New.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E003",
+        "quote": "I write every job into our Google Sheet ... then I text the techs where to go.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "These are the statuses Bluewater already uses.",
+      "localId": "WO-R2",
+      "kind": "business_rule",
+      "title": "Job statuses",
+      "statement": "The system shall give every job exactly one of the statuses New, Scheduled, In progress, Waiting parts, Waiting approval or Done.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E023",
+        "quote": "Status values we use: New, Scheduled, In progress, Waiting parts, Waiting approval, Done.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "WO-R3",
+      "kind": "functional",
+      "title": "Assign technicians",
+      "statement": "When the operations manager schedules a job, the system shall let him assign one or more technicians and a date and show the job in each technician's list.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E026",
+        "quote": "",
+        "note": "The tracker shows jobs worked by two technicians."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "So the owner can quickly see what is open without calling around.",
+      "localId": "WO-R4",
+      "kind": "functional",
+      "title": "Open jobs board",
+      "statement": "The system shall show the owner and the operations manager all jobs that are not Done, grouped by status, with the technicians currently checked in to each job.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E019",
+        "quote": "I want to know where every tech is during the day and which jobs are open, without calling around.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "WO-R5",
+      "kind": "business_rule",
+      "title": "Yacht manager approval limit",
+      "statement": "When extra work of $1,000 or less is requested on a managed vessel, the system shall let that vessel's yacht manager approve it.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A001",
+        "quote": "Yacht managers can approve extra work up to $1,000 per job.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "WO-R6",
+      "kind": "business_rule",
+      "title": "Owner approval above the limit",
+      "statement": "If extra work of more than $1,000 is requested, then the system shall keep the job in Waiting approval until the owner's written approval is recorded on the job.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A001",
+        "quote": "Above $1,000 the owner has to approve in writing, and an email reply is fine.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Owners do not want another login.",
+      "localId": "WO-R7",
+      "kind": "functional",
+      "title": "Start and finish emails to owners",
+      "statement": "When a job moves to In progress and when it moves to Done, the system shall email the vessel's owner the job summary with the before photos (start) or the after photos (finish).",
+      "priority": "must",
+      "classification": "automate",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A003",
+        "quote": "Send them an email with photos when the job starts and when it is finished.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "WO-R8",
+      "kind": "permission",
+      "title": "Yacht managers see their boats' jobs",
+      "statement": "The system shall show a yacht manager every job on the vessels assigned to them and no other jobs.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A005",
+        "quote": "the three yacht managers should log in and see all jobs on the boats they manage.",
+        "note": ""
+      }
+    }
+  ],
+  "stories": [
+    {
+      "anchor": "",
+      "localId": "WO-S1",
+      "title": "Create and assign a job",
+      "asA": "operations manager",
+      "iWant": "to turn a call or message into a scheduled job with technicians",
+      "soThat": "nobody re-types it and technicians see it on their phones",
+      "priority": "must",
+      "classification": "build",
+      "satisfies": [
+        "WO-R1",
+        "WO-R2",
+        "WO-R3"
+      ],
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E003",
+        "quote": "",
+        "note": "Replaces the Google Sheet entry and the text to technicians."
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "Lady Mae's owner reports a generator that will not start",
+          "when": "Luis creates a job for Lady Mae, assigns Andre for tomorrow and saves",
+          "then": "the job is Scheduled, has the next job number and appears in Andre's list"
+        },
+        {
+          "kind": "negative",
+          "given": "the caller's vessel is not in the registry",
+          "when": "Luis tries to save a job without a vessel",
+          "then": "the job is not saved and Luis is offered to add the vessel first"
+        },
+        {
+          "kind": "boundary",
+          "given": "a detail job needs two detailers",
+          "when": "Luis assigns Kim and Tasha to the same job",
+          "then": "the job appears in both technicians' lists and each records their own hours"
+        }
+      ]
+    },
+    {
+      "anchor": "",
+      "localId": "WO-S2",
+      "title": "Approve extra work",
+      "asA": "yacht manager",
+      "iWant": "to approve extra work on a boat I manage within my limit",
+      "soThat": "technicians can continue without waiting for the owner",
+      "priority": "must",
+      "classification": "build",
+      "satisfies": [
+        "WO-R5",
+        "WO-R6"
+      ],
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A001",
+        "quote": "Yacht managers can approve extra work up to $1,000 per job.",
+        "note": ""
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "a technician requests extra work of $800 on Sea Clarity",
+          "when": "Sea Clarity's yacht manager approves it",
+          "then": "the job leaves Waiting approval and the approval is recorded with her name and time"
+        },
+        {
+          "kind": "boundary",
+          "given": "a technician requests extra work of exactly $1,000",
+          "when": "the yacht manager approves it",
+          "then": "the approval is accepted without the owner"
+        },
+        {
+          "kind": "negative",
+          "given": "a technician requests extra work of $1,200",
+          "when": "the yacht manager tries to approve it",
+          "then": "the job stays in Waiting approval and shows that the owner's written approval is required"
+        }
+      ]
+    },
+    {
+      "anchor": "",
+      "localId": "WO-S3",
+      "title": "Owner hears about the work",
+      "asA": "yacht owner",
+      "iWant": "an email with photos when work on my boat starts and when it is finished",
+      "soThat": "I know what is happening without calling",
+      "priority": "must",
+      "classification": "automate",
+      "satisfies": [
+        "WO-R7"
+      ],
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A003",
+        "quote": "Owners do not want another login.",
+        "note": ""
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "a job on Blue Note has two before photos",
+          "when": "the technician checks in and the job moves to In progress",
+          "then": "Blue Note's owner receives an email with the job summary and both before photos"
+        },
+        {
+          "kind": "negative",
+          "given": "the owner of Halcyon has no email address on file",
+          "when": "the job moves to In progress",
+          "then": "no email is sent and the job shows Luis a warning that the owner has no email address"
+        }
+      ]
+    }
+  ],
+  "nfrs": [],
+  "useCases": [
+    {
+      "anchor": "",
+      "name": "Extra work approval",
+      "actors": "Field technician (Andre), Yacht manager, Operations manager (Luis)",
+      "steps": [
+        "Field technician: records the extra work and the amount on the job sheet",
+        "System: moves the job to Waiting approval and notifies the approver",
+        "Yacht manager: approves if the amount is $1,000 or less",
+        "Operations manager: records the owner's written approval if the amount is more than $1,000",
+        "System: returns the job to In progress and notifies the technician"
+      ]
+    }
+  ],
+  "edgeCases": [
+    "Job saved without a vessel: rejected with \"Choose or add a vessel\"; nothing is saved.",
+    "Two people change a job's status at the same time: the second change is rejected with \"This job was updated\"; the first status stays.",
+    "Technician opens a job not assigned to them: rejected with \"Not assigned to you\"; nothing is shown."
+  ],
+  "acceptance": {
+    "milestone": "1",
+    "conditions": [
+      "Luis runs every job for 5 working days on the board with no Google Sheet entries.",
+      "10 out of 10 test approvals follow the $1,000 limit.",
+      "Start and finish emails are delivered for 95% or more of test jobs with an owner email on file."
+    ]
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

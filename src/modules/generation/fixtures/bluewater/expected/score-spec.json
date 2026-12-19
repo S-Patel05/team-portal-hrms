@@ -1,0 +1,684 @@
+{
+  "stage": "spec",
+  "overall": 10,
+  "worstArea": "QBO",
+  "areas": [
+    {
+      "area": "general",
+      "ambiguity": 15,
+      "band": "ready",
+      "rows": [
+        {
+          "metric": "open_questions",
+          "label": "Open questions",
+          "inputs": {
+            "blocking": 0,
+            "nonBlocking": 0
+          },
+          "penalty": 0,
+          "weight": 0.25,
+          "contribution": 0,
+          "formula": "min(1, (3 x blocking + non-blocking without a default) / 6)"
+        },
+        {
+          "metric": "conflicts",
+          "label": "Unresolved conflicts",
+          "inputs": {
+            "conflicts": 2
+          },
+          "penalty": 1,
+          "weight": 0.1,
+          "contribution": 15.4,
+          "formula": "min(1, conflicts / 2)"
+        },
+        {
+          "metric": "nfr_measurable",
+          "label": "Measurable NFRs",
+          "inputs": {
+            "unmeasurable": 0,
+            "nfrs": 1
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "NFRs missing metric, numeric threshold, condition or method / NFRs"
+        },
+        {
+          "metric": "undefined_terms",
+          "label": "Undefined terms",
+          "inputs": {
+            "undefinedTerms": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, undefined terms / 5)"
+        },
+        {
+          "metric": "vague_wording",
+          "label": "Vague wording",
+          "inputs": {
+            "hits": 0,
+            "words": 2267
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "min(1, weak-word hits per 1,000 words / 10)"
+        },
+        {
+          "metric": "traceability",
+          "label": "Traceability",
+          "inputs": {
+            "untraced": 0,
+            "items": 9
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "untraced items / items (no verified evidence, or story satisfying no requirement)"
+        }
+      ]
+    },
+    {
+      "area": "nfr",
+      "ambiguity": 10,
+      "band": "ready",
+      "rows": [
+        {
+          "metric": "open_questions",
+          "label": "Open questions",
+          "inputs": {
+            "blocking": 0,
+            "nonBlocking": 0
+          },
+          "penalty": 0,
+          "weight": 0.25,
+          "contribution": 0,
+          "formula": "min(1, (3 x blocking + non-blocking without a default) / 6)"
+        },
+        {
+          "metric": "conflicts",
+          "label": "Unresolved conflicts",
+          "inputs": {
+            "conflicts": 1
+          },
+          "penalty": 0.5,
+          "weight": 0.1,
+          "contribution": 7.7,
+          "formula": "min(1, conflicts / 2)"
+        },
+        {
+          "metric": "nfr_measurable",
+          "label": "Measurable NFRs",
+          "inputs": {
+            "unmeasurable": 0,
+            "nfrs": 7
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "NFRs missing metric, numeric threshold, condition or method / NFRs"
+        },
+        {
+          "metric": "undefined_terms",
+          "label": "Undefined terms",
+          "inputs": {
+            "undefinedTerms": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, undefined terms / 5)"
+        },
+        {
+          "metric": "vague_wording",
+          "label": "Vague wording",
+          "inputs": {
+            "hits": 1,
+            "words": 347
+          },
+          "penalty": 0.28800000000000003,
+          "weight": 0.05,
+          "contribution": 2.2,
+          "formula": "min(1, weak-word hits per 1,000 words / 10)"
+        },
+        {
+          "metric": "traceability",
+          "label": "Traceability",
+          "inputs": {
+            "untraced": 0,
+            "items": 7
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "untraced items / items (no verified evidence, or story satisfying no requirement)"
+        }
+      ]
+    },
+    {
+      "area": "QBO",
+      "ambiguity": 16,
+      "band": "needs_answers",
+      "rows": [
+        {
+          "metric": "open_questions",
+          "label": "Open questions",
+          "inputs": {
+            "blocking": 0,
+            "nonBlocking": 1
+          },
+          "penalty": 0.16699999999999998,
+          "weight": 0.25,
+          "contribution": 5.2,
+          "formula": "min(1, (3 x blocking + non-blocking without a default) / 6)"
+        },
+        {
+          "metric": "conflicts",
+          "label": "Unresolved conflicts",
+          "inputs": {
+            "conflicts": 1
+          },
+          "penalty": 0.5,
+          "weight": 0.1,
+          "contribution": 6.3,
+          "formula": "min(1, conflicts / 2)"
+        },
+        {
+          "metric": "ac_coverage",
+          "label": "Acceptance-criteria coverage",
+          "inputs": {
+            "uncovered": 0,
+            "stories": 1
+          },
+          "penalty": 0,
+          "weight": 0.15,
+          "contribution": 0,
+          "formula": "stories missing a happy or negative criterion (or a boundary one where limits are mentioned) / stories"
+        },
+        {
+          "metric": "undefined_terms",
+          "label": "Undefined terms",
+          "inputs": {
+            "undefinedTerms": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, undefined terms / 5)"
+        },
+        {
+          "metric": "vague_wording",
+          "label": "Vague wording",
+          "inputs": {
+            "hits": 0,
+            "words": 488
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "min(1, weak-word hits per 1,000 words / 10)"
+        },
+        {
+          "metric": "traceability",
+          "label": "Traceability",
+          "inputs": {
+            "untraced": 0,
+            "items": 6
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "untraced items / items (no verified evidence, or story satisfying no requirement)"
+        },
+        {
+          "metric": "blind_reader",
+          "label": "Blind-reader guesses",
+          "inputs": {
+            "blocking": 0,
+            "major": 2
+          },
+          "penalty": 0.33299999999999996,
+          "weight": 0.1,
+          "contribution": 4.2,
+          "formula": "min(1, (2 x blocking + major) / 6) over unresolved findings"
+        }
+      ]
+    },
+    {
+      "area": "REM",
+      "ambiguity": 7,
+      "band": "ready",
+      "rows": [
+        {
+          "metric": "open_questions",
+          "label": "Open questions",
+          "inputs": {
+            "blocking": 0,
+            "nonBlocking": 1
+          },
+          "penalty": 0.16699999999999998,
+          "weight": 0.25,
+          "contribution": 5.2,
+          "formula": "min(1, (3 x blocking + non-blocking without a default) / 6)"
+        },
+        {
+          "metric": "conflicts",
+          "label": "Unresolved conflicts",
+          "inputs": {
+            "conflicts": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, conflicts / 2)"
+        },
+        {
+          "metric": "ac_coverage",
+          "label": "Acceptance-criteria coverage",
+          "inputs": {
+            "uncovered": 0,
+            "stories": 1
+          },
+          "penalty": 0,
+          "weight": 0.15,
+          "contribution": 0,
+          "formula": "stories missing a happy or negative criterion (or a boundary one where limits are mentioned) / stories"
+        },
+        {
+          "metric": "undefined_terms",
+          "label": "Undefined terms",
+          "inputs": {
+            "undefinedTerms": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, undefined terms / 5)"
+        },
+        {
+          "metric": "vague_wording",
+          "label": "Vague wording",
+          "inputs": {
+            "hits": 0,
+            "words": 520
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "min(1, weak-word hits per 1,000 words / 10)"
+        },
+        {
+          "metric": "traceability",
+          "label": "Traceability",
+          "inputs": {
+            "untraced": 0,
+            "items": 6
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "untraced items / items (no verified evidence, or story satisfying no requirement)"
+        },
+        {
+          "metric": "blind_reader",
+          "label": "Blind-reader guesses",
+          "inputs": {
+            "blocking": 0,
+            "major": 1
+          },
+          "penalty": 0.16699999999999998,
+          "weight": 0.1,
+          "contribution": 2.1,
+          "formula": "min(1, (2 x blocking + major) / 6) over unresolved findings"
+        }
+      ]
+    },
+    {
+      "area": "scope",
+      "ambiguity": 15,
+      "band": "ready",
+      "rows": [
+        {
+          "metric": "open_questions",
+          "label": "Open questions",
+          "inputs": {
+            "blocking": 0,
+            "nonBlocking": 0
+          },
+          "penalty": 0,
+          "weight": 0.25,
+          "contribution": 0,
+          "formula": "min(1, (3 x blocking + non-blocking without a default) / 6)"
+        },
+        {
+          "metric": "conflicts",
+          "label": "Unresolved conflicts",
+          "inputs": {
+            "conflicts": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, conflicts / 2)"
+        },
+        {
+          "metric": "undefined_terms",
+          "label": "Undefined terms",
+          "inputs": {
+            "undefinedTerms": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, undefined terms / 5)"
+        },
+        {
+          "metric": "assumptions",
+          "label": "Unacknowledged assumptions",
+          "inputs": {
+            "unacknowledged": 3,
+            "assumptions": 3
+          },
+          "penalty": 1,
+          "weight": 0.1,
+          "contribution": 15.4,
+          "formula": "unacknowledged assumptions / assumptions"
+        },
+        {
+          "metric": "vague_wording",
+          "label": "Vague wording",
+          "inputs": {
+            "hits": 0,
+            "words": 860
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "min(1, weak-word hits per 1,000 words / 10)"
+        },
+        {
+          "metric": "traceability",
+          "label": "Traceability",
+          "inputs": {
+            "untraced": 0,
+            "items": 3
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "untraced items / items (no verified evidence, or story satisfying no requirement)"
+        }
+      ]
+    },
+    {
+      "area": "TECH",
+      "ambiguity": 2,
+      "band": "ready",
+      "rows": [
+        {
+          "metric": "open_questions",
+          "label": "Open questions",
+          "inputs": {
+            "blocking": 0,
+            "nonBlocking": 0
+          },
+          "penalty": 0,
+          "weight": 0.25,
+          "contribution": 0,
+          "formula": "min(1, (3 x blocking + non-blocking without a default) / 6)"
+        },
+        {
+          "metric": "conflicts",
+          "label": "Unresolved conflicts",
+          "inputs": {
+            "conflicts": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, conflicts / 2)"
+        },
+        {
+          "metric": "ac_coverage",
+          "label": "Acceptance-criteria coverage",
+          "inputs": {
+            "uncovered": 0,
+            "stories": 2
+          },
+          "penalty": 0,
+          "weight": 0.15,
+          "contribution": 0,
+          "formula": "stories missing a happy or negative criterion (or a boundary one where limits are mentioned) / stories"
+        },
+        {
+          "metric": "undefined_terms",
+          "label": "Undefined terms",
+          "inputs": {
+            "undefinedTerms": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, undefined terms / 5)"
+        },
+        {
+          "metric": "vague_wording",
+          "label": "Vague wording",
+          "inputs": {
+            "hits": 0,
+            "words": 854
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "min(1, weak-word hits per 1,000 words / 10)"
+        },
+        {
+          "metric": "traceability",
+          "label": "Traceability",
+          "inputs": {
+            "untraced": 0,
+            "items": 9
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "untraced items / items (no verified evidence, or story satisfying no requirement)"
+        },
+        {
+          "metric": "blind_reader",
+          "label": "Blind-reader guesses",
+          "inputs": {
+            "blocking": 0,
+            "major": 1
+          },
+          "penalty": 0.16699999999999998,
+          "weight": 0.1,
+          "contribution": 2.1,
+          "formula": "min(1, (2 x blocking + major) / 6) over unresolved findings"
+        }
+      ]
+    },
+    {
+      "area": "VES",
+      "ambiguity": 2,
+      "band": "ready",
+      "rows": [
+        {
+          "metric": "open_questions",
+          "label": "Open questions",
+          "inputs": {
+            "blocking": 0,
+            "nonBlocking": 0
+          },
+          "penalty": 0,
+          "weight": 0.25,
+          "contribution": 0,
+          "formula": "min(1, (3 x blocking + non-blocking without a default) / 6)"
+        },
+        {
+          "metric": "conflicts",
+          "label": "Unresolved conflicts",
+          "inputs": {
+            "conflicts": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, conflicts / 2)"
+        },
+        {
+          "metric": "ac_coverage",
+          "label": "Acceptance-criteria coverage",
+          "inputs": {
+            "uncovered": 0,
+            "stories": 2
+          },
+          "penalty": 0,
+          "weight": 0.15,
+          "contribution": 0,
+          "formula": "stories missing a happy or negative criterion (or a boundary one where limits are mentioned) / stories"
+        },
+        {
+          "metric": "undefined_terms",
+          "label": "Undefined terms",
+          "inputs": {
+            "undefinedTerms": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, undefined terms / 5)"
+        },
+        {
+          "metric": "vague_wording",
+          "label": "Vague wording",
+          "inputs": {
+            "hits": 0,
+            "words": 646
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "min(1, weak-word hits per 1,000 words / 10)"
+        },
+        {
+          "metric": "traceability",
+          "label": "Traceability",
+          "inputs": {
+            "untraced": 0,
+            "items": 6
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "untraced items / items (no verified evidence, or story satisfying no requirement)"
+        },
+        {
+          "metric": "blind_reader",
+          "label": "Blind-reader guesses",
+          "inputs": {
+            "blocking": 0,
+            "major": 1
+          },
+          "penalty": 0.16699999999999998,
+          "weight": 0.1,
+          "contribution": 2.1,
+          "formula": "min(1, (2 x blocking + major) / 6) over unresolved findings"
+        }
+      ]
+    },
+    {
+      "area": "WO",
+      "ambiguity": 13,
+      "band": "ready",
+      "rows": [
+        {
+          "metric": "open_questions",
+          "label": "Open questions",
+          "inputs": {
+            "blocking": 0,
+            "nonBlocking": 0
+          },
+          "penalty": 0,
+          "weight": 0.25,
+          "contribution": 0,
+          "formula": "min(1, (3 x blocking + non-blocking without a default) / 6)"
+        },
+        {
+          "metric": "conflicts",
+          "label": "Unresolved conflicts",
+          "inputs": {
+            "conflicts": 1
+          },
+          "penalty": 0.5,
+          "weight": 0.1,
+          "contribution": 6.3,
+          "formula": "min(1, conflicts / 2)"
+        },
+        {
+          "metric": "ac_coverage",
+          "label": "Acceptance-criteria coverage",
+          "inputs": {
+            "uncovered": 0,
+            "stories": 3
+          },
+          "penalty": 0,
+          "weight": 0.15,
+          "contribution": 0,
+          "formula": "stories missing a happy or negative criterion (or a boundary one where limits are mentioned) / stories"
+        },
+        {
+          "metric": "undefined_terms",
+          "label": "Undefined terms",
+          "inputs": {
+            "undefinedTerms": 0
+          },
+          "penalty": 0,
+          "weight": 0.1,
+          "contribution": 0,
+          "formula": "min(1, undefined terms / 5)"
+        },
+        {
+          "metric": "vague_wording",
+          "label": "Vague wording",
+          "inputs": {
+            "hits": 1,
+            "words": 993
+          },
+          "penalty": 0.10099999999999999,
+          "weight": 0.05,
+          "contribution": 0.6,
+          "formula": "min(1, weak-word hits per 1,000 words / 10)"
+        },
+        {
+          "metric": "traceability",
+          "label": "Traceability",
+          "inputs": {
+            "untraced": 0,
+            "items": 11
+          },
+          "penalty": 0,
+          "weight": 0.05,
+          "contribution": 0,
+          "formula": "untraced items / items (no verified evidence, or story satisfying no requirement)"
+        },
+        {
+          "metric": "blind_reader",
+          "label": "Blind-reader guesses",
+          "inputs": {
+            "blocking": 1,
+            "major": 1
+          },
+          "penalty": 0.5,
+          "weight": 0.1,
+          "contribution": 6.3,
+          "formula": "min(1, (2 x blocking + major) / 6) over unresolved findings"
+        }
+      ]
+    }
+  ],
+  "allAreasWithinThreshold": true
+}

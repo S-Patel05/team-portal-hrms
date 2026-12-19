@@ -1,0 +1,183 @@
+@import "tailwindcss";
+/* The portal's token layer (colours for light and dark, type scale, radius, shadows): generated
+   from src/app/globals.css (and src/app/tokens.css in v3) by build/tokens.ts on every build. */
+@import "./tokens.generated.css";
+
+@source "../components";
+@source "../entrypoints";
+@source "../lib";
+
+/* Geist, self-hosted from the portal (SIL OFL); no network font requests. */
+@font-face {
+  font-family: "Geist";
+  src: url("../../public/fonts/Geist-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-geist: "Geist";
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    caret-color: var(--signal);
+  }
+  ::selection {
+    background: var(--selection);
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  button,
+  [role="tab"],
+  [role="checkbox"] {
+    touch-action: manipulation;
+    user-select: none;
+  }
+  /* Focus: always visible on keyboard use, 2px brand ring with a 2px gap (DESIGN.md §9). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  time,
+  [data-figure],
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-subtle);
+    opacity: 1;
+  }
+  input[type="date"],
+  input[type="time"] {
+    color-scheme: inherit;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 5px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* The clock band: its tint IS the clock state (neutral, working green, break amber). */
+  .kw-band {
+    transition:
+      background-color var(--dur-lift, 200ms) var(--ease-out),
+      border-color var(--dur-lift, 200ms) var(--ease-out);
+  }
+  /* A gentle pulse on the live dot while working; still under reduced motion. */
+  .kw-live {
+    position: relative;
+  }
+  .kw-live::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    opacity: 0;
+    animation: kw-pulse 2.4s var(--ease-out) infinite;
+  }
+  @keyframes kw-pulse {
+    0% {
+      opacity: 0.55;
+      transform: scale(0.6);
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: scale(1.35);
+    }
+  }
+  /* Content arrives once: a 4px rise and fade. */
+  .kw-enter {
+    animation: kw-enter var(--dur-settle, 260ms) var(--ease-out) both;
+  }
+  @keyframes kw-enter {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  .kw-toast {
+    animation: kw-toast 220ms var(--ease-out) both;
+  }
+  @keyframes kw-toast {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+  .kw-skeleton {
+    background: linear-gradient(90deg, var(--slab-2) 0%, var(--wash-2) 50%, var(--slab-2) 100%);
+    background-size: 200% 100%;
+    animation: kw-shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes kw-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-live::after,
+  .kw-skeleton {
+    animation: none;
+  }
+  .kw-enter,
+  .kw-toast {
+    animation-name: kw-fade;
+  }
+  @keyframes kw-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  .kw-band {
+    transition: none;
+  }
+}

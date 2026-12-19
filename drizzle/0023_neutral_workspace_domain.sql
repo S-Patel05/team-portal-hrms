@@ -1,0 +1,1 @@
+ALTER TABLE "company_settings" ALTER COLUMN "workspace_domain" SET DEFAULT 'example.com';

@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "portalUrl": {
+      "title": "Portal address",
+      "description": "Pins the portal this extension connects to, for example https://portal.example.com. People can no longer change it in the extension's settings.",
+      "type": "string"
+    }
+  }
+}

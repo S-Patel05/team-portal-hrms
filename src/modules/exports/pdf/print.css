@@ -1,0 +1,371 @@
+/* =====================================================================
+   the portal document print stylesheet (spec / blueprint / proposal)
+   Engine: renderDocumentPdf() (render/document-pdf.ts): Paged.js 0.4.3
+   evaluated in Chromium, Chrome-native fallback, TOC self-check.
+   Fonts: the shared STATIC print set, injected as base64 @font-face by
+   render/assets.ts (printFontFaceCss) BEFORE this sheet. Roles resolve by
+   weight alone (static instances have no variation axes):
+   Geist 400 / 500 / 600 for every role (design v2: one family with the app).
+   No network: no url() to http.
+   Page size + cover height are written by the template BEFORE this sheet
+   from render/page-size.ts (pageSetupCss; Letter default, A4 option).
+   ===================================================================== */
+
+:root {
+  /* Design v3 "Warm and clear" (DIRECTION-V3 §4): the same light family as the portal.
+     Every value is a v3 light token (src/app/tokens.css); ratios are measured on white (#FFFFFF). */
+  --kw-ink: #241E1A;              /* text, 16.5:1 */
+  --kw-ink-muted: #564E48;        /* secondary text, 8.1:1 */
+  --kw-ink-subtle: #6E665F;       /* captions, 5.6:1 */
+  --kw-signal: #C43E01;           /* brand orange (fills, cover mark), 5.2:1 */
+  --kw-signal-text: #B53700;      /* brand orange as text, 6.0:1 */
+
+  /* print semantics */
+  --doc-ground: #FFFFFF;          /* every page is white, cover included */
+  --doc-panel: #F5F2EE;           /* subtle fill: callouts, table heads (ink 14.8:1 on it) */
+  --doc-panel-deep: #E5E1DC;      /* one step down, for nested emphasis */
+  --doc-rule: #D4CEC8;            /* hairlines on white (border-strong: still visible after printing) */
+  --doc-rule-strong: #241E1A;     /* section rules, table top/bottom */
+  --doc-text: #241E1A;
+  --doc-muted: #564E48;           /* 8.1:1 on white, 7.3:1 on the panel */
+  --doc-accent-text: #B53700;     /* the only accent allowed as text */
+  --doc-leader: #A39A92;          /* dotted TOC leaders, tag outlines (non-text) */
+
+  /* One family, as in the app: Geist for every role (Bricolage stays loaded for older kits but is unused). */
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  /* type scale (pt, print). Ratio ~1.25 for text roles, display jumps. */
+  --fs-meta: 7.5pt;
+  --fs-small: 8.5pt;
+  --fs-body: 10pt;
+  --fs-lead: 12.5pt;
+  --fs-h3: 11pt;
+  --fs-h2: 15pt;
+  --fs-h1: 22pt;
+  --fs-cover: 34pt;
+}
+
+/* ------------------------------------------------------------- pages */
+
+@page {
+  margin: 24mm 20mm 22mm 20mm;
+  @top-left {
+    content: string(doc-title);
+    font-family: var(--font-text); font-size: 7.5pt; color: #564E48;
+    vertical-align: bottom; padding-bottom: 5mm;
+  }
+  @top-right {
+    content: string(chapter);
+    font-family: var(--font-text); font-size: 7.5pt; color: #564E48;
+    vertical-align: bottom; padding-bottom: 5mm;
+  }
+  @bottom-left {
+    content: string(doc-control);
+    font-family: var(--font-text); font-size: 7pt; color: #564E48;
+    vertical-align: top; padding-top: 5mm;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: var(--font-text); font-size: 7pt; color: #241E1A;
+    font-variant-numeric: tabular-nums;
+    vertical-align: top; padding-top: 5mm;
+  }
+}
+
+@page cover {
+  margin: 0;
+  background: #FFFFFF;
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+@page cover-light {
+  margin: 0;
+  background: #FFFFFF;
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+/* Legal pages: same frame, header names the legal kit version instead of the chapter */
+@page legal {
+  @top-right {
+    content: string(legal-kit);
+    font-family: var(--font-text); font-size: 7.5pt; color: #564E48;
+    vertical-align: bottom; padding-bottom: 5mm;
+  }
+}
+
+/* ------------------------------------------------------------- base */
+
+html { color: var(--doc-text); background: var(--doc-ground); }
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  font-feature-settings: "kern", "liga";
+  font-variant-numeric: lining-nums;
+  hyphens: manual;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  orphans: 3; widows: 3;
+}
+.doc-title-source { string-set: doc-title content(text); display: none; }
+.doc-control-source { string-set: doc-control content(text); display: none; }
+.legal-kit-source { string-set: legal-kit content(text); display: none; }
+
+p { margin: 0 0 0.75em; max-width: 72ch; }
+strong { font-weight: 600; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
+::selection { background: #FFECE0; color: #241E1A; }
+
+/* ------------------------------------------------------------- headings */
+
+h1, h2, h3, h4 { break-after: avoid; text-wrap: balance; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 14pt;
+  padding-top: 0;
+  string-set: chapter content(text);
+  break-before: page;
+}
+h1 .sec-no { font-variant-numeric: tabular-nums; color: var(--doc-muted); font-weight: 500; }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 20pt 0 8pt;
+}
+h2 .sec-no, h3 .sec-no { font-variant-numeric: tabular-nums; color: var(--doc-muted); font-weight: 500; }
+h3 {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  margin: 14pt 0 5pt;
+}
+.lead { font-size: var(--fs-lead); line-height: 1.45; max-width: 60ch; margin-bottom: 14pt; }
+.muted { color: var(--doc-muted); }
+.meta { font-size: var(--fs-meta); color: var(--doc-muted); letter-spacing: 0.01em; }
+
+/* ------------------------------------------------------------- cover (light) */
+
+.cover {
+  page: cover;
+  /* height: one full page, written per page size by pageSetupCss() (279.4mm Letter, 297mm A4) */
+  box-sizing: border-box;
+  padding: 22mm 20mm 20mm;
+  color: var(--doc-text);
+  background: var(--doc-ground);
+  display: flex; flex-direction: column;
+  break-after: page;
+  /* a 3mm brand band across the top edge: the one orange on the page */
+  border-top: 3mm solid var(--kw-signal);
+}
+.cover .logo { height: 9mm; width: auto; align-self: flex-start; }
+.cover .cover-body { margin-top: auto; }
+.cover .doc-type { font-size: 10.5pt; font-weight: 500; color: var(--doc-accent-text); margin: 0 0 5mm; }
+/* The cover title is a paragraph, not a heading: every h1-h6 becomes a PDF bookmark (PDF-PIPELINE §10). */
+.cover .cover-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-cover); line-height: 1.08; letter-spacing: -0.02em;
+  font-weight: 600; text-wrap: balance;
+  color: var(--doc-text); margin: 0 0 6mm; max-width: 22ch;
+}
+.cover .cover-sub { font-size: 13pt; line-height: 1.45; color: var(--doc-muted); max-width: 48ch; margin: 0 0 14mm; }
+.cover .node { display: none; }
+.cover dl.cover-facts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 8mm; margin: 0;
+  border-top: 1pt solid var(--doc-rule-strong); padding-top: 5mm;
+}
+.cover dl.cover-facts dt { font-size: 7.5pt; font-weight: 500; color: var(--doc-muted); margin: 0 0 1.5mm; }
+.cover dl.cover-facts dd { margin: 0; font-size: 9.5pt; font-weight: 500; color: var(--doc-text); font-variant-numeric: tabular-nums; }
+.cover .cover-foot { margin-top: 12mm; font-size: 7.5pt; color: var(--doc-muted); display: flex; justify-content: space-between; }
+/* v1 name for the same light cover */
+.cover-light { page: cover-light; }
+
+/* ------------------------------------------------------------- front matter */
+
+.front { break-before: page; }
+.front h1 { break-before: auto; }
+table.control { width: 100%; border-collapse: collapse; margin: 0 0 16pt; font-size: 9pt; }
+table.control th, table.control td { text-align: left; vertical-align: top; padding: 4.5pt 6pt 4.5pt 0; border-bottom: 0.5pt solid var(--doc-rule); }
+table.control th { width: 34%; font-weight: 500; color: var(--doc-muted); }
+table.control td { font-variant-numeric: tabular-nums; }
+table.control tr:first-child th, table.control tr:first-child td { border-top: 1pt solid var(--doc-rule-strong); }
+.hash { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; word-break: break-all; }
+
+/* TOC */
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc li { display: flex; align-items: baseline; gap: 2mm; padding: 2.2pt 0; font-size: 9.5pt; }
+nav.toc li.l1 { font-weight: 600; margin-top: 5pt; }
+nav.toc li.l2 { padding-left: 7mm; color: var(--doc-text); }
+nav.toc li a { text-decoration: none; flex: 0 1 auto; }
+nav.toc li .leader { flex: 1 1 auto; border-bottom: 0.5pt dotted #A39A92; transform: translateY(-2.5pt); }
+nav.toc li .pg { font-variant-numeric: tabular-nums; min-width: 6mm; text-align: right; }
+nav.toc li .pg::after { content: target-counter(attr(data-href), page); }
+
+/* ------------------------------------------------------------- tables */
+
+table.data { width: 100%; border-collapse: collapse; margin: 6pt 0 14pt; font-size: 8.75pt; line-height: 1.4; }
+table.data caption { caption-side: top; text-align: left; font-size: var(--fs-small); color: var(--doc-muted); padding-bottom: 4pt; }
+table.data thead { display: table-header-group; }
+table.data th { text-align: left; font-weight: 600; background: var(--doc-panel); padding: 5pt 6pt; border-top: 1pt solid var(--doc-rule-strong); border-bottom: 0.5pt solid var(--doc-rule-strong); }
+table.data td { padding: 5pt 6pt; border-bottom: 0.5pt solid var(--doc-rule); vertical-align: top; }
+table.data tr { break-inside: avoid; }
+/* A table never starts with its caption and head alone at a page foot (the Paged.js KeepWithNext handler does the
+   same, and also carries the heading group right before the table). */
+table.data caption, table.data thead { break-after: avoid; }
+table.data tbody tr:first-child, table.data tbody tr:nth-child(2) { break-before: avoid; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data td.key { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 500; }
+table.data tbody tr:last-child td { border-bottom: 1pt solid var(--doc-rule-strong); }
+
+/* comparison matrix: tiers as columns, recommended column marked */
+table.matrix th.tier { text-align: center; }
+table.matrix td.mark { text-align: center; }
+table.matrix th.recommended { background: #FFECE0; color: #241E1A; box-shadow: inset 0 2pt 0 #C43E01; }
+table.matrix th.recommended .rec { display: block; font-weight: 500; font-size: 7.5pt; color: #B53700; margin-top: 1pt; }
+.yes::before { content: ""; display: inline-block; width: 6pt; height: 6pt; background: #241E1A; vertical-align: 0.5pt; }
+.no { color: var(--doc-muted); }
+.later { color: var(--doc-muted); font-style: italic; }
+
+/* ------------------------------------------------------------- callouts (no colored side bars) */
+
+.callout { background: var(--doc-panel); padding: 9pt 11pt; margin: 8pt 0 12pt; break-inside: avoid; border-radius: 1.5pt; }
+.callout .label { font-weight: 600; margin-right: 0.4em; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.warning .label { color: var(--doc-accent-text); }
+.callout.decision { background: #FFFFFF; border: 1pt solid #241E1A; }
+.callout.disclaimer { background: #FFFFFF; border: 0.5pt solid var(--doc-rule); font-size: var(--fs-small); color: var(--doc-muted); }
+
+/* ------------------------------------------------------------- requirement blocks */
+
+.req { break-inside: avoid; border-top: 0.5pt solid var(--doc-rule); padding: 8pt 0 6pt; margin: 0; }
+.req-head { display: flex; align-items: baseline; gap: 6pt; flex-wrap: wrap; margin-bottom: 3pt; }
+.req-key { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.req-title { font-weight: 600; }
+.req-tags { margin-left: auto; display: flex; gap: 4pt; font-size: var(--fs-meta); color: var(--doc-muted); }
+.tag { border: 0.5pt solid #A39A92; border-radius: 1.5pt; padding: 0.5pt 3.5pt; white-space: nowrap; }
+.tag.must { border-color: #241E1A; color: #241E1A; font-weight: 600; }
+.req-statement { margin: 0 0 4pt; }
+.story { margin: 0 0 5pt; }
+.story b { font-weight: 600; }
+.source { font-size: var(--fs-small); color: var(--doc-muted); margin: 2pt 0 4pt; }
+.source q { quotes: "\201C" "\201D"; font-style: italic; }
+
+/* classification scale: 4 steps from smallest change to largest; current step is the accent */
+.kcab { display: inline-flex; align-items: center; gap: 3pt; font-size: var(--fs-meta); color: #241E1A; white-space: nowrap; }
+.kcab i { display: inline-block; width: 4pt; height: 4pt; background: #D4CEC8; }
+.kcab i.on { background: #A39A92; }
+.kcab i.at { background: #241E1A; }
+
+/* acceptance criteria (Given/When/Then) */
+table.ac { width: 100%; border-collapse: collapse; font-size: 8.75pt; margin: 3pt 0 4pt; }
+table.ac th { text-align: left; font-weight: 500; color: var(--doc-muted); font-size: var(--fs-meta); padding: 2pt 6pt 2pt 0; border-bottom: 0.5pt solid var(--doc-rule); }
+table.ac td { padding: 3pt 6pt 3pt 0; vertical-align: top; border-bottom: 0.5pt solid var(--doc-rule); }
+table.ac td.ac-id { white-space: nowrap; font-variant-numeric: tabular-nums; width: 15%; }
+table.ac td.ac-kind { width: 10%; color: var(--doc-muted); }
+table.ac .gwt { font-weight: 600; }
+
+/* NFR */
+dl.nfr { display: grid; grid-template-columns: 22mm 1fr; gap: 1.5pt 6pt; margin: 2pt 0 4pt; font-size: 8.75pt; }
+dl.nfr dt { color: var(--doc-muted); }
+dl.nfr dd { margin: 0; }
+
+/* use case: numbered steps by named role */
+ol.steps { margin: 4pt 0 10pt; padding-left: 7mm; }
+ol.steps li { margin-bottom: 3pt; padding-left: 1mm; }
+ol.steps li::marker { font-variant-numeric: tabular-nums; color: var(--doc-muted); }
+ol.steps .actor { font-weight: 600; }
+
+/* blueprint: one page, letterhead instead of a cover, so no running header */
+@page blueprint {
+  @top-left { content: none; } @top-right { content: none; }
+}
+.bp { page: blueprint; }
+/* (blueprint rules) */
+.bp h1, h1.continue { break-before: auto; }
+.bp h1 { margin-top: 0; }
+.bp-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1pt solid #241E1A; padding-bottom: 8pt; margin-bottom: 12pt; }
+.bp-head img { height: 6mm; width: auto; }
+/* blueprint: four-way recommendation */
+.bp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; }
+.bp-item { break-inside: avoid; border-top: 1pt solid #241E1A; padding-top: 6pt; margin-bottom: 10pt; }
+.bp-item h3 { margin-top: 0; display: flex; align-items: center; gap: 6pt; }
+
+/* ------------------------------------------------------------- signatures */
+
+.signoff { break-inside: avoid; margin-top: 14pt; }
+.sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; }
+.sig { border-top: 1pt solid #241E1A; padding-top: 6pt; position: relative; min-height: 52mm; }
+.sig .party { font-weight: 600; margin-bottom: 8pt; }
+.sig .line { border-bottom: 0.5pt solid #564E48; height: 14mm; display: flex; align-items: flex-end; margin-bottom: 2pt; }
+.sig .line img.signature { max-height: 13mm; max-width: 55mm; }
+.sig .field { font-size: var(--fs-meta); color: var(--doc-muted); margin-bottom: 7pt; }
+.sig .value { font-size: 9.5pt; color: var(--doc-text); min-height: 11pt; border-bottom: 0.5pt solid var(--doc-rule); margin-bottom: 1pt; }
+.sig img.seal { position: absolute; right: 0; top: 18mm; width: 26mm; height: 26mm; opacity: 0.9; }
+.ack { margin-top: 10pt; font-size: var(--fs-small); }
+.ack table { width: 100%; border-collapse: collapse; }
+.ack td, .ack th { text-align: left; padding: 3pt 6pt 3pt 0; border-bottom: 0.5pt solid var(--doc-rule); }
+.ack th { font-weight: 500; color: var(--doc-muted); width: 30%; }
+
+/* ------------------------------------------------------------- legal */
+
+.legal { page: legal; break-before: page; font-size: 8.75pt; line-height: 1.45; columns: 2; column-gap: 8mm; column-fill: auto; }
+.legal h1 { column-span: all; break-before: auto; }
+.legal h2 { font-size: 10.5pt; margin: 10pt 0 4pt; break-after: avoid; }
+.legal p { max-width: none; }
+.legal .kit-note { column-span: all; }
+
+/* ------------------------------------------------------------- utilities */
+.page-break { break-before: page; }
+.avoid-break { break-inside: avoid; }
+.internal-only { display: none; } /* never reaches a client render; audience filter removes it upstream anyway */
+
+/* =====================================================================
+   Additions (EXPORTS module): components the block model needs that the
+   kit samples did not show. Same tokens, same single-accent rule.
+   ===================================================================== */
+
+/* letterhead band (optional brand-kit asset) above the document control page */
+.letterhead { margin: 0 0 12pt; }
+.letterhead img { display: block; width: 100%; height: auto; max-height: 28mm; object-fit: contain; object-position: left center; }
+
+/* lists in body copy */
+ul, ol { margin: 0 0 0.75em; padding-left: 6mm; max-width: 72ch; }
+li { margin-bottom: 2pt; }
+li::marker { color: var(--doc-muted); }
+code { font-family: var(--font-text); font-weight: 500; background: var(--doc-panel); padding: 0 2pt; border-radius: 1pt; }
+
+/* figures and diagrams */
+figure { margin: 8pt 0 12pt; break-inside: avoid; }
+figure img { display: block; max-width: 100%; max-height: 200mm; height: auto; margin: 0 auto; }
+figcaption { font-size: var(--fs-small); color: var(--doc-muted); margin-top: 4pt; }
+.diagram-src { background: var(--doc-panel); padding: 8pt 10pt; font-size: 8pt; line-height: 1.45; white-space: pre-wrap; word-break: break-word; border-radius: 1.5pt; margin: 0; }
+.missing-image { font-size: var(--fs-small); color: var(--doc-muted); border: 0.5pt dashed var(--doc-rule); padding: 8pt; }
+
+/* requirement extras */
+.req.withdrawn .req-title, .req.withdrawn .req-statement, .req.withdrawn .story { text-decoration: line-through; color: var(--doc-muted); }
+.tag.withdrawn { border-color: #564E48; color: #564E48; }
+.traces { font-size: var(--fs-small); color: var(--doc-muted); margin: 2pt 0 0; }
+.prov-note { font-size: var(--fs-small); color: var(--doc-muted); margin: 0 0 3pt; }
+.internal-mark { font-size: var(--fs-meta); color: var(--doc-muted); border: 0.5pt dashed #A39A92; border-radius: 1.5pt; padding: 0.5pt 3.5pt; }
+/* internal/manager copies: blocks that never reach the client carry the mark above them (no side bars) */
+.internal-block > .internal-mark { display: inline-block; margin: 0 0 3pt; }
+
+/* registers (glossary / assumptions / risks / open questions) */
+table.register td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 500; }
+table.register .answer { display: block; color: var(--doc-muted); margin-top: 2pt; }
+
+/* commercial terms (manager and client_priced copies only) */
+table.data.commercial td.num, table.data.commercial th.num { width: 28%; }
+table.data.commercial tr.total td { font-weight: 600; border-top: 1pt solid var(--doc-rule-strong); }
+
+/* proposal option selection above the signature grid */
+.signoff .option-select { display: flex; flex-wrap: wrap; gap: 6pt 14pt; margin: 0 0 10pt; font-size: 9pt; }
+.signoff .option-select span::before { content: ""; display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid #241E1A; margin-right: 4pt; vertical-align: -1pt; }

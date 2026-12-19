@@ -1,0 +1,1864 @@
+{
+ "understanding": {
+  "name": "project_understanding",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "projectSummary": {
+     "type": "string",
+     "description": "4-6 plain sentences: who the client is, what hurts today, what they want."
+    },
+    "goals": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "G1, G2, ..."
+       },
+       "statement": {
+        "type": "string"
+       },
+       "successMeasure": {
+        "type": "string",
+        "description": "How the client would know it worked, if stated. \"\" if not stated."
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "evidenceId": {
+           "type": "string",
+           "description": "Evidence id from <evidence_index>, e.g. E014 (source fact) or A003 (recorded answer)."
+          },
+          "quote": {
+           "type": "string",
+           "description": "Verbatim words copied from that evidence. Copy exactly; do not paraphrase or fix typos."
+          }
+         },
+         "required": [
+          "evidenceId",
+          "quote"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "statement",
+       "successMeasure",
+       "evidence"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "actors": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "P1, P2, ..."
+       },
+       "name": {
+        "type": "string",
+        "description": "Role name, e.g. Field technician."
+       },
+       "description": {
+        "type": "string"
+       },
+       "headcount": {
+        "type": "string",
+        "description": "As stated, e.g. \"about 14\". \"\" if unknown."
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "evidenceId": {
+           "type": "string",
+           "description": "Evidence id from <evidence_index>, e.g. E014 (source fact) or A003 (recorded answer)."
+          },
+          "quote": {
+           "type": "string",
+           "description": "Verbatim words copied from that evidence. Copy exactly; do not paraphrase or fix typos."
+          }
+         },
+         "required": [
+          "evidenceId",
+          "quote"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "description",
+       "headcount",
+       "evidence"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "currentSystems": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "S1, S2, ..."
+       },
+       "name": {
+        "type": "string"
+       },
+       "usedFor": {
+        "type": "string"
+       },
+       "disposition": {
+        "type": "string",
+        "enum": [
+         "keep",
+         "connect",
+         "replace",
+         "unknown"
+        ]
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "evidenceId": {
+           "type": "string",
+           "description": "Evidence id from <evidence_index>, e.g. E014 (source fact) or A003 (recorded answer)."
+          },
+          "quote": {
+           "type": "string",
+           "description": "Verbatim words copied from that evidence. Copy exactly; do not paraphrase or fix typos."
+          }
+         },
+         "required": [
+          "evidenceId",
+          "quote"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "usedFor",
+       "disposition",
+       "evidence"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "modules": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "M1, M2, ..."
+       },
+       "code": {
+        "type": "string",
+        "description": "2-6 uppercase letters, unique, e.g. WO, VES, TECH."
+       },
+       "name": {
+        "type": "string"
+       },
+       "purpose": {
+        "type": "string"
+       },
+       "classification": {
+        "type": "string",
+        "enum": [
+         "keep",
+         "connect",
+         "automate",
+         "build"
+        ]
+       },
+       "classificationWhy": {
+        "type": "string",
+        "description": "One sentence: why keep/connect/automate/build and not a lighter option."
+       },
+       "capabilities": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "evidenceId": {
+           "type": "string",
+           "description": "Evidence id from <evidence_index>, e.g. E014 (source fact) or A003 (recorded answer)."
+          },
+          "quote": {
+           "type": "string",
+           "description": "Verbatim words copied from that evidence. Copy exactly; do not paraphrase or fix typos."
+          }
+         },
+         "required": [
+          "evidenceId",
+          "quote"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "code",
+       "name",
+       "purpose",
+       "classification",
+       "classificationWhy",
+       "capabilities",
+       "evidence"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "dataEntities": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "D1, D2, ..."
+       },
+       "name": {
+        "type": "string"
+       },
+       "keyFields": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "systemOfRecord": {
+        "type": "string",
+        "description": "Where it lives today or should live. \"\" if unknown."
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "evidenceId": {
+           "type": "string",
+           "description": "Evidence id from <evidence_index>, e.g. E014 (source fact) or A003 (recorded answer)."
+          },
+          "quote": {
+           "type": "string",
+           "description": "Verbatim words copied from that evidence. Copy exactly; do not paraphrase or fix typos."
+          }
+         },
+         "required": [
+          "evidenceId",
+          "quote"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "keyFields",
+       "systemOfRecord",
+       "evidence"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "integrations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "I1, I2, ..."
+       },
+       "system": {
+        "type": "string"
+       },
+       "direction": {
+        "type": "string",
+        "enum": [
+         "inbound",
+         "outbound",
+         "two_way"
+        ]
+       },
+       "dataExchanged": {
+        "type": "string"
+       },
+       "trigger": {
+        "type": "string",
+        "description": "What starts the exchange. \"\" if unknown."
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "evidenceId": {
+           "type": "string",
+           "description": "Evidence id from <evidence_index>, e.g. E014 (source fact) or A003 (recorded answer)."
+          },
+          "quote": {
+           "type": "string",
+           "description": "Verbatim words copied from that evidence. Copy exactly; do not paraphrase or fix typos."
+          }
+         },
+         "required": [
+          "evidenceId",
+          "quote"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "system",
+       "direction",
+       "dataExchanged",
+       "trigger",
+       "evidence"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "constraints": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "K1, K2, ..."
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "deadline",
+         "budget",
+         "compliance",
+         "technical",
+         "organisational",
+         "other"
+        ]
+       },
+       "statement": {
+        "type": "string"
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "evidenceId": {
+           "type": "string",
+           "description": "Evidence id from <evidence_index>, e.g. E014 (source fact) or A003 (recorded answer)."
+          },
+          "quote": {
+           "type": "string",
+           "description": "Verbatim words copied from that evidence. Copy exactly; do not paraphrase or fix typos."
+          }
+         },
+         "required": [
+          "evidenceId",
+          "quote"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "kind",
+       "statement",
+       "evidence"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "terms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "term": {
+        "type": "string"
+       },
+       "meaning": {
+        "type": "string",
+        "description": "Meaning as the sources use it. \"\" if the sources never explain it."
+       },
+       "evidenceId": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "term",
+       "meaning",
+       "evidenceId"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "unknowns": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "U1, U2, ..."
+       },
+       "area": {
+        "type": "string",
+        "description": "A module code from this output, or one of: goals, scope, people, data, integrations, nfr, operations."
+       },
+       "gap": {
+        "type": "string",
+        "description": "What is missing or unclear, as a statement."
+       },
+       "impact": {
+        "type": "string",
+        "enum": [
+         "blocking",
+         "important",
+         "minor"
+        ]
+       },
+       "relatedIds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "id",
+       "area",
+       "gap",
+       "impact",
+       "relatedIds"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "conflicts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "X1, X2, ..."
+       },
+       "description": {
+        "type": "string"
+       },
+       "evidenceIds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "id",
+       "description",
+       "evidenceIds"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "outOfScopeSignals": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "statement": {
+        "type": "string"
+       },
+       "evidenceId": {
+        "type": "string",
+        "description": "\"\" if this is the company's proposal rather than something the client said."
+       }
+      },
+      "required": [
+       "statement",
+       "evidenceId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "projectSummary",
+    "goals",
+    "actors",
+    "currentSystems",
+    "modules",
+    "dataEntities",
+    "integrations",
+    "constraints",
+    "terms",
+    "unknowns",
+    "conflicts",
+    "outOfScopeSignals"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "questions": {
+  "name": "clarifying_questions",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "questions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "topicKey": {
+        "type": "string",
+        "description": "Stable lower_snake key for the topic, e.g. wo_approval_threshold. Same topic = same key."
+       },
+       "area": {
+        "type": "string",
+        "description": "Module code or cross-cutting area (goals, scope, people, data, integrations, nfr, operations)."
+       },
+       "text": {
+        "type": "string",
+        "description": "One question, in plain client language, answerable in under a minute."
+       },
+       "whyItMatters": {
+        "type": "string",
+        "description": "One sentence the client sees: what changes depending on the answer."
+       },
+       "blocking": {
+        "type": "boolean"
+       },
+       "answerFormat": {
+        "type": "string",
+        "enum": [
+         "yes_no",
+         "choice",
+         "number",
+         "short_text",
+         "list"
+        ]
+       },
+       "options": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "For choice: 2-5 options. Otherwise []."
+       },
+       "defaultAssumption": {
+        "type": "string",
+        "description": "What the company will assume if unanswered (required for non-blocking; may be \"\" for blocking)."
+       },
+       "resolves": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Understanding ids this answers, e.g. U3, X1, M2."
+       },
+       "ambiguityReduction": {
+        "type": "integer",
+        "description": "1 = clears a minor gap, 2 = an important gap, 3 = a blocking gap or conflict."
+       },
+       "clientEffort": {
+        "type": "integer",
+        "description": "1 = one word/number, 2 = a sentence, 3 = needs to look something up."
+       }
+      },
+      "required": [
+       "topicKey",
+       "area",
+       "text",
+       "whyItMatters",
+       "blocking",
+       "answerFormat",
+       "options",
+       "defaultAssumption",
+       "resolves",
+       "ambiguityReduction",
+       "clientEffort"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "questions"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "blueprint": {
+  "name": "build_blueprint",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "headline": {
+     "type": "string",
+     "description": "\"{Client short name}: {the outcome in the client's words}\", 6-12 words. No product names, no adjectives like seamless or smart."
+    },
+    "situation": {
+     "type": "string",
+     "description": "35-70 words, second person (\"You told us...\"): how the process works today and what goes wrong. Facts from the material only."
+    },
+    "keep": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "20-60 words: the tools and habits that work and stay, and why in one clause."
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "item": {
+          "type": "string",
+          "description": "One line."
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "client_stated",
+           "inferred",
+           "assumption"
+          ]
+         },
+         "evidenceId": {
+          "type": "string",
+          "description": "E### / A### for client_stated, else \"\"."
+         }
+        },
+        "required": [
+         "item",
+         "basis",
+         "evidenceId"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "text",
+      "items"
+     ],
+     "additionalProperties": false
+    },
+    "connect": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "20-60 words: which information flows between which systems, in which direction, which manual step it removes, and the source of truth."
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "item": {
+          "type": "string",
+          "description": "One line."
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "client_stated",
+           "inferred",
+           "assumption"
+          ]
+         },
+         "evidenceId": {
+          "type": "string",
+          "description": "E### / A### for client_stated, else \"\"."
+         }
+        },
+        "required": [
+         "item",
+         "basis",
+         "evidenceId"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "text",
+      "items"
+     ],
+     "additionalProperties": false
+    },
+    "automate": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "20-60 words: repeatable steps with clear rules; for AI one defined job and the point where a person decides. 'Nothing yet' is valid."
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "item": {
+          "type": "string"
+         },
+         "approach": {
+          "type": "string",
+          "enum": [
+           "rules",
+           "ai",
+           "rules_and_ai"
+          ]
+         },
+         "humanCheck": {
+          "type": "string",
+          "description": "Where a person decides. \"\" only when no money, customer or safety decision is involved."
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "client_stated",
+           "inferred",
+           "assumption"
+          ]
+         },
+         "evidenceId": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "item",
+         "approach",
+         "humanCheck",
+         "basis",
+         "evidenceId"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "text",
+      "items"
+     ],
+     "additionalProperties": false
+    },
+    "build": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "15-60 words: only what existing tools cannot do, with the condition that would make it necessary. Prefer 'Nothing needs building yet' when true."
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "item": {
+          "type": "string"
+         },
+         "condition": {
+          "type": "string",
+          "description": "What would make this build necessary, e.g. 'only if the CRM deal view cannot hold 50-line orders'."
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "client_stated",
+           "inferred",
+           "assumption"
+          ]
+         },
+         "evidenceId": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "item",
+         "condition",
+         "basis",
+         "evidenceId"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "text",
+      "items"
+     ],
+     "additionalProperties": false
+    },
+    "discovery": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "2-5 one-line things to find out."
+    },
+    "nextStep": {
+     "type": "string",
+     "description": "25-60 words: exactly one step, what it involves (sessions, access) and what the client receives. No price, no dates, no durations."
+    }
+   },
+   "required": [
+    "headline",
+    "situation",
+    "keep",
+    "connect",
+    "automate",
+    "build",
+    "discovery",
+    "nextStep"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "outline": {
+  "name": "srs_outline",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "documentTitle": {
+     "type": "string",
+     "description": "\"{Project} for {Client}\""
+    },
+    "subtitle": {
+     "type": "string",
+     "description": "One sentence for the cover."
+    },
+    "docCode": {
+     "type": "string",
+     "description": "2-6 uppercase letters for requirement keys, e.g. BWY."
+    },
+    "modules": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string",
+        "description": "Must equal a confirmed module code."
+       },
+       "name": {
+        "type": "string"
+       },
+       "classification": {
+        "type": "string",
+        "enum": [
+         "keep",
+         "connect",
+         "automate",
+         "build"
+        ]
+       },
+       "priority": {
+        "type": "string",
+        "enum": [
+         "must",
+         "should",
+         "could"
+        ]
+       },
+       "brief": {
+        "type": "string",
+        "description": "What this module section must cover: users, behaviours, rules, edge cases to settle."
+       },
+       "evidenceIds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "dependsOn": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Other module codes it depends on."
+       }
+      },
+      "required": [
+       "code",
+       "name",
+       "classification",
+       "priority",
+       "brief",
+       "evidenceIds",
+       "dependsOn"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string",
+        "description": "One of the house section keys written by the engine."
+       },
+       "include": {
+        "type": "boolean",
+        "description": "false only for optional sections (integrations, migration, reporting) that do not apply."
+       },
+       "brief": {
+        "type": "string",
+        "description": "What this section must say for THIS project, 2-5 sentences."
+       },
+       "evidenceIds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "key",
+       "include",
+       "brief",
+       "evidenceIds"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "suggestedModules": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "why": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "why"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Modules you think are missing from the confirmed list. Not generated; shown to the team."
+    }
+   },
+   "required": [
+    "documentTitle",
+    "subtitle",
+    "docCode",
+    "modules",
+    "sections",
+    "suggestedModules"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "section": {
+  "name": "srs_section_draft",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "sectionKey": {
+     "type": "string",
+     "description": "Echo the requested section key, e.g. scope or module:WO."
+    },
+    "classification": {
+     "type": "string",
+     "enum": [
+      "keep",
+      "connect",
+      "automate",
+      "build",
+      "none"
+     ],
+     "description": "Module sections: the module's classification. Other sections: none."
+    },
+    "paragraphs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "text": {
+        "type": "string"
+       },
+       "tone": {
+        "type": "string",
+        "enum": [
+         "plain",
+         "note",
+         "info",
+         "warning",
+         "decision"
+        ]
+       }
+      },
+      "required": [
+       "anchor",
+       "text",
+       "tone"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "bullets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "One bullet list rendered after the paragraphs. [] if none."
+    },
+    "tables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "caption": {
+        "type": "string"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "rows": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "required": [
+       "anchor",
+       "caption",
+       "columns",
+       "rows"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "diagrams": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "caption": {
+        "type": "string"
+       },
+       "mermaid": {
+        "type": "string",
+        "description": "Mermaid source: flowchart, sequenceDiagram, erDiagram or stateDiagram only. No links, no styling."
+       }
+      },
+      "required": [
+       "anchor",
+       "caption",
+       "mermaid"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "requirements": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "localId": {
+        "type": "string",
+        "description": "Your id for cross-references inside this section, e.g. WO-R1, WO-S2, WO-N1."
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "functional",
+         "business_rule",
+         "data",
+         "permission",
+         "interface",
+         "security"
+        ]
+       },
+       "title": {
+        "type": "string",
+        "description": "Short noun phrase, max 10 words."
+       },
+       "statement": {
+        "type": "string",
+        "description": "One EARS sentence with exactly one \"shall\": \"When <trigger>, the <system> shall <response>.\""
+       },
+       "rationale": {
+        "type": "string",
+        "description": "Business reason in one sentence. \"\" if obvious."
+       },
+       "priority": {
+        "type": "string",
+        "enum": [
+         "must",
+         "should",
+         "could",
+         "wont"
+        ]
+       },
+       "classification": {
+        "type": "string",
+        "enum": [
+         "keep",
+         "connect",
+         "automate",
+         "build",
+         "none"
+        ]
+       },
+       "provenance": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "client_stated",
+           "inferred",
+           "assumption",
+           "standard_practice"
+          ]
+         },
+         "evidenceId": {
+          "type": "string",
+          "description": "Required for client_stated (E### or A###). \"\" otherwise."
+         },
+         "quote": {
+          "type": "string",
+          "description": "client_stated: verbatim client words from that evidence. Otherwise \"\"."
+         },
+         "note": {
+          "type": "string",
+          "description": "inferred: what it is inferred from. assumption: what must be confirmed. standard_practice: the practice. \"\" for client_stated."
+         }
+        },
+        "required": [
+         "kind",
+         "evidenceId",
+         "quote",
+         "note"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "anchor",
+       "localId",
+       "kind",
+       "title",
+       "statement",
+       "rationale",
+       "priority",
+       "classification",
+       "provenance"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "stories": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "localId": {
+        "type": "string",
+        "description": "Your id for cross-references inside this section, e.g. WO-R1, WO-S2, WO-N1."
+       },
+       "title": {
+        "type": "string"
+       },
+       "asA": {
+        "type": "string",
+        "description": "A role from the stakeholders table."
+       },
+       "iWant": {
+        "type": "string"
+       },
+       "soThat": {
+        "type": "string"
+       },
+       "priority": {
+        "type": "string",
+        "enum": [
+         "must",
+         "should",
+         "could",
+         "wont"
+        ]
+       },
+       "classification": {
+        "type": "string",
+        "enum": [
+         "keep",
+         "connect",
+         "automate",
+         "build",
+         "none"
+        ]
+       },
+       "satisfies": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "localIds of requirements in this section this story satisfies (or existing REQ keys when rewriting)."
+       },
+       "provenance": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "client_stated",
+           "inferred",
+           "assumption",
+           "standard_practice"
+          ]
+         },
+         "evidenceId": {
+          "type": "string",
+          "description": "Required for client_stated (E### or A###). \"\" otherwise."
+         },
+         "quote": {
+          "type": "string",
+          "description": "client_stated: verbatim client words from that evidence. Otherwise \"\"."
+         },
+         "note": {
+          "type": "string",
+          "description": "inferred: what it is inferred from. assumption: what must be confirmed. standard_practice: the practice. \"\" for client_stated."
+         }
+        },
+        "required": [
+         "kind",
+         "evidenceId",
+         "quote",
+         "note"
+        ],
+        "additionalProperties": false
+       },
+       "criteria": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "type": "string",
+           "enum": [
+            "happy",
+            "negative",
+            "boundary"
+           ]
+          },
+          "given": {
+           "type": "string"
+          },
+          "when": {
+           "type": "string"
+          },
+          "then": {
+           "type": "string",
+           "description": "Observable, testable outcome."
+          }
+         },
+         "required": [
+          "kind",
+          "given",
+          "when",
+          "then"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "anchor",
+       "localId",
+       "title",
+       "asA",
+       "iWant",
+       "soThat",
+       "priority",
+       "classification",
+       "satisfies",
+       "provenance",
+       "criteria"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "nfrs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "localId": {
+        "type": "string",
+        "description": "Your id for cross-references inside this section, e.g. WO-R1, WO-S2, WO-N1."
+       },
+       "title": {
+        "type": "string"
+       },
+       "category": {
+        "type": "string",
+        "enum": [
+         "performance",
+         "availability",
+         "security",
+         "privacy",
+         "usability",
+         "accessibility",
+         "reliability",
+         "scalability",
+         "maintainability",
+         "compliance",
+         "other"
+        ]
+       },
+       "statement": {
+        "type": "string"
+       },
+       "metric": {
+        "type": "string",
+        "description": "What is measured."
+       },
+       "threshold": {
+        "type": "string",
+        "description": "Number + unit."
+       },
+       "condition": {
+        "type": "string",
+        "description": "Load, data volume, network or device conditions."
+       },
+       "method": {
+        "type": "string",
+        "description": "How it is verified (tool, environment, runs)."
+       },
+       "priority": {
+        "type": "string",
+        "enum": [
+         "must",
+         "should",
+         "could",
+         "wont"
+        ]
+       },
+       "provenance": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "client_stated",
+           "inferred",
+           "assumption",
+           "standard_practice"
+          ]
+         },
+         "evidenceId": {
+          "type": "string",
+          "description": "Required for client_stated (E### or A###). \"\" otherwise."
+         },
+         "quote": {
+          "type": "string",
+          "description": "client_stated: verbatim client words from that evidence. Otherwise \"\"."
+         },
+         "note": {
+          "type": "string",
+          "description": "inferred: what it is inferred from. assumption: what must be confirmed. standard_practice: the practice. \"\" for client_stated."
+         }
+        },
+        "required": [
+         "kind",
+         "evidenceId",
+         "quote",
+         "note"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "anchor",
+       "localId",
+       "title",
+       "category",
+       "statement",
+       "metric",
+       "threshold",
+       "condition",
+       "method",
+       "priority",
+       "provenance"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "useCases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "name": {
+        "type": "string"
+       },
+       "actors": {
+        "type": "string",
+        "description": "Roles with persona first names, e.g. Operations manager (Luis), Field technician (Andre)."
+       },
+       "steps": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "\"<Actor>: <action>\" per step."
+       }
+      },
+      "required": [
+       "anchor",
+       "name",
+       "actors",
+       "steps"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "edgeCases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Module sections: \"{Condition}: rejected with {message}; {what stays unchanged}.\" Include concurrency and permission-denied cases."
+    },
+    "acceptance": {
+     "type": "object",
+     "properties": {
+      "milestone": {
+       "type": "string",
+       "description": "Module sections: the milestone that accepts it, e.g. \"2\". \"\" elsewhere."
+      },
+      "conditions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Numbered, measurable acceptance conditions."
+      }
+     },
+     "required": [
+      "milestone",
+      "conditions"
+     ],
+     "additionalProperties": false
+    },
+    "glossary": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "term": {
+        "type": "string"
+       },
+       "definition": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "anchor",
+       "term",
+       "definition"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "text": {
+        "type": "string"
+       },
+       "impactIfWrong": {
+        "type": "string"
+       },
+       "owner": {
+        "type": "string",
+        "enum": [
+         "client",
+         "team"
+        ]
+       },
+       "validateBy": {
+        "type": "string",
+        "description": "Milestone or ISO date, \"\" if not known."
+       }
+      },
+      "required": [
+       "anchor",
+       "text",
+       "impactIfWrong",
+       "owner",
+       "validateBy"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "risks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "text": {
+        "type": "string"
+       },
+       "likelihood": {
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high"
+        ]
+       },
+       "impact": {
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high"
+        ]
+       },
+       "mitigation": {
+        "type": "string"
+       },
+       "owner": {
+        "type": "string",
+        "enum": [
+         "client",
+         "team",
+         "both"
+        ]
+       }
+      },
+      "required": [
+       "anchor",
+       "text",
+       "likelihood",
+       "impact",
+       "mitigation",
+       "owner"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "openQuestions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "Rewrite only: the [B###] anchor of the existing block this item replaces. \"\" for new items (always \"\" in a first draft)."
+       },
+       "text": {
+        "type": "string"
+       },
+       "blocking": {
+        "type": "boolean"
+       },
+       "whyItMatters": {
+        "type": "string"
+       },
+       "defaultAssumption": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "anchor",
+       "text",
+       "blocking",
+       "whyItMatters",
+       "defaultAssumption"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "outOfScope": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "item": {
+        "type": "string"
+       },
+       "later": {
+        "type": "boolean",
+        "description": "true = deferred to a later release; false = excluded."
+       },
+       "evidenceId": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item",
+       "later",
+       "evidenceId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "sectionKey",
+    "classification",
+    "paragraphs",
+    "bullets",
+    "tables",
+    "diagrams",
+    "requirements",
+    "stories",
+    "nfrs",
+    "useCases",
+    "edgeCases",
+    "acceptance",
+    "glossary",
+    "assumptions",
+    "risks",
+    "openQuestions",
+    "outOfScope"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "consistency": {
+  "name": "consistency_findings",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "findings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "contradiction",
+         "duplicate",
+         "scope_conflict",
+         "classification_mismatch",
+         "undefined_term",
+         "unmeasurable",
+         "vague_wording",
+         "missing_negative_path",
+         "missing_requirement",
+         "wrong_actor",
+         "other"
+        ]
+       },
+       "severity": {
+        "type": "string",
+        "enum": [
+         "blocking",
+         "major",
+         "minor"
+        ]
+       },
+       "anchors": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "[B###] anchors involved, e.g. B031. At least one."
+       },
+       "description": {
+        "type": "string",
+        "description": "What is wrong, specifically, in one or two sentences."
+       },
+       "suggestedFix": {
+        "type": "string",
+        "description": "The concrete edit you would make."
+       },
+       "questionForClient": {
+        "type": "string",
+        "description": "If only the client can resolve it, the question to ask. \"\" otherwise."
+       }
+      },
+      "required": [
+       "kind",
+       "severity",
+       "anchors",
+       "description",
+       "suggestedFix",
+       "questionForClient"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "findings"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "blindReader": {
+  "name": "blind_reader_guesses",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "moduleCode": {
+     "type": "string"
+    },
+    "estimable": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "with_guesses",
+      "no"
+     ]
+    },
+    "guesses": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "anchor": {
+        "type": "string",
+        "description": "[B###] anchor of the requirement/story you would have to guess about."
+       },
+       "category": {
+        "type": "string",
+        "enum": [
+         "behaviour",
+         "data",
+         "permission",
+         "integration",
+         "volume",
+         "ui",
+         "error_handling",
+         "timing",
+         "other"
+        ]
+       },
+       "question": {
+        "type": "string",
+        "description": "The question you would ask before implementing or estimating."
+       },
+       "wouldAssume": {
+        "type": "string",
+        "description": "What you would build if nobody answered."
+       },
+       "severity": {
+        "type": "string",
+        "enum": [
+         "blocking",
+         "major",
+         "minor"
+        ]
+       }
+      },
+      "required": [
+       "anchor",
+       "category",
+       "question",
+       "wouldAssume",
+       "severity"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "moduleCode",
+    "estimable",
+    "guesses"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

@@ -1,0 +1,504 @@
+[B001] # How to read this document
+[B002] This specification describes what will be built and how each part is accepted. It does not set prices, payment terms or legal terms; those are in the signed agreement. If this document and the agreement disagree, the agreement governs commercial scope and this document governs implementation.
+[B003] Table: Legend
+| Item | Meaning |
+| REQ, US, NFR | Requirement, user story, non-functional requirement. Keys are permanent and never reused; withdrawn items stay listed as withdrawn. |
+| Must / Should / Could / Won't | Priority (MoSCoW). Won't means not in this release. |
+| Keep / Connect / Automate / Build | Keep an existing tool as it is, connect existing tools, automate a manual step, or build something new because nothing existing fits. |
+| Client stated / Inferred / Assumption / Standard practice | Where each item comes from. Client-stated items carry the client's own words and where they were said. |
+[B004] Written for: Bluewater's owner and operations manager, and the company's delivery team.
+[B005] # Executive summary
+[B006] Bluewater Yacht Services looks after about 60 managed yachts and walk-in repair work with 14 technicians. Every job is written into a Google Sheet, technicians record their work on paper job sheets, and the office admin re-types each sheet into QuickBooks Online. Invoices go out one to two weeks after the work, and the Excel fleet list that should trigger scheduled services is not checked in time.
+[B007] This specification describes one platform that removes the re-typing and the missed services without replacing what works. QuickBooks Online stays the accounting system and ADP stays the payroll provider. The company builds what is missing: a vessel registry, a job board for the office, and a job sheet on technicians' phones that works without signal. Closed jobs become draft invoices in QuickBooks Online, due services are raised automatically for the operations manager to confirm, and owners receive start and finish emails with photos.
+[B008] > NOTE: What this document is not: it does not set prices, payment terms or legal terms, and it is not a contract. Those are in the signed agreement.
+[B009] # Business context and goals
+[B010] Owners and captains report work to the operations manager by phone, text or WhatsApp. He records each job in the job tracker, a Google Sheet, and texts technicians where to go. Technicians fill in a paper job sheet on board with hours, parts and the work done and bring the sheets to the office at the end of the week. The office admin re-types each sheet into QuickBooks Online, which takes most of two working days a week. Photos are shared on WhatsApp and are often lost, and service intervals are tracked in an Excel fleet list.
+[B011] Table: Goals
+| Goal | How we will know | Owner |
+| Stop re-typing job sheets into QuickBooks Online | Every invoice in the two-week UAT window is created from a draft and sent within two days of the job being closed, checked against QuickBooks Online | Dana Ruiz |
+| Never miss a scheduled service | No engine or generator passes its interval without a confirmed or dismissed draft service job, checked monthly for one season | Luis Ortega |
+| Owners follow their boat's work without calling | Every job sends a start and a finish email with photos, or shows why it could not | Luis Ortega |
+| See open jobs and where technicians are working | The job board shows every open job and each technician's current check-in | Dana Ruiz |
+[B012] # Stakeholders and personas
+[B013] Operations manager: the main daily user. Every job passes through him, so the job board must show everything he now keeps in the Google Sheet and in his head.
+[B014] Field technician: works on the dock or in the engine room, often without signal, on a personal iPhone or Android phone, usually with one free hand.
+[B015] Office admin: reviews draft invoices in QuickBooks Online and sends them; no longer types job sheets.
+[B016] Yacht manager: a captain who manages boats for their owners and approves extra work within a limit.
+[B017] Yacht owner: does not log in; receives emails and approves extra work above the yacht manager's limit in writing.
+[B018] Table: Stakeholders
+| Role | Person | Uses the system for | Decision authority | Signs off |
+| Owner | Dana Ruiz | Job board, invoicing status | Scope, priorities, acceptance | Yes |
+| Operations manager | Luis Ortega | Creating and assigning jobs, approvals, service reminders | Day-to-day process decisions | Yes |
+| Office admin | Priya | Reviewing and sending draft invoices | Invoice content | No |
+| Field technician | 14 mechanics, electricians and detailers | Job sheets on their own phones | None | No |
+| Yacht manager | 3 captains | Seeing and approving work on the boats they manage | Extra work up to $1,000 | No |
+| Yacht owner | About 60 managed boats plus walk-in customers | Start and finish emails | Extra work above $1,000 | No |
+[B019] # Scope
+[B020] ## In scope
+[B021] Vessel and owner registry (Build): replaces the Excel fleet list.
+[B022] Work orders and dispatch (Build): replaces the Google Sheet job tracker and text dispatch.
+[B023] Technician mobile job sheets (Build): replaces paper job sheets and WhatsApp photos.
+[B024] Maintenance reminders (Automate): raises due services for confirmation.
+[B025] QuickBooks Online invoicing link (Connect): turns closed jobs into draft invoices.
+[B026] REQ-BWY-001 QuickBooks Online stays the accounting system [Must, Keep; Client stated]
+  The platform shall create only draft invoices in QuickBooks Online and shall leave payments, the chart of accounts and financial reports in QuickBooks Online.
+  Rationale: The accountant works in QuickBooks Online and the client does not want it replaced.
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:04:41): "I don't want to replace QuickBooks, I just want to stop typing everything twice."
+[B027] REQ-BWY-002 ADP stays the payroll provider [Must, Keep; Client stated]
+  The platform shall not calculate pay or send data to ADP.
+  Rationale: Payroll works today and is outside this engagement.
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:09:12): "Payroll is ADP and it works. Leave payroll alone."
+[B028] ## Out of scope
+[B029] These are not part of this release. Asking for any of them after baseline is a change request.
+[B030] - Payroll and any export to ADP (payroll stays with ADP)
+- Parts stock room or inventory management (parts are bought per job)
+- Replacing QuickBooks Online, its reports or payment collection
+- A login or portal for yacht owners (owners receive email updates)
+- Live GPS tracking of technicians
+[B031] ## Later, not now
+[B032] - Reports beyond the job board and the due-soon list
+[B033] # Glossary
+[B034] 250-hour service: Routine main-engine service due every 250 engine hours or 12 months, whichever comes first.
+[B035] ADP: Bluewater's payroll provider, kept as it is.
+[B036] Check-in: A technician starting work on a job in the app; it records the time, not the phone's location.
+[B037] Draft invoice: An invoice created in QuickBooks Online that the office admin reviews and sends; it is never sent automatically.
+[B038] Engine hours: The running time shown on a vessel's engine or generator hour meter, used to decide when a service is due.
+[B039] Extra work: Work found during a job that was not in the original request and needs approval before it is done.
+[B040] Job: One piece of work on one vessel, from the request to the invoice, shown with a job number such as 2026-0412.
+[B041] Job sheet: The technician's record of time, parts, notes and photos for a job, kept in the app instead of on paper.
+[B042] Laid up: A vessel stored or out of the water for a period, during which no service is expected.
+[B043] QuickBooks Online (QBO): Bluewater's accounting system, kept as it is.
+[B044] Slip: The numbered berth at a marina where a vessel is kept, recorded with the marina name (for example Pier 66, slip 14).
+[B045] Trade: The kind of labor a technician performs: mechanical, electrical or detailing. Labor is invoiced per trade.
+[B046] Yacht manager: A captain who manages boats for their owners on Bluewater's behalf and may approve extra work up to a limit.
+[B047] # Assumptions, constraints and dependencies
+[B048] Table: Constraints
+| ID | Constraint | Source |
+| CON-1 | Live in use before November 1, 2027 | Blueprint call, 00:11:02 |
+| CON-2 | Technician app runs on personal iPhone and Android phones | Blueprint call, 00:08:30 |
+[B049] Table: Dependencies
+| ID | Dependency | Owner | Needed by |
+| DEP-1 | QuickBooks Online user for the connection | Bluewater | Milestone 3 |
+| DEP-2 | Current Excel fleet list and Google Sheet export | Bluewater | Milestone 1 |
+[B050] REQ-BWY-003 Live before the November 2027 season [Must; Client stated]
+  The platform shall be in live use by all office staff and technicians before November 1, 2027.
+  Rationale: November starts the busiest season.
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:11:02): "We need this running before the season starts next November."
+[B051] Assumption: Bluewater provides a QuickBooks Online user with permission to create invoices and read customers and items for the connection. If wrong: Draft invoices cannot be created and the QuickBooks link cannot be tested. (owner: Client)
+[B052] Assumption: Each technician installs the app on a personal iPhone (iOS 17 or later) or Android phone (Android 12 or later). If wrong: Older phones need a separate support decision. (owner: Client)
+[B053] Assumption: Technicians record the engine-hour reading on every job until Bluewater confirms how readings are taken today. If wrong: Hour-based reminders may fire late. (owner: Client)
+[B054] # System overview and architecture
+[B055] The platform is one web application used by the office, the owner and the yacht managers in a browser, and installed on technicians' phones as an app that keeps job sheets on the phone when there is no signal, so data flows seamlessly between the dock and the office. QuickBooks Online remains the accounting system and receives draft invoices through Intuit's official connection. Owner emails are sent through a transactional email service.
+[B056] - Keep before build: anything QuickBooks Online already does stays there.
+- Offline first on the phone: nothing a technician records depends on signal.
+- A person confirms anything that reaches an owner or an invoice.
+[B057] Table: Locked decisions
+| Layer | Choice | Version | Rationale |
+| Office app | Web application | Current | Used in a browser by office staff and yacht managers |
+| Technician app | Installable app with offline storage | Current | Works on the dock without signal |
+| Accounting | QuickBooks Online (kept) | Current | Client's system of record for invoices and payments |
+[B058] Diagram: Context
+```mermaid
+flowchart LR
+  Office[Office and yacht managers] --> App[Bluewater platform]
+  Tech[Technician phones, offline capable] --> App
+  App --> QBO[QuickBooks Online: draft invoices]
+  QBO --> App
+  App --> Mail[Email service] --> Owners[Yacht owners]
+```
+[B059] # Data model
+[B060] Conventions: every record has a permanent ID and created and updated timestamps in Eastern Time; nothing is hard-deleted except photos at the end of their retention period.
+[B061] Table: Vessel
+| Field | Type | Rules | Notes |
+| Name | Text | Required; unique with marina and slip |  |
+| Make and model | Text | Required | e.g. Viking 52 |
+| Marina and slip | Text | Required |  |
+| Owner | Owner | Required |  |
+| Yacht manager | User | Optional | Managed vessels only |
+| Laid up from | Date | Optional | Pauses reminders |
+[B062] Table: Engine or generator
+| Field | Type | Rules | Notes |
+| Vessel | Vessel | Required |  |
+| Kind | Main engine or generator | Required | Sets the service interval |
+| Latest hour reading | Number | Not lower than the previous reading | With date and who recorded it |
+| Last service | Date and hours | Set when a service job is closed |  |
+[B063] Table: Job
+| Field | Type | Rules | Notes |
+| Job number | Text | Assigned by the system, yyyy-nnnn |  |
+| Vessel | Vessel | Required |  |
+| Work requested | Text | Required |  |
+| Status | Status | One of the six statuses |  |
+| Technicians | Users | One or more |  |
+[B064] Table: Time entry, part line and photo
+| Field | Type | Rules | Notes |
+| Time entry: hours | Number | Half-hour steps, by trade | Per technician |
+| Part line: description, quantity, supplier | Text and number | Quantity above zero |  |
+| Photo: before or after | Image | At least one of each to finish a job | Retention per rule below |
+[B065] REQ-BWY-004 Photo retention [Should; Assumption]
+  The platform shall keep job photos for 3 years after the job is closed and then delete them.
+  Rationale: Owners and the insurer may ask for them later.
+[B066] # Functional requirements by module
+[B067] ## Vessel and owner registry [Build]
+[B068] ### Purpose and users
+[B069] The vessel and owner registry replaces the Excel fleet list. The operations manager keeps it up to date, yacht managers see the vessels they manage, and maintenance reminders and invoices read from it. Each vessel holds its engines and generators with their hour readings and a service history built from closed jobs.
+[B070] ### User stories and acceptance criteria
+[B071] US-BWY-001 Add a vessel [Must, Build; Inferred]
+  As a operations manager, I want to add a vessel with its owner, slip, engines and generators, so that jobs and reminders can be attached to it from the first call.
+  AC1 (happy): Given the operations manager has a new managed yacht with two main engines and one generator; When he saves the vessel with its owner, marina, slip, engines and generator; Then the vessel appears in the registry with three hour meters and can be selected on a new job
+  AC2 (negative): Given a vessel named Sea Clarity already exists at Pier 66, slip 14; When he saves another vessel with the same name at the same marina and slip; Then the system shows the existing vessel and does not create a duplicate
+  AC3 (boundary): Given a vessel has no generator; When he saves it with zero generators; Then the vessel is saved and no generator reminders are created for it
+[B072] US-BWY-002 Yacht manager sees their boats [Should, Build; Client stated]
+  As a yacht manager, I want to see the vessels I manage with their service history, so that I can answer owners without calling the office.
+  AC1 (happy): Given a yacht manager manages Sea Clarity and Blue Note; When she opens the registry; Then she sees exactly those two vessels with their service history
+  AC2 (negative): Given a yacht manager does not manage Lady Mae; When she opens the link to Lady Mae's record; Then the system shows that the vessel is not available to her
+  Source (src:019a6f00-0001-7000-8000-00000000a003#item 1): "The captains who manage boats for us (we have 3 yacht managers) should be able to see their boats' jobs too."
+[B073] ### Business rules
+[B074] REQ-BWY-005 Vessel record [Must, Build; Client stated]
+  The system shall store for each vessel its name, make and model, marina and slip, owner and, where one is assigned, its yacht manager.
+  Rationale: These are the fields Bluewater uses to identify a boat today.
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:05:10): "Engine hours, last service, owner contacts, it's all in an Excel file on my laptop."
+[B075] REQ-BWY-006 Engines and generators [Must, Build; Client stated]
+  The system shall store each main engine and generator of a vessel separately with its own latest hour reading and last service date.
+  Rationale: Generators have their own service interval.
+  Source (src:019a6f00-0001-7000-8000-00000000a003#item 5): "Generators have their own service interval"
+[B076] REQ-BWY-007 Service history from jobs [Must, Build; Inferred]
+  When a job on a vessel is closed, the system shall add it to that vessel's service history with its date, work done, technicians and hour readings.
+[B077] ### Use cases
+[B078] Use case: Record a new vessel
+[B079] Actors: Operations manager (Luis)
+[B080] 1. Operations manager: opens the registry and chooses New vessel
+2. Operations manager: enters name, make and model, marina, slip and owner
+3. Operations manager: adds each engine and generator with its current hour reading
+4. System: checks for a vessel with the same name, marina and slip and saves the record
+[B081] ### Validation, errors and edge cases
+[B082] - Hour reading lower than the previous reading: rejected with "Reading is lower than the last one"; the previous reading stays.
+- Two people edit the same vessel at once: the second save is rejected with "This vessel was changed by someone else"; the first change stays.
+- Yacht manager opens a vessel they do not manage: rejected with "Not available"; nothing is shown.
+[B083] ### Permissions
+[B084] Table: Permissions
+| Action | Owner | Operations manager | Office admin | Yacht manager | Field technician |
+| Create or edit vessels | Yes | Yes |  |  |  |
+| View vessels | Yes | Yes | Yes | Own vessels | Assigned jobs only |
+[B085] REQ-BWY-008 Who edits vessels [Must, Build; Standard practice]
+  The system shall allow only the owner and the operations manager to create or edit vessel, owner and engine records.
+[B086] ### Module acceptance
+[B087] Vessel and owner registry is accepted at milestone 1 when:
+[B088] 1. All vessels from the fleet list are imported or listed with a reason.
+2. The operations manager adds 3 new vessels with engines without help.
+3. A yacht manager sees only the vessels assigned to them in 10 out of 10 checks.
+[B089] ## Work orders and dispatch [Build]
+[B090] ### Purpose and users
+[B091] Work orders replace the Google Sheet job tracker. The operations manager creates and assigns jobs, the owner and the operations manager see every open job and who is checked in, owners are kept informed by email, and extra work follows the approval limits Bluewater confirmed.
+[B092] ### User stories and acceptance criteria
+[B093] US-BWY-003 Create and assign a job [Must, Build; Inferred]
+  As a operations manager, I want to turn a call or message into a scheduled job with technicians, so that nobody re-types it and technicians see it on their phones.
+  AC1 (happy): Given Lady Mae's owner reports a generator that will not start; When Luis creates a job for Lady Mae, assigns Andre for tomorrow and saves; Then the job is Scheduled, has the next job number and appears in Andre's list
+  AC2 (negative): Given the caller's vessel is not in the registry; When Luis tries to save a job without a vessel; Then the job is not saved and Luis is offered to add the vessel first
+  AC3 (boundary): Given a detail job needs two detailers; When Luis assigns Kim and Tasha to the same job; Then the job appears in both technicians' lists and each records their own hours
+[B094] US-BWY-004 Approve extra work [Must, Build; Client stated]
+  As a yacht manager, I want to approve extra work on a boat I manage within my limit, so that technicians can continue without waiting for the owner.
+  AC1 (happy): Given a technician requests extra work of $800 on Sea Clarity; When Sea Clarity's yacht manager approves it; Then the job leaves Waiting approval and the approval is recorded with her name and time
+  AC2 (boundary): Given a technician requests extra work of exactly $1,000; When the yacht manager approves it; Then the approval is accepted without the owner
+  AC3 (negative): Given a technician requests extra work of $1,200; When the yacht manager tries to approve it; Then the job stays in Waiting approval and shows that the owner's written approval is required
+  Source (ans:q-0001): "Yacht managers can approve extra work up to $1,000 per job."
+[B095] US-BWY-005 Owner hears about the work [Must, Automate; Client stated]
+  As a yacht owner, I want an email with photos when work on my boat starts and when it is finished, so that I know what is happening without calling.
+  AC1 (happy): Given a job on Blue Note has two before photos; When the technician checks in and the job moves to In progress; Then Blue Note's owner receives an email with the job summary and both before photos
+  AC2 (negative): Given the owner of Halcyon has no email address on file; When the job moves to In progress; Then no email is sent and the job shows Luis a warning that the owner has no email address
+  Source (ans:q-0003): "Owners do not want another login."
+[B096] ### Business rules
+[B097] REQ-BWY-009 Create a job [Must, Build; Client stated]
+  When the operations manager records a new request, the system shall create a job with a job number, vessel, work requested and date in, in status New.
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:02:02): "I write every job into our Google Sheet, the job tracker, and then I text the techs where to go."
+[B098] REQ-BWY-010 Job statuses [Must, Build; Client stated]
+  The system shall give every job exactly one of the statuses New, Scheduled, In progress, Waiting parts, Waiting approval or Done.
+  Rationale: These are the statuses Bluewater already uses.
+  Source (src:019a6f00-0001-7000-8000-00000000a002#Notes tab): "Status values we use: New, Scheduled, In progress, Waiting parts, Waiting approval, Done."
+[B099] REQ-BWY-011 Assign technicians [Must, Build; Inferred]
+  When the operations manager schedules a job, the system shall let him assign one or more technicians and a date and show the job in each technician's list.
+[B100] REQ-BWY-012 Open jobs board [Must, Build; Client stated]
+  The system shall show the owner and the operations manager all jobs that are not Done, grouped by status, with the technicians currently checked in to each job.
+  Rationale: So the owner can quickly see what is open without calling around.
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:10:25): "I want to know where every tech is during the day and which jobs are open, without calling around."
+[B101] REQ-BWY-013 Yacht manager approval limit [Must, Build; Client stated]
+  When extra work of $1,000 or less is requested on a managed vessel, the system shall let that vessel's yacht manager approve it.
+  Source (ans:q-0001): "Yacht managers can approve extra work up to $1,000 per job."
+[B102] REQ-BWY-014 Owner approval above the limit [Must, Build; Client stated]
+  If extra work of more than $1,000 is requested, then the system shall keep the job in Waiting approval until the owner's written approval is recorded on the job.
+  Source (ans:q-0001): "Above $1,000 the owner has to approve in writing, and an email reply is fine."
+[B103] REQ-BWY-015 Start and finish emails to owners [Must, Automate; Client stated]
+  When a job moves to In progress and when it moves to Done, the system shall email the vessel's owner the job summary with the before photos (start) or the after photos (finish).
+  Rationale: Owners do not want another login.
+  Source (ans:q-0003): "Send them an email with photos when the job starts and when it is finished."
+[B104] ### Use cases
+[B105] Use case: Extra work approval
+[B106] Actors: Field technician (Andre), Yacht manager, Operations manager (Luis)
+[B107] 1. Field technician: records the extra work and the amount on the job sheet
+2. System: moves the job to Waiting approval and notifies the approver
+3. Yacht manager: approves if the amount is $1,000 or less
+4. Operations manager: records the owner's written approval if the amount is more than $1,000
+5. System: returns the job to In progress and notifies the technician
+[B108] ### Validation, errors and edge cases
+[B109] - Job saved without a vessel: rejected with "Choose or add a vessel"; nothing is saved.
+- Two people change a job's status at the same time: the second change is rejected with "This job was updated"; the first status stays.
+- Technician opens a job not assigned to them: rejected with "Not assigned to you"; nothing is shown.
+[B110] ### Permissions
+[B111] Table: Permissions
+| Action | Owner | Operations manager | Office admin | Yacht manager | Field technician |
+| Create and assign jobs | Yes | Yes |  |  |  |
+| See all open jobs | Yes | Yes | Yes |  |  |
+| Approve extra work up to $1,000 |  |  |  | Own vessels |  |
+| Record owner's written approval | Yes | Yes |  |  |  |
+[B112] REQ-BWY-016 Yacht managers see their boats' jobs [Must, Build; Inferred]
+  The system shall show a yacht manager every job on the vessels assigned to them and no other jobs.
+[B113] ### Module acceptance
+[B114] Work orders and dispatch is accepted at milestone 1 when:
+[B115] 1. Luis runs every job for 5 working days on the board with no Google Sheet entries.
+2. 10 out of 10 test approvals follow the $1,000 limit.
+3. Start and finish emails are delivered for 95% or more of test jobs with an owner email on file.
+[B116] ## Technician mobile job sheets [Build]
+[B117] ### Purpose and users
+[B118] Technicians use the job sheet on their own phones instead of paper. It shows their assigned jobs, records check-in and check-out, time by trade, parts and before and after photos, and keeps working on the dock and in engine rooms without signal, sending entries when the phone is back online.
+[B119] ### User stories and acceptance criteria
+[B120] US-BWY-006 Complete a job sheet without signal [Must, Build; Inferred]
+  As a field technician, I want to record my time, parts and photos on my phone in the engine room, so that the office has everything without a paper sheet.
+  AC1 (happy): Given Marco is offline on Sea Clarity with a 250-hour service job; When he checks in, records 9.5 mechanical hours, three part lines, before and after photos and finishes the job; Then the job is finished on the phone and shows as Done in the office within 60 seconds of signal returning
+  AC2 (negative): Given Andre has added no after photo; When he tries to finish the job; Then the app refuses and says that an after photo is missing
+  AC3 (boundary): Given Kim enters 2.25 hours; When she saves the time entry; Then the app asks her to choose 2 or 2.5 hours
+[B121] US-BWY-007 Request extra work [Must, Build; Inferred]
+  As a field technician, I want to request approval for extra work I find on board, so that I do not have to call the office.
+  AC1 (happy): Given Andre finds a worn starter on Lady Mae; When he records extra work with a description and an amount; Then the job moves to Waiting approval and the right approver is notified
+  AC2 (negative): Given Andre enters no amount; When he submits the request; Then the app asks for the amount and does not submit
+  AC3 (boundary): Given Andre enters an amount of exactly $1,000; When he submits the request; Then the yacht manager is asked to approve, not the owner
+[B122] ### Business rules
+[B123] REQ-BWY-017 My jobs [Must, Build; Inferred]
+  The app shall show a technician the jobs assigned to them for today and the next 7 days, including when the phone is offline.
+[B124] REQ-BWY-018 Check in and check out [Must, Build; Client stated]
+  When a technician checks in to or out of a job, the app shall record the time against that job and technician.
+  Source (ans:q-0002): "Seeing which job each tech has checked in to is enough."
+[B125] REQ-BWY-019 Hours by trade in half hours [Must, Build; Client stated]
+  The app shall record each technician's hours on a job by trade in steps of half an hour.
+  Rationale: Labor is invoiced by trade.
+  Source (src:019a6f00-0001-7000-8000-00000000a002#Notes tab): "Hours are per tech, rounded to the half hour."
+[B126] REQ-BWY-020 Parts bought for the job [Must, Build; Client stated]
+  The app shall let a technician add part lines with description, quantity and supplier to a job.
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:09:40): "We buy parts per job from the supplier and put them on that job."
+[B127] REQ-BWY-021 Before and after photos [Must, Build; Inferred]
+  If a technician tries to finish a job without at least one before photo and one after photo, then the app shall refuse to finish it and say which photo is missing.
+  Rationale: Owners and the insurer ask for them.
+[B128] REQ-BWY-022 Work offline [Must, Build; Client stated]
+  While the phone has no connection, the app shall store all job sheet entries and photos on the phone and send them when the connection returns.
+  Source (ans:q-0004): "Half the marinas have no signal on the dock."
+[B129] REQ-BWY-023 Hour reading on each job [Must, Build; Assumption]
+  When a technician finishes a job on a vessel, the app shall ask for the current hour reading of each engine and generator worked on.
+  Rationale: Reminders depend on current readings.
+[B130] ### Use cases
+[B131] Use case: Job sheet on board
+[B132] Actors: Field technician (Marco), Operations manager (Luis)
+[B133] 1. Field technician: opens the job from My jobs and checks in
+2. Field technician: takes before photos
+3. Field technician: records time by trade and parts while working
+4. Field technician: takes after photos and records hour readings
+5. Field technician: finishes the job; the app sends it when signal returns
+6. Operations manager: reviews and closes the job
+[B134] ### Validation, errors and edge cases
+[B135] - Finish without an after photo: rejected with "Add an after photo"; the job stays In progress.
+- Two technicians on the same job change its status offline: the first change to reach the server wins and the second is shown to Luis as a conflict; both technicians' time and parts are kept.
+- Photo larger than 10 MB: compressed on the phone before it is queued; the original is not kept.
+[B136] ### Permissions
+[B137] Table: Permissions
+| Action | Owner | Operations manager | Office admin | Yacht manager | Field technician |
+| See own assigned jobs |  |  |  |  | Yes |
+| Record time, parts and photos |  |  |  |  | Own jobs |
+| Request extra work |  |  |  |  | Own jobs |
+[B138] ### Module acceptance
+[B139] Technician mobile job sheets is accepted at milestone 2 when:
+[B140] 1. Two crews complete 20 or more jobs in the app with no paper sheets.
+2. 5 out of 5 offline test jobs sync within 60 seconds of signal returning.
+3. No job can be finished without a before and an after photo in 10 out of 10 attempts.
+[B141] ## Maintenance reminders [Automate]
+[B142] ### Purpose and users
+[B143] Maintenance reminders remove the need to watch the fleet list. Every night the system checks each engine and generator against its service interval and puts a draft service job on the operations manager's due-soon list; nothing is scheduled or sent to an owner until he confirms it.
+[B144] ### User stories and acceptance criteria
+[B145] US-BWY-008 Confirm a due service [Must, Automate; Client stated]
+  As a operations manager, I want to see which boats are due for service and confirm a draft job, so that no scheduled service is missed.
+  AC1 (happy): Given Sea Clarity's port engine was serviced at 1,000 hours and now reads 1,230 hours; When Luis opens the due-soon list; Then Sea Clarity is listed with a draft 250-hour service job that he can confirm
+  AC2 (boundary): Given a generator was serviced at 400 hours and now reads 575 hours; When the nightly check runs; Then the vessel appears on the due-soon list because it is exactly 25 hours from due
+  AC3 (negative): Given Luis dismisses a draft job for Blue Note; When the nightly check runs again the next day; Then no new draft job is created for the same service until Luis restores it
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:11:42): "we never missed a scheduled service again"
+[B146] ### Business rules
+[B147] REQ-BWY-024 Main engine interval [Must, Automate; Client stated]
+  The system shall treat a main engine as due for service at 250 engine hours or 12 months after its last service, whichever comes first.
+  Source (ans:q-0007): "Whichever comes first: 250 engine hours or 12 months for main engines"
+[B148] REQ-BWY-025 Generator interval [Must, Automate; Client stated]
+  The system shall treat a generator as due for service at 200 hours after its last service.
+  Source (ans:q-0007): "200 hours for generators."
+[B149] REQ-BWY-026 Due-soon window [Must, Automate; Standard practice]
+  When an engine or generator is within 25 hours or 30 days of being due, the system shall list its vessel on the operations manager's due-soon list.
+  Rationale: Leaves time to book the visit.
+[B150] REQ-BWY-027 Draft service job [Must, Automate; Inferred]
+  When a vessel enters the due-soon list, the system shall create a draft service job for it that the operations manager confirms or dismisses.
+[B151] REQ-BWY-028 Stale hour readings [Should, Automate; Standard practice]
+  If an engine's latest hour reading is more than 60 days old, then the system shall flag the vessel as Reading needed on the due-soon list.
+  Rationale: Hour-based reminders are only as good as the last reading.
+[B152] ### Validation, errors and edge cases
+[B153] - Vessel with no hour reading: listed as Reading needed; no hour-based draft job is created.
+- Draft job confirmed for a vessel that already has an open service job: rejected with "A service job is already open"; the existing job stays.
+[B154] ### Permissions
+[B155] Table: Permissions
+| Action | Owner | Operations manager | Office admin | Yacht manager | Field technician |
+| See the due-soon list | Yes | Yes |  |  |  |
+| Confirm or dismiss a draft service job |  | Yes |  |  |  |
+[B156] ### Module acceptance
+[B157] Maintenance reminders is accepted at milestone 3 when:
+[B158] 1. Every vessel within 25 hours or 30 days of a due service appears on the list in a check of the full fleet.
+2. No draft job is sent to an owner without confirmation in 10 out of 10 tests.
+[B159] ## QuickBooks Online invoicing link [Connect]
+[B160] ### Purpose and users
+[B161] The QuickBooks Online link removes the re-typing of job sheets. QuickBooks Online stays the accounting system; when the operations manager closes a job the platform creates a draft invoice there, which the office admin reviews and sends.
+[B162] ### User stories and acceptance criteria
+[B163] US-BWY-009 Review a draft invoice [Must, Connect; Client stated]
+  As a office admin, I want closed jobs to arrive in QuickBooks Online as draft invoices, so that I review and send them instead of typing them.
+  AC1 (happy): Given job 2026-0414 has 14 detailing hours and two part lines; When Luis closes the job; Then a draft invoice appears in QuickBooks Online with one detailing labor line of 14 hours and two parts lines
+  AC2 (boundary): Given a job has mechanical, electrical and detailing hours; When Luis closes the job; Then the draft invoice has exactly three labor lines, one per trade
+  AC3 (negative): Given the owner of Halcyon is not linked to a QuickBooks customer; When Luis closes the job; Then no invoice is created and Priya sees the job in a list of invoices waiting for a customer link
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:04:41): "I just want to stop typing everything twice."
+[B164] ### Business rules
+[B165] REQ-BWY-029 Labor lines by trade [Must, Connect; Client stated]
+  The system shall put the hours of each trade on a job on a separate labor line of the draft invoice.
+  Source (src:019a6f00-0001-7000-8000-00000000a003#item 4): "We bill labor by trade in QuickBooks, so the mechanic hours and the detailing hours go on different lines."
+[B166] REQ-BWY-030 Parts lines [Must, Connect; Inferred]
+  The system shall add each part line of a job to the draft invoice with its description and quantity.
+[B167] REQ-BWY-031 Invoiced status [Should, Connect; Client stated]
+  When the draft invoice for a job is sent from QuickBooks Online, the system shall mark the job as Invoiced.
+  Source (src:019a6f00-0001-7000-8000-00000000a002#Notes tab): "Invoiced" is set by Priya when the job is in QuickBooks."
+[B168] ### Validation, errors and edge cases
+[B169] - QuickBooks connection expired: the draft is queued and Priya is asked to reconnect; the job keeps its invoice status Pending.
+- Job closed twice: the second close does not create a second draft invoice; the existing draft is shown.
+[B170] ### Interfaces
+[B171] REQ-BWY-032 Draft invoice when a job is closed [Must, Connect; Client stated]
+  When the operations manager closes a Done job, the system shall create a draft invoice for it in QuickBooks Online for the vessel owner's QuickBooks customer.
+  Rationale: Invoices can go out within two days.
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:03:15): "re-types every job sheet into QuickBooks Online to make the invoice."
+[B172] REQ-BWY-033 Customer matching [Must, Connect; Standard practice]
+  If the vessel owner is not linked to a QuickBooks customer, then the system shall hold the draft invoice and ask the office admin to link or create the customer in QuickBooks Online.
+  Rationale: Avoids duplicate customers in the accountant's books.
+[B173] ### Permissions
+[B174] Table: Permissions
+| Action | Owner | Operations manager | Office admin | Yacht manager | Field technician |
+| Connect or disconnect QuickBooks Online | Yes |  | Yes |  |  |
+| Close a job (creates the draft) | Yes | Yes |  |  |  |
+| Link a QuickBooks customer |  |  | Yes |  |  |
+[B175] ### Module acceptance
+[B176] QuickBooks Online invoicing link is accepted at milestone 3 when:
+[B177] 1. Priya sends one week of invoices from drafts with no re-typing.
+2. Every closed test job creates exactly one draft invoice in QuickBooks Online.
+3. Labor lines match the recorded hours by trade in 20 out of 20 test jobs.
+[B178] # Integrations and interfaces
+[B179] Table: Interfaces
+| System | Direction | Data | Auth | Frequency | Source of truth | If it fails |
+| QuickBooks Online | Outbound | Draft invoice with labor lines by trade and parts lines | OAuth connection by an office user | When a job is closed | QuickBooks Online for invoices | Retry for 24 hours, then alert the office admin |
+| QuickBooks Online | Inbound | Customers and items for matching | Same connection | Daily and on demand | QuickBooks Online | Matching list shows the last successful refresh |
+| Email service | Outbound | Start and finish emails with photos | API key held in the vault | Job started, job finished | Platform | Retry 3 times, then show on the job |
+[B180] REQ-BWY-034 Official QuickBooks connection only [Must, Connect; Standard practice]
+  The platform shall exchange data with QuickBooks Online only through Intuit's official API using a connection that an office user authorises and can disconnect.
+[B181] REQ-BWY-035 Failed invoice creation is visible [Must, Connect; Standard practice]
+  If a draft invoice cannot be created in QuickBooks Online within 24 hours of the job being closed, then the platform shall alert the office admin and show the job's invoice status as Invoice failed.
+  Rationale: A silent failure would bring back late invoices.
+[B182] REQ-BWY-036 Owner emails through an email service [Should, Automate; Inferred]
+  The platform shall send owner emails through a transactional email service that records delivery and bounces per message.
+[B183] # Non-functional requirements
+[B184] NFR-BWY-001 Job sheets work without signal [Must; Client stated]
+  Technicians can open assigned jobs and record time, parts, notes and photos with no network connection.
+  Metric: Share of job sheet actions available offline; time to send queued entries; Threshold: 100% of actions offline; queued entries sent within 60 seconds of signal returning; Condition: Phone in airplane mode for up to 8 hours with up to 10 jobs and 60 photos queued; Method: Scripted UAT on one iPhone and one Android phone in airplane mode, 3 runs
+  Source (ans:q-0004): "Half the marinas have no signal on the dock."
+[B185] NFR-BWY-002 Job board load time [Should; Standard practice]
+  The job board opens quickly for the office.
+  Metric: Time until the job board is usable (p95); Threshold: 2 seconds or less; Condition: 5,000 jobs stored, 150 open, office broadband; Method: Automated browser test in UAT, 50 loads
+[B186] NFR-BWY-003 Availability in working hours [Should; Standard practice]
+  The platform is available to office users and for technician sync.
+  Metric: Monthly availability between 6:00 and 20:00 Eastern Time; Threshold: 99.5% or higher; Condition: Excluding announced maintenance outside those hours; Method: External uptime monitor, monthly report
+[B187] NFR-BWY-004 Supported phones [Must; Client stated]
+  The technician app runs on technicians' own phones.
+  Metric: Supported operating systems; Threshold: iOS 17 or later and Android 12 or later; Condition: Personal phones, current and previous major OS version; Method: UAT on at least two iPhone and two Android models
+  Source (src:019a6f00-0001-7000-8000-00000000a001#00:08:30): "They all use their own phones, iPhone and Android, so it has to work on both."
+[B188] NFR-BWY-005 No location tracking [Must; Client stated]
+  The technician app records when a technician checks in to a job but not where the phone is.
+  Metric: Location permissions requested by the app; Threshold: 0; Condition: Both iOS and Android builds; Method: Review of app permissions on a test phone and in the store listings
+  Source (ans:q-0002): "No live GPS tracking, the guys would hate that."
+[B189] NFR-BWY-006 Photo retention [Should; Assumption]
+  Job photos are kept for later questions from owners or the insurer.
+  Metric: Retention period of job photos after the job is closed; Threshold: 7 years; Condition: All job photos; Method: Retention job test with back-dated photos
+[B190] NFR-BWY-007 Accessible office screens [Should; Standard practice]
+  Office screens can be used with a keyboard and a screen reader.
+  Metric: WCAG 2.2 conformance of office screens; Threshold: Level AA, 0 critical issues; Condition: Job board, vessel registry and due-soon list; Method: Automated axe scan plus a manual keyboard pass before go-live
+[B191] # Security, privacy and compliance
+[B192] REQ-BWY-037 Individual accounts with multi-factor sign-in [Must; Standard practice]
+  The platform shall require every office user, the owner and every yacht manager to sign in with their own account and a second factor.
+[B193] REQ-BWY-038 Role-based access [Must; Standard practice]
+  The platform shall check the user's role on every screen and every request, so that technicians see only their assigned jobs and yacht managers only the vessels they manage.
+[B194] REQ-BWY-039 Approval audit trail [Must; Inferred]
+  When extra work is approved or declined, the platform shall record who decided, when, the amount and any attached written approval, and shall not allow the record to be changed.
+  Rationale: Approvals above $1,000 involve the owner's money.
+[B195] NFR-BWY-008 Backups [Must; Standard practice]
+  Platform data can be restored after a failure.
+  Metric: Recovery point and recovery time; Threshold: At most 24 hours of data lost; restored within 8 working hours; Condition: Loss of the primary database; Method: Restore drill in UAT before go-live, then twice a year
+[B196] # Data migration and onboarding
+[B197] Cut-over: vessels and open jobs are imported once and checked by Luis against the source files. The Google Sheet stays read-only for two weeks after go-live, then it is archived.
+[B198] Table: Client inputs
+| # | Item | Format | Owner | Needed by |
+| 1 | Fleet list with vessels, owners, engines and last service | Excel file | Luis Ortega | Milestone 1 |
+| 2 | Open jobs | Google Sheet export | Luis Ortega | Milestone 1 |
+| 3 | QuickBooks Online customer list | Read through the connection | Priya | Milestone 3 |
+[B199] REQ-BWY-040 Import with a review list [Must, Build; Inferred]
+  When the fleet list or the job export is imported, the platform shall list every row it could not import with the reason and import none of that row's data.
+[B200] # Risks and mitigations
+[B201] Risk (medium likelihood, high impact): Technicians keep using paper job sheets or WhatsApp out of habit.
+  Mitigation: Introduce the app crew by crew with Luis, stop accepting paper sheets two weeks after each crew starts, and keep the app to the few fields technicians need.
+[B202] Risk (high likelihood, medium impact): The Excel fleet list is incomplete or out of date, so reminders start from wrong hour readings.
+  Mitigation: Import review list of missing readings; technicians record readings on the first job per vessel.
+[B203] Risk (low likelihood, medium impact): Changes to the QuickBooks Online API or permissions interrupt invoice creation.
+  Mitigation: Failure alerts to the office admin and a manual fallback of exporting the job summary.
+[B204] Risk (medium likelihood, high impact): The November 2027 season deadline leaves no slack for late decisions.
+  Mitigation: Blocking questions answered before baseline; modules delivered in order of value so the QuickBooks link and reminders can ship separately.
+[B205] # Milestones and delivery plan
+[B206] Weeks are counted from kickoff. Each milestone ends with Bluewater testing the delivered modules on real jobs.
+[B207] - Milestone 1 (weeks 1-6): VES and WO, plus the data import; accepted when Luis runs a week of jobs on the board.
+- Milestone 2 (weeks 7-11): TECH; accepted when two crews complete jobs in the app, including offline.
+- Milestone 3 (weeks 12-16): QBO and REM; accepted when Priya sends a week of invoices from drafts and due services appear for confirmation.
+- Milestone 4 (weeks 17-20): introduction to all crews and support; live before November 1, 2027.
+[B208] # Testing and acceptance
+[B209] User acceptance testing uses real jobs from the previous week, re-entered in the platform, and compares the draft invoices with what was actually invoiced. Signing this specification and accepting the delivered system are separate events: delivery is accepted per milestone against the criteria below.
+[B210] - Done means: the module's acceptance conditions pass in UAT, Bluewater signs the milestone, and support contacts are in place.
+[B211] Table: Acceptance matrix
+| Module | Acceptance reference | Evidenced by | Signed by |
+| VES, WO | Milestone 1 conditions | One week of live jobs on the board | Luis Ortega |
+| TECH | Milestone 2 conditions | Two crews' completed jobs, including offline | Luis Ortega |
+| QBO, REM | Milestone 3 conditions | One week of invoices sent from drafts; reminder list | Dana Ruiz |
+[B212] Table: Defect severity
+| Severity | Definition | Response | Resolution target |
+| 1 | Jobs, invoices or job sheets cannot be created or are lost | Same working day | 2 working days |
+| 2 | A module works with a workaround | Next working day | 5 working days |
+| 3 | Cosmetic or wording | Within a week | Next release |
+[B213] # Change control
+[B214] Once a version is baselined it does not change. Every later change starts as a change request that records what changes, why, who asked for it, which requirement IDs it affects, and its effect on scope and timeline. A clarification, where the specification was unclear and the client confirms what was always meant, is recorded too, but it does not change scope. Approval of a change request creates a new baseline with a new version number and content hash. Commercial effects of a change are handled under the agreement.
+[B215] - Who can request a change: the client's named contacts and the company.
+- Who approves: the client's signatory and the company's project lead.
+- Each request records: what changes, why, who asked, affected requirement IDs, and the effect on scope and timeline.
+[B216] # Open questions and decisions
+[B217] Open question (blocking) [answered]: Who can approve extra work on a job, and up to what amount?
+  Answer: Yacht managers can approve extra work up to $1,000 per job. Above $1,000 the owner has to approve in writing, and an email reply is fine. (Dana Ruiz, Call 2026-11-18)
+[B218] Open question (blocking) [answered]: When you want to know where every tech is, is it enough to see which job each tech has checked in to, or do you want live GPS location from their phones?
+  Answer: Seeing which job each tech has checked in to is enough. No live GPS tracking, the guys would hate that. (Dana Ruiz, Call 2026-11-18)
+[B219] Open question (blocking) [answered]: Should yacht owners log in to see their jobs, or just get an email with status and photos?
+  Answer: Owners do not want another login. Send them an email with photos when the job starts and when it is finished. (Dana Ruiz, Call 2026-11-18)
+[B220] Open question [answered]: Do technicians need to fill in job sheets where there is no signal at all?
+  Answer: Yes. Half the marinas have no signal on the dock. (Luis Ortega, Email 2026-11-19)
+[B221] Open question [answered]: Should your three yacht managers log in to see the jobs on the boats they manage?
+  Answer: Yes, the three yacht managers should log in and see all jobs on the boats they manage. (Alex Morgan, the company note: Dana confirmed by text message)
+[B222] Open question [open]: How do you find out a boat's current engine hours today?
+[B223] Open question [answered]: Should service reminders go by engine hours, by months, or whichever comes first?
+  Answer: Whichever comes first: 250 engine hours or 12 months for main engines, 200 hours for generators. (Luis Ortega, Email 2026-11-19)
+[B224] Open question [open]: Which QuickBooks items should the labor lines and parts lines use?
+[B225] # Acceptance and sign-off
+[B226] Signing confirms that this version describes what will be built and how it will be accepted. It does not accept the delivered system; delivery acceptance happens per milestone against the criteria in the Testing and acceptance section.

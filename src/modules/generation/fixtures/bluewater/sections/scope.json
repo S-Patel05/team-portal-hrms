@@ -1,0 +1,112 @@
+{
+  "sectionKey": "scope",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Vessel and owner registry (Build): replaces the Excel fleet list.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "Work orders and dispatch (Build): replaces the Google Sheet job tracker and text dispatch.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "Technician mobile job sheets (Build): replaces paper job sheets and WhatsApp photos.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "Maintenance reminders (Automate): raises due services for confirmation.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "QuickBooks Online invoicing link (Connect): turns closed jobs into draft invoices.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "The accountant works in QuickBooks Online and the client does not want it replaced.",
+      "localId": "SC-R1",
+      "kind": "functional",
+      "title": "QuickBooks Online stays the accounting system",
+      "statement": "The platform shall create only draft invoices in QuickBooks Online and shall leave payments, the chart of accounts and financial reports in QuickBooks Online.",
+      "priority": "must",
+      "classification": "keep",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E009",
+        "quote": "I don't want to replace QuickBooks, I just want to stop typing everything twice.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Payroll works today and is outside this engagement.",
+      "localId": "SC-R2",
+      "kind": "functional",
+      "title": "ADP stays the payroll provider",
+      "statement": "The platform shall not calculate pay or send data to ADP.",
+      "priority": "must",
+      "classification": "keep",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E017",
+        "quote": "Payroll is ADP and it works. Leave payroll alone.",
+        "note": ""
+      }
+    }
+  ],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": [
+    {
+      "item": "Payroll and any export to ADP (payroll stays with ADP)",
+      "later": false,
+      "evidenceId": "E017"
+    },
+    {
+      "item": "Parts stock room or inventory management (parts are bought per job)",
+      "later": false,
+      "evidenceId": "E018"
+    },
+    {
+      "item": "Replacing QuickBooks Online, its reports or payment collection",
+      "later": false,
+      "evidenceId": "E009"
+    },
+    {
+      "item": "A login or portal for yacht owners (owners receive email updates)",
+      "later": false,
+      "evidenceId": "A003"
+    },
+    {
+      "item": "Live GPS tracking of technicians",
+      "later": false,
+      "evidenceId": "A002"
+    },
+    {
+      "item": "Reports beyond the job board and the due-soon list",
+      "later": true,
+      "evidenceId": ""
+    }
+  ]
+}

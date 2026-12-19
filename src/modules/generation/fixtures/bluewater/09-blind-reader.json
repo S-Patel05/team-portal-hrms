@@ -1,0 +1,210 @@
+{
+  "_note": "Keys are <MODULE CODE>:<persona>. Each pass saw only the excerpt (stakeholders, scope, glossary, NFRs and the one module), not the sources. Anchors match expected/spec-plain-text.txt. The demo merges the two personas: same anchor + similar question = one finding confirmed by both.",
+  "VES:developer": {
+    "moduleCode": "VES",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B075",
+        "category": "data",
+        "question": "How many main engines and generators can one vessel have, and are outboard engines tracked the same way?",
+        "wouldAssume": "Any number of main engines and generators; outboards are recorded as main engines.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B071",
+        "category": "behaviour",
+        "question": "Is a vessel identified by name, marina and slip, and what happens to its history when it moves to another slip?",
+        "wouldAssume": "Identity does not depend on the slip; the slip is an editable field and the duplicate check only warns.",
+        "severity": "minor"
+      }
+    ]
+  },
+  "VES:estimator": {
+    "moduleCode": "VES",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B075",
+        "category": "data",
+        "question": "How many main engines and generators can one vessel have, and are outboards tracked the same way?",
+        "wouldAssume": "Up to four engines and two generators per vessel.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B074",
+        "category": "data",
+        "question": "Do walk-in customers' boats get the same full vessel record as managed boats?",
+        "wouldAssume": "Same record; the owner may be a one-off customer.",
+        "severity": "minor"
+      }
+    ]
+  },
+  "WO:developer": {
+    "moduleCode": "WO",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B102",
+        "category": "behaviour",
+        "question": "How is the owner's written approval captured: does the owner reply to a system email, or does Luis record it on the job?",
+        "wouldAssume": "Luis records it by attaching the owner's email and the approval date.",
+        "severity": "blocking"
+      },
+      {
+        "anchor": "B101",
+        "category": "behaviour",
+        "question": "Is the $1,000 yacht manager limit per extra-work request or the total of extra work on one job?",
+        "wouldAssume": "The total of approved extra work on one job.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B103",
+        "category": "timing",
+        "question": "If a job goes from In progress to Waiting parts and back, does the owner get a second start email?",
+        "wouldAssume": "Only the first move to In progress sends a start email.",
+        "severity": "minor"
+      }
+    ]
+  },
+  "WO:estimator": {
+    "moduleCode": "WO",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B102",
+        "category": "behaviour",
+        "question": "How is the owner's written approval captured: does the owner reply to an email from the system, or does Luis record it?",
+        "wouldAssume": "Manual recording by the operations manager.",
+        "severity": "blocking"
+      },
+      {
+        "anchor": "B100",
+        "category": "volume",
+        "question": "How many open jobs must the board show at peak?",
+        "wouldAssume": "Up to 150 open jobs, matching the job board NFR condition.",
+        "severity": "minor"
+      }
+    ]
+  },
+  "TECH:developer": {
+    "moduleCode": "TECH",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B124",
+        "category": "timing",
+        "question": "If a technician forgets to check out, when does the time entry end?",
+        "wouldAssume": "It ends automatically at 18:00 and is flagged for Luis to correct.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B129",
+        "category": "data",
+        "question": "Should detailers be asked for engine-hour readings, or only mechanics and electricians?",
+        "wouldAssume": "Only mechanical and electrical jobs ask for readings.",
+        "severity": "minor"
+      }
+    ]
+  },
+  "TECH:estimator": {
+    "moduleCode": "TECH",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B124",
+        "category": "timing",
+        "question": "If a technician forgets to check out, when does the time entry end?",
+        "wouldAssume": "At the end of the working day.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B127",
+        "category": "ui",
+        "question": "Is there a limit on the number of photos per job?",
+        "wouldAssume": "Up to 30 photos per job.",
+        "severity": "minor"
+      }
+    ]
+  },
+  "REM:developer": {
+    "moduleCode": "REM",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B147",
+        "category": "data",
+        "question": "For a vessel imported without a last-service date, where does the 12-month interval start?",
+        "wouldAssume": "From the import date, and the vessel is flagged Reading needed.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B145",
+        "category": "timing",
+        "question": "When does the nightly check run, and in which time zone?",
+        "wouldAssume": "02:00 Eastern Time.",
+        "severity": "minor"
+      }
+    ]
+  },
+  "REM:estimator": {
+    "moduleCode": "REM",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B147",
+        "category": "data",
+        "question": "For a vessel imported with no last-service date, where does the 12-month interval start?",
+        "wouldAssume": "From the import date.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B149",
+        "category": "behaviour",
+        "question": "Does the due-soon window use whichever of 25 hours or 30 days comes first?",
+        "wouldAssume": "Whichever comes first.",
+        "severity": "minor"
+      }
+    ]
+  },
+  "QBO:developer": {
+    "moduleCode": "QBO",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B165",
+        "category": "integration",
+        "question": "Which QuickBooks item does each trade's labor line use, and does the platform send a rate or let QuickBooks apply the item's rate?",
+        "wouldAssume": "Send hours only; QuickBooks applies the item's default rate.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B171",
+        "category": "behaviour",
+        "question": "Is closing a Done job a separate action by the operations manager, or automatic when the job is Done?",
+        "wouldAssume": "A separate Close action after Luis reviews the job.",
+        "severity": "major"
+      }
+    ]
+  },
+  "QBO:estimator": {
+    "moduleCode": "QBO",
+    "estimable": "with_guesses",
+    "guesses": [
+      {
+        "anchor": "B165",
+        "category": "integration",
+        "question": "Which QuickBooks item does each trade's labor line use, and is the rate sent by the platform or taken from QuickBooks?",
+        "wouldAssume": "Rate taken from QuickBooks.",
+        "severity": "major"
+      },
+      {
+        "anchor": "B172",
+        "category": "integration",
+        "question": "Is customer linking a one-time bulk match at import, or done owner by owner?",
+        "wouldAssume": "Suggested bulk matches by name and email at import, then one by one for new owners.",
+        "severity": "minor"
+      }
+    ]
+  }
+}

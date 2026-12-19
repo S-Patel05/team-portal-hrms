@@ -1,0 +1,7 @@
+/* Custom views: KW.view(id, (kw, block) => html), KW.action(id, (el, kw) => {}). Escape data with kw.esc. No network. */
+KW.view('weekBoard', kw => {
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => kw.addDays(kw.today, i));
+  const open = kw.rows('workOrders').filter(r => !['Completed', 'Invoiced'].includes(r.status));
+  const job = r => `<span class="job"><b>${kw.esc(r.vessel)}</b>${kw.esc(r.service)} · ${kw.esc(r.id)}${kw.dayDiff(r.due) < 0 ? ' · late' : ''}</span>`;
+  return `<style>.sched td,.sched th{vertical-align:top;white-space:normal;min-width:118px}.job{display:block;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:12.5px;background:var(--bg)}.job b{display:block}</style><div class="tw"><table class="sched"><thead><tr><th scope="col">Technician</th>${days.map(d => `<th scope="col">${kw.fmt(d, 'date')}</th>`).join('')}</tr></thead><tbody>${[...new Set(open.map(r => r.tech))].sort().map(t => `<tr><th scope="row">${kw.esc(t)}</th>${days.map((d, i) => `<td>${open.filter(r => r.tech === t && (i ? kw.dayDiff(r.due) === i : kw.dayDiff(r.due) <= 0)).map(job).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+});

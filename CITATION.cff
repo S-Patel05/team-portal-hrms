@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use Team Portal in your work, please cite it using these metadata."
+title: "Team Portal: open-source HRMS and employee portal"
+abstract: >-
+  A self-hosted, open-source operations portal for small and distributed companies:
+  attendance and presence, leave management, action items, end-of-day reports,
+  team chat, payroll with salary slips and cross-border remittances, finance and
+  expenses, and an AI requirements engine for versioned specifications, proposals
+  and demos. Built with Next.js, TypeScript and PostgreSQL.
+type: software
+authors:
+  - name: "Team Portal contributors"
+repository-code: "https://github.com/umer-jahangier/team-portal-hrms"
+url: "https://github.com/umer-jahangier/team-portal-hrms"
+license: MIT
+version: 1.0.0
+date-released: 2026-11-26
+keywords:
+  - hrms
+  - employee portal
+  - attendance tracking
+  - leave management
+  - payroll
+  - self-hosted
+  - open source
+  - nextjs
+  - requirements engineering
+  - ai

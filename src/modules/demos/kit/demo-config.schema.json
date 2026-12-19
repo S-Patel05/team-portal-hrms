@@ -1,0 +1,1379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:team-portal:schemas:demo-config:v1",
+  "title": "The portal interactive demo config (v1)",
+  "description": "The single JSON object an LLM emits to drive src/modules/demos/kit/demo-skeleton.html. Embedded in <script type=\"application/json\" id=\"kw-config\">. Validate with Ajv 8 (draft 2020-12) plus the referential checks listed in DEMO-STYLE-KIT.md section 6 before assembling.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "brand",
+    "roles",
+    "tiers",
+    "datasets",
+    "modules"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Stamped by the server, never by the LLM. Shown in the rail footer and used for stale detection (DEMO-03).",
+      "properties": {
+        "projectKey": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "demoId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "specVersion": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "scopeSetId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "tier": {
+          "$ref": "#/$defs/id"
+        },
+        "generatedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+        },
+        "contentHash": {
+          "type": "string",
+          "maxLength": 128
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product"
+      ],
+      "properties": {
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Name of the client's product as shown in the rail. Not 'The portal'."
+        },
+        "client": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "builtBy": {
+          "type": "string",
+          "maxLength": 40,
+          "default": "The company"
+        },
+        "theme": {
+          "enum": [
+            "light",
+            "dark"
+          ],
+          "default": "light"
+        },
+        "accent": {
+          "$ref": "#/$defs/hex",
+          "description": "Client brand accent. Omit to keep the default signal orange. The engine derives readable text and focus colours from it."
+        },
+        "logoSvg": {
+          "type": "string",
+          "maxLength": 8000,
+          "pattern": "^<svg[\\s\\S]*</svg>$",
+          "not": {
+            "pattern": "(https?:(?!//www\\.w3\\.org/)|<script|\\son[a-zA-Z]+\\s*=|href\\s*=\\s*[\"'][^#]|<image|<foreignObject|url\\(\\s*[\"']?[^#\\s\"'])"
+          },
+          "description": "Inline SVG only, from the brand kit. No external references, no raster, no script."
+        }
+      }
+    },
+    "locale": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+          "default": "en-US"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "default": "USD"
+        }
+      }
+    },
+    "today": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Pin 'today' for reproducible screenshots. Omit in shipped demos so relative dates stay fresh."
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "PRNG seed for generated rows. Same seed, same data."
+    },
+    "defaultRole": {
+      "$ref": "#/$defs/id"
+    },
+    "defaultTier": {
+      "$ref": "#/$defs/id",
+      "description": "The tier this file was generated for. Must equal meta.tier."
+    },
+    "tierPreview": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the Showing: tier switch (one button per version name). false shows a static plan chip (always false for a single-version document)."
+    },
+    "flagText": {
+      "type": "string",
+      "maxLength": 40,
+      "default": "Demo · simulated data"
+    },
+    "icons": {
+      "type": "object",
+      "description": "Extra icons: name -> inner SVG markup on a 24x24 grid, stroke only (fill none, 1.75 stroke is applied by CSS). Built-ins: home, calendar, receipt, chart, users, box, clock, file, settings, lock, search, check, plus, up, down, updown, info.",
+      "maxProperties": 16,
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 600,
+        "pattern": "^<(path|circle|rect|line|polyline|polygon|ellipse)[\\s\\S]*>$",
+        "not": {
+          "pattern": "(https?:|<script|\\son[a-zA-Z]+\\s*=|href|url\\()"
+        }
+      }
+    },
+    "tones": {
+      "type": "object",
+      "description": "Badge tone per status value. Anything unlisted renders neutral.",
+      "additionalProperties": {
+        "enum": [
+          "good",
+          "warn",
+          "bad",
+          "info",
+          "neutral"
+        ]
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "person": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          },
+          "home": {
+            "$ref": "#/$defs/id"
+          },
+          "scope": {
+            "type": "object",
+            "description": "Row-level scoping: datasetName -> where. e.g. technicians see only their own work orders.",
+            "additionalProperties": {
+              "$ref": "#/$defs/where"
+            }
+          }
+        }
+      }
+    },
+    "tiers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "Ordered cheapest first. Each tier lists the module ids it includes (scope set). Tiers need not be cumulative.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "modules"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Client-facing version name (at most 40 characters), copied exactly as the manager set it in the brief or proposal; the switcher shortens names over 20 characters for display and keeps the full name as its tooltip. Professional names, never forced and never refused by word (user decision 2026-11-24): for example Essential, Foundation, Connect your tools or Jobs + billing (DOC-STYLE-KIT A3)."
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "description": "Requirement IDs exactly as allocated by the spec (never invent IDs). Only requirements referenced by this demo.",
+      "propertyNames": {
+        "$ref": "#/$defs/reqId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 90
+          },
+          "story": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "priority": {
+            "enum": [
+              "Must",
+              "Should",
+              "Could",
+              "Won't"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "Keep",
+              "Connect",
+              "Automate",
+              "Build"
+            ]
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "datasets": {
+      "type": "object",
+      "maxProperties": 12,
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      },
+      "description": "Processed in key order, so a generator may ref only datasets declared above it.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "type": "array",
+            "maxItems": 80,
+            "items": {
+              "$ref": "#/$defs/row"
+            },
+            "description": "Hand-written rows for named, story-critical records and edge cases."
+          },
+          "generate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "count",
+              "fields"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 300
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/gen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+    },
+    "reqId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+){1,4}$"
+    },
+    "reqRef": {
+      "description": "One requirement ID, a space-separated list, or an array.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+){1,4}( [A-Z][A-Z0-9]*(-[A-Z0-9]+){1,4})*$"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reqId"
+          },
+          "uniqueItems": true
+        }
+      ]
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "relDate": {
+      "type": "string",
+      "pattern": "^@[+-]?\\d+d( \\d\\d:\\d\\d)?$",
+      "description": "Relative to today: @0d, @-3d, @2d 14:30."
+    },
+    "row": {
+      "type": "object",
+      "maxProperties": 16,
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/scalar"
+      },
+      "description": "Flat record. Dates as relative strings (@-3d 09:40) or ISO (2026-11-20T09:00). Money as major units (1250.5), never minor units."
+    },
+    "where": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/scalar"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/scalar"
+            }
+          }
+        ]
+      },
+      "description": "Equality filter. An array means 'any of'."
+    },
+    "format": {
+      "enum": [
+        "text",
+        "number",
+        "compact",
+        "money",
+        "money0",
+        "moneyK",
+        "percent",
+        "date",
+        "datetime",
+        "relative",
+        "badge"
+      ]
+    },
+    "gen": {
+      "type": "object",
+      "description": "Exactly one generator key.",
+      "minProperties": 1,
+      "oneOf": [
+        {
+          "required": [
+            "seq"
+          ],
+          "properties": {
+            "seq": {
+              "type": "string",
+              "pattern": "\\{n\\}"
+            },
+            "start": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "pick"
+          ],
+          "properties": {
+            "pick": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/scalar"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "weighted"
+          ],
+          "properties": {
+            "weighted": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "int"
+          ],
+          "properties": {
+            "int": {
+              "$ref": "#/$defs/range"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "money"
+          ],
+          "properties": {
+            "money": {
+              "$ref": "#/$defs/range"
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "date"
+          ],
+          "properties": {
+            "date": {
+              "$ref": "#/$defs/range"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Day offsets from today, e.g. [-30, 0]. Time of day is randomised in working hours."
+        },
+        {
+          "required": [
+            "ref"
+          ],
+          "properties": {
+            "ref": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "const"
+          ],
+          "properties": {
+            "const": {
+              "$ref": "#/$defs/scalar"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "range": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "route"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "route": {
+          "$ref": "#/$defs/id"
+        },
+        "icon": {
+          "$ref": "#/$defs/id"
+        },
+        "primary": {
+          "type": "boolean",
+          "description": "At most one primary action per screen. It is the only signal-coloured fill."
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "icon": {
+          "$ref": "#/$defs/id"
+        },
+        "group": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Nav group heading. Plain noun, no numbering."
+        },
+        "nav": {
+          "type": "boolean",
+          "default": true,
+          "description": "false for routes reached only through actions (forms, detail screens)."
+        },
+        "parent": {
+          "$ref": "#/$defs/id",
+          "description": "Nav item to highlight when nav is false."
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Omit for everyone."
+        },
+        "reqs": {
+          "$ref": "#/$defs/reqRef"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "blurb": {
+          "type": "string",
+          "maxLength": 220,
+          "description": "Shown on the lock card when this module is outside the active tier. Say what it does, not why it is great."
+        },
+        "actions": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      }
+    },
+    "blockCommon": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "sub": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "One line that states the finding or the scope, not a restatement of the title."
+        },
+        "span": {
+          "type": "integer",
+          "enum": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12
+          ],
+          "default": 12
+        },
+        "req": {
+          "$ref": "#/$defs/reqRef"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Feature-level gating inside an included module. Outside these tiers the block renders as a compact lock row."
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/blockCommon"
+        }
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "const": "stats"
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "$ref": "#/$defs/statsBlock"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "chart"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "$ref": "#/$defs/chartBlock"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "table"
+            }
+          },
+          "required": [
+            "dataset",
+            "columns"
+          ],
+          "$ref": "#/$defs/tableBlock"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "form"
+            }
+          },
+          "required": [
+            "dataset",
+            "fields"
+          ],
+          "$ref": "#/$defs/formBlock"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "list"
+            }
+          },
+          "$ref": "#/$defs/listBlock"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "note"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "$ref": "#/$defs/noteBlock"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "custom"
+            }
+          },
+          "required": [
+            "view"
+          ],
+          "$ref": "#/$defs/customBlock"
+        }
+      ]
+    },
+    "statsBlock": {
+      "properties": {
+        "type": true,
+        "title": true,
+        "sub": true,
+        "span": true,
+        "req": true,
+        "roles": true,
+        "tiers": true,
+        "dataset": {
+          "type": "string",
+          "description": "Default dataset for items."
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "value": {
+                "$ref": "#/$defs/scalar",
+                "description": "Static value. Prefer agg so numbers stay consistent with tables."
+              },
+              "dataset": {
+                "type": "string"
+              },
+              "agg": {
+                "enum": [
+                  "count",
+                  "sum",
+                  "avg",
+                  "min",
+                  "max"
+                ],
+                "default": "count"
+              },
+              "field": {
+                "type": "string"
+              },
+              "where": {
+                "$ref": "#/$defs/where"
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 366
+              },
+              "dateField": {
+                "type": "string"
+              },
+              "format": {
+                "$ref": "#/$defs/format"
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 50,
+                "description": "What the number means or what to do about it."
+              },
+              "req": {
+                "$ref": "#/$defs/reqRef"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "series": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "agg": {
+            "enum": [
+              "count",
+              "sum",
+              "avg",
+              "min",
+              "max"
+            ]
+          },
+          "field": {
+            "type": "string"
+          },
+          "where": {
+            "$ref": "#/$defs/where"
+          }
+        }
+      }
+    },
+    "chartBlock": {
+      "properties": {
+        "type": true,
+        "title": true,
+        "sub": true,
+        "span": true,
+        "req": true,
+        "roles": true,
+        "tiers": true,
+        "kind": {
+          "enum": [
+            "line",
+            "hbar"
+          ],
+          "description": "line: sequences over time (SVG). hbar: compare categories (HTML bars, first series only)."
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Static mode: labels + series[].values."
+        },
+        "series": {
+          "$ref": "#/$defs/series"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "where": {
+          "$ref": "#/$defs/where"
+        },
+        "days": {
+          "type": "integer"
+        },
+        "dateField": {
+          "type": "string"
+        },
+        "groupBy": {
+          "type": "string"
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scalar"
+          }
+        },
+        "byDate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field"
+          ],
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "days": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 92
+            }
+          }
+        },
+        "agg": {
+          "enum": [
+            "count",
+            "sum",
+            "avg",
+            "min",
+            "max"
+          ]
+        },
+        "field": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "axisFormat": {
+          "$ref": "#/$defs/format"
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 140,
+          "maximum": 420
+        },
+        "xLabel": {
+          "type": "string",
+          "maxLength": 30
+        }
+      },
+      "additionalProperties": false
+    },
+    "column": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "label"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "req": {
+          "$ref": "#/$defs/reqRef"
+        }
+      }
+    },
+    "rowAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "when": {
+          "$ref": "#/$defs/where"
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/scalar"
+          },
+          "description": "Fields to change on the row. Relative dates allowed."
+        },
+        "toast": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Past tense, names the record. If something would leave the building, add 'Demo only, nothing was sent.'"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "confirm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "ok": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "danger": {
+              "type": "boolean"
+            }
+          },
+          "description": "Only for consequential or irreversible actions. Templating with {field}."
+        }
+      }
+    },
+    "tableBlock": {
+      "properties": {
+        "type": true,
+        "title": true,
+        "sub": true,
+        "span": true,
+        "req": true,
+        "roles": true,
+        "tiers": true,
+        "dataset": {
+          "type": "string"
+        },
+        "where": {
+          "$ref": "#/$defs/where"
+        },
+        "noun": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Plural noun for counts and empty states."
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "search": {
+          "type": "boolean",
+          "default": true
+        },
+        "searchPlaceholder": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "filterBy": {
+          "type": "string"
+        },
+        "filterOrder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scalar"
+          }
+        },
+        "sort": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "dir": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 50,
+          "default": 10
+        },
+        "empty": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "headAction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "route"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "route": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/rowAction"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "label"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "type": {
+          "enum": [
+            "text",
+            "email",
+            "tel",
+            "number",
+            "money",
+            "date",
+            "select",
+            "textarea"
+          ],
+          "default": "text"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "optionsFrom": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "half": {
+          "type": "boolean"
+        },
+        "value": {
+          "$ref": "#/$defs/scalar",
+          "description": "Prefill. Dates may be relative (@3d)."
+        },
+        "placeholder": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "An example value, never the label repeated."
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "req": {
+          "$ref": "#/$defs/reqRef"
+        }
+      }
+    },
+    "formBlock": {
+      "properties": {
+        "type": true,
+        "title": true,
+        "sub": true,
+        "span": true,
+        "req": true,
+        "roles": true,
+        "tiers": true,
+        "dataset": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "idField": {
+          "type": "string"
+        },
+        "idPattern": {
+          "type": "string",
+          "pattern": "\\{n\\}"
+        },
+        "defaults": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/scalar"
+          }
+        },
+        "submitLabel": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Verb + object: 'Create work order', not 'Submit'."
+        },
+        "success": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "then": {
+          "$ref": "#/$defs/id"
+        },
+        "cancel": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "listBlock": {
+      "properties": {
+        "type": true,
+        "title": true,
+        "sub": true,
+        "span": true,
+        "req": true,
+        "roles": true,
+        "tiers": true,
+        "dataset": {
+          "type": "string"
+        },
+        "where": {
+          "$ref": "#/$defs/where"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        },
+        "primary": {
+          "type": "string"
+        },
+        "secondary": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string",
+          "description": "Date field rendered as relative time."
+        },
+        "sortBy": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "empty": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "noteBlock": {
+      "properties": {
+        "type": true,
+        "title": true,
+        "sub": true,
+        "span": true,
+        "req": true,
+        "roles": true,
+        "tiers": true,
+        "text": {
+          "type": "string",
+          "maxLength": 400
+        }
+      },
+      "additionalProperties": false
+    },
+    "customBlock": {
+      "properties": {
+        "type": true,
+        "title": true,
+        "sub": true,
+        "span": true,
+        "req": true,
+        "roles": true,
+        "tiers": true,
+        "view": {
+          "$ref": "#/$defs/viewId",
+          "description": "Id registered in #kw-views with KW.view(id, fn)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "viewId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "sectionKey": "module:TECH",
+  "classification": "build",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Technicians use the job sheet on their own phones instead of paper. It shows their assigned jobs, records check-in and check-out, time by trade, parts and before and after photos, and keeps working on the dock and in engine rooms without signal, sending entries when the phone is back online.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Permissions",
+      "columns": [
+        "Action",
+        "Owner",
+        "Operations manager",
+        "Office admin",
+        "Yacht manager",
+        "Field technician"
+      ],
+      "rows": [
+        [
+          "See own assigned jobs",
+          "",
+          "",
+          "",
+          "",
+          "Yes"
+        ],
+        [
+          "Record time, parts and photos",
+          "",
+          "",
+          "",
+          "",
+          "Own jobs"
+        ],
+        [
+          "Request extra work",
+          "",
+          "",
+          "",
+          "",
+          "Own jobs"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "TECH-R1",
+      "kind": "functional",
+      "title": "My jobs",
+      "statement": "The app shall show a technician the jobs assigned to them for today and the next 7 days, including when the phone is offline.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E005",
+        "quote": "",
+        "note": "Technicians need the job on board where they fill in the sheet."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "TECH-R2",
+      "kind": "functional",
+      "title": "Check in and check out",
+      "statement": "When a technician checks in to or out of a job, the app shall record the time against that job and technician.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A002",
+        "quote": "Seeing which job each tech has checked in to is enough.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Labor is invoiced by trade.",
+      "localId": "TECH-R3",
+      "kind": "business_rule",
+      "title": "Hours by trade in half hours",
+      "statement": "The app shall record each technician's hours on a job by trade in steps of half an hour.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E024",
+        "quote": "Hours are per tech, rounded to the half hour.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "TECH-R4",
+      "kind": "data",
+      "title": "Parts bought for the job",
+      "statement": "The app shall let a technician add part lines with description, quantity and supplier to a job.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E018",
+        "quote": "We buy parts per job from the supplier and put them on that job.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Owners and the insurer ask for them.",
+      "localId": "TECH-R5",
+      "kind": "business_rule",
+      "title": "Before and after photos",
+      "statement": "If a technician tries to finish a job without at least one before photo and one after photo, then the app shall refuse to finish it and say which photo is missing.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E030",
+        "quote": "Each job needs photos from before and after the work.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "TECH-R6",
+      "kind": "functional",
+      "title": "Work offline",
+      "statement": "While the phone has no connection, the app shall store all job sheet entries and photos on the phone and send them when the connection returns.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A004",
+        "quote": "Half the marinas have no signal on the dock.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Reminders depend on current readings.",
+      "localId": "TECH-R7",
+      "kind": "data",
+      "title": "Hour reading on each job",
+      "statement": "When a technician finishes a job on a vessel, the app shall ask for the current hour reading of each engine and generator worked on.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "assumption",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Default until Bluewater confirms how hour readings are taken today (question q-0006)."
+      }
+    }
+  ],
+  "stories": [
+    {
+      "anchor": "",
+      "localId": "TECH-S1",
+      "title": "Complete a job sheet without signal",
+      "asA": "field technician",
+      "iWant": "to record my time, parts and photos on my phone in the engine room",
+      "soThat": "the office has everything without a paper sheet",
+      "priority": "must",
+      "classification": "build",
+      "satisfies": [
+        "TECH-R2",
+        "TECH-R3",
+        "TECH-R4",
+        "TECH-R5",
+        "TECH-R6"
+      ],
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E005",
+        "quote": "",
+        "note": "Replaces the paper job sheet."
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "Marco is offline on Sea Clarity with a 250-hour service job",
+          "when": "he checks in, records 9.5 mechanical hours, three part lines, before and after photos and finishes the job",
+          "then": "the job is finished on the phone and shows as Done in the office within 60 seconds of signal returning"
+        },
+        {
+          "kind": "negative",
+          "given": "Andre has added no after photo",
+          "when": "he tries to finish the job",
+          "then": "the app refuses and says that an after photo is missing"
+        },
+        {
+          "kind": "boundary",
+          "given": "Kim enters 2.25 hours",
+          "when": "she saves the time entry",
+          "then": "the app asks her to choose 2 or 2.5 hours"
+        }
+      ]
+    },
+    {
+      "anchor": "",
+      "localId": "TECH-S2",
+      "title": "Request extra work",
+      "asA": "field technician",
+      "iWant": "to request approval for extra work I find on board",
+      "soThat": "I do not have to call the office",
+      "priority": "must",
+      "classification": "build",
+      "satisfies": [
+        "TECH-R6"
+      ],
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E014",
+        "quote": "",
+        "note": "Today the technician calls the operations manager."
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "Andre finds a worn starter on Lady Mae",
+          "when": "he records extra work with a description and an amount",
+          "then": "the job moves to Waiting approval and the right approver is notified"
+        },
+        {
+          "kind": "negative",
+          "given": "Andre enters no amount",
+          "when": "he submits the request",
+          "then": "the app asks for the amount and does not submit"
+        },
+        {
+          "kind": "boundary",
+          "given": "Andre enters an amount of exactly $1,000",
+          "when": "he submits the request",
+          "then": "the yacht manager is asked to approve, not the owner"
+        }
+      ]
+    }
+  ],
+  "nfrs": [],
+  "useCases": [
+    {
+      "anchor": "",
+      "name": "Job sheet on board",
+      "actors": "Field technician (Marco), Operations manager (Luis)",
+      "steps": [
+        "Field technician: opens the job from My jobs and checks in",
+        "Field technician: takes before photos",
+        "Field technician: records time by trade and parts while working",
+        "Field technician: takes after photos and records hour readings",
+        "Field technician: finishes the job; the app sends it when signal returns",
+        "Operations manager: reviews and closes the job"
+      ]
+    }
+  ],
+  "edgeCases": [
+    "Finish without an after photo: rejected with \"Add an after photo\"; the job stays In progress.",
+    "Two technicians on the same job change its status offline: the first change to reach the server wins and the second is shown to Luis as a conflict; both technicians' time and parts are kept.",
+    "Photo larger than 10 MB: compressed on the phone before it is queued; the original is not kept."
+  ],
+  "acceptance": {
+    "milestone": "2",
+    "conditions": [
+      "Two crews complete 20 or more jobs in the app with no paper sheets.",
+      "5 out of 5 offline test jobs sync within 60 seconds of signal returning.",
+      "No job can be finished without a before and an after photo in 10 out of 10 attempts."
+    ]
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

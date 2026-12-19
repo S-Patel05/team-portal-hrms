@@ -1,0 +1,189 @@
+{
+  "sectionKey": "module:REM",
+  "classification": "automate",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Maintenance reminders remove the need to watch the fleet list. Every night the system checks each engine and generator against its service interval and puts a draft service job on the operations manager's due-soon list; nothing is scheduled or sent to an owner until he confirms it.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Permissions",
+      "columns": [
+        "Action",
+        "Owner",
+        "Operations manager",
+        "Office admin",
+        "Yacht manager",
+        "Field technician"
+      ],
+      "rows": [
+        [
+          "See the due-soon list",
+          "Yes",
+          "Yes",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Confirm or dismiss a draft service job",
+          "",
+          "Yes",
+          "",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "REM-R1",
+      "kind": "business_rule",
+      "title": "Main engine interval",
+      "statement": "The system shall treat a main engine as due for service at 250 engine hours or 12 months after its last service, whichever comes first.",
+      "priority": "must",
+      "classification": "automate",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A006",
+        "quote": "Whichever comes first: 250 engine hours or 12 months for main engines",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "REM-R2",
+      "kind": "business_rule",
+      "title": "Generator interval",
+      "statement": "The system shall treat a generator as due for service at 200 hours after its last service.",
+      "priority": "must",
+      "classification": "automate",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A006",
+        "quote": "200 hours for generators.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Leaves time to book the visit.",
+      "localId": "REM-R3",
+      "kind": "business_rule",
+      "title": "Due-soon window",
+      "statement": "When an engine or generator is within 25 hours or 30 days of being due, the system shall list its vessel on the operations manager's due-soon list.",
+      "priority": "must",
+      "classification": "automate",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Advance window so the service can be booked before it is due."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "REM-R4",
+      "kind": "functional",
+      "title": "Draft service job",
+      "statement": "When a vessel enters the due-soon list, the system shall create a draft service job for it that the operations manager confirms or dismisses.",
+      "priority": "must",
+      "classification": "automate",
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E011",
+        "quote": "",
+        "note": "Missed services came from nobody checking; a draft job puts the check in front of Luis."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Hour-based reminders are only as good as the last reading.",
+      "localId": "REM-R5",
+      "kind": "business_rule",
+      "title": "Stale hour readings",
+      "statement": "If an engine's latest hour reading is more than 60 days old, then the system shall flag the vessel as Reading needed on the due-soon list.",
+      "priority": "should",
+      "classification": "automate",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Flag stale inputs to an automated rule."
+      }
+    }
+  ],
+  "stories": [
+    {
+      "anchor": "",
+      "localId": "REM-S1",
+      "title": "Confirm a due service",
+      "asA": "operations manager",
+      "iWant": "to see which boats are due for service and confirm a draft job",
+      "soThat": "no scheduled service is missed",
+      "priority": "must",
+      "classification": "automate",
+      "satisfies": [
+        "REM-R1",
+        "REM-R2",
+        "REM-R3",
+        "REM-R4"
+      ],
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E021",
+        "quote": "we never missed a scheduled service again",
+        "note": ""
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "Sea Clarity's port engine was serviced at 1,000 hours and now reads 1,230 hours",
+          "when": "Luis opens the due-soon list",
+          "then": "Sea Clarity is listed with a draft 250-hour service job that he can confirm"
+        },
+        {
+          "kind": "boundary",
+          "given": "a generator was serviced at 400 hours and now reads 575 hours",
+          "when": "the nightly check runs",
+          "then": "the vessel appears on the due-soon list because it is exactly 25 hours from due"
+        },
+        {
+          "kind": "negative",
+          "given": "Luis dismisses a draft job for Blue Note",
+          "when": "the nightly check runs again the next day",
+          "then": "no new draft job is created for the same service until Luis restores it"
+        }
+      ]
+    }
+  ],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [
+    "Vessel with no hour reading: listed as Reading needed; no hour-based draft job is created.",
+    "Draft job confirmed for a vessel that already has an open service job: rejected with \"A service job is already open\"; the existing job stays."
+  ],
+  "acceptance": {
+    "milestone": "3",
+    "conditions": [
+      "Every vessel within 25 hours or 30 days of a due service appears on the list in a check of the full fleet.",
+      "No draft job is sent to an owner without confirmation in 10 out of 10 tests."
+    ]
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

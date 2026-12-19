@@ -1,0 +1,206 @@
+{
+  "sectionKey": "module:QBO",
+  "classification": "connect",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "The QuickBooks Online link removes the re-typing of job sheets. QuickBooks Online stays the accounting system; when the operations manager closes a job the platform creates a draft invoice there, which the office admin reviews and sends.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Permissions",
+      "columns": [
+        "Action",
+        "Owner",
+        "Operations manager",
+        "Office admin",
+        "Yacht manager",
+        "Field technician"
+      ],
+      "rows": [
+        [
+          "Connect or disconnect QuickBooks Online",
+          "Yes",
+          "",
+          "Yes",
+          "",
+          ""
+        ],
+        [
+          "Close a job (creates the draft)",
+          "Yes",
+          "Yes",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Link a QuickBooks customer",
+          "",
+          "",
+          "Yes",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "Invoices can go out within two days.",
+      "localId": "QBO-R1",
+      "kind": "interface",
+      "title": "Draft invoice when a job is closed",
+      "statement": "When the operations manager closes a Done job, the system shall create a draft invoice for it in QuickBooks Online for the vessel owner's QuickBooks customer.",
+      "priority": "must",
+      "classification": "connect",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E007",
+        "quote": "re-types every job sheet into QuickBooks Online to make the invoice.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "QBO-R2",
+      "kind": "business_rule",
+      "title": "Labor lines by trade",
+      "statement": "The system shall put the hours of each trade on a job on a separate labor line of the draft invoice.",
+      "priority": "must",
+      "classification": "connect",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E031",
+        "quote": "We bill labor by trade in QuickBooks, so the mechanic hours and the detailing hours go on different lines.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "QBO-R3",
+      "kind": "data",
+      "title": "Parts lines",
+      "statement": "The system shall add each part line of a job to the draft invoice with its description and quantity.",
+      "priority": "must",
+      "classification": "connect",
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E018",
+        "quote": "",
+        "note": "Parts are bought per job and belong on that job's invoice."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Avoids duplicate customers in the accountant's books.",
+      "localId": "QBO-R4",
+      "kind": "interface",
+      "title": "Customer matching",
+      "statement": "If the vessel owner is not linked to a QuickBooks customer, then the system shall hold the draft invoice and ask the office admin to link or create the customer in QuickBooks Online.",
+      "priority": "must",
+      "classification": "connect",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Never create accounting master data silently."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "QBO-R5",
+      "kind": "functional",
+      "title": "Invoiced status",
+      "statement": "When the draft invoice for a job is sent from QuickBooks Online, the system shall mark the job as Invoiced.",
+      "priority": "should",
+      "classification": "connect",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E025",
+        "quote": "\"Invoiced\" is set by Priya when the job is in QuickBooks.",
+        "note": ""
+      }
+    }
+  ],
+  "stories": [
+    {
+      "anchor": "",
+      "localId": "QBO-S1",
+      "title": "Review a draft invoice",
+      "asA": "office admin",
+      "iWant": "closed jobs to arrive in QuickBooks Online as draft invoices",
+      "soThat": "I review and send them instead of typing them",
+      "priority": "must",
+      "classification": "connect",
+      "satisfies": [
+        "QBO-R1",
+        "QBO-R2",
+        "QBO-R3",
+        "QBO-R4"
+      ],
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E009",
+        "quote": "I just want to stop typing everything twice.",
+        "note": ""
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "job 2026-0414 has 14 detailing hours and two part lines",
+          "when": "Luis closes the job",
+          "then": "a draft invoice appears in QuickBooks Online with one detailing labor line of 14 hours and two parts lines"
+        },
+        {
+          "kind": "boundary",
+          "given": "a job has mechanical, electrical and detailing hours",
+          "when": "Luis closes the job",
+          "then": "the draft invoice has exactly three labor lines, one per trade"
+        },
+        {
+          "kind": "negative",
+          "given": "the owner of Halcyon is not linked to a QuickBooks customer",
+          "when": "Luis closes the job",
+          "then": "no invoice is created and Priya sees the job in a list of invoices waiting for a customer link"
+        }
+      ]
+    }
+  ],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [
+    "QuickBooks connection expired: the draft is queued and Priya is asked to reconnect; the job keeps its invoice status Pending.",
+    "Job closed twice: the second close does not create a second draft invoice; the existing draft is shown."
+  ],
+  "acceptance": {
+    "milestone": "3",
+    "conditions": [
+      "Priya sends one week of invoices from drafts with no re-typing.",
+      "Every closed test job creates exactly one draft invoice in QuickBooks Online.",
+      "Labor lines match the recorded hours by trade in 20 out of 20 test jobs."
+    ]
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [
+    {
+      "anchor": "",
+      "text": "Which QuickBooks items should the labor lines and parts lines use?",
+      "blocking": false,
+      "whyItMatters": "Draft invoices must use the items the accountant already reports on.",
+      "defaultAssumption": "One existing service item per trade and one parts item, with the part description on each line."
+    }
+  ],
+  "outOfScope": []
+}

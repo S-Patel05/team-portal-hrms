@@ -1,0 +1,652 @@
+{
+  "projectSummary": "Bluewater Yacht Services in Fort Lauderdale manages about 60 yachts and does walk-in repair work with 14 technicians. Jobs arrive by phone and WhatsApp, are tracked in a Google Sheet and recorded on paper job sheets that the office admin re-types into QuickBooks Online, so invoices go out one to two weeks late. Vessel data sits in an Excel file and scheduled services have been missed. The owner wants faster invoicing, no missed services, status and photos for yacht owners, and a live view of open jobs, without replacing QuickBooks or payroll.",
+  "goals": [
+    {
+      "id": "G1",
+      "statement": "Send invoices within two days of a job being finished, without re-typing job sheets.",
+      "successMeasure": "Invoice sent within two days of job completion.",
+      "evidence": [
+        {
+          "evidenceId": "E021",
+          "quote": "If invoices went out within two days of the job being finished"
+        },
+        {
+          "evidenceId": "E009",
+          "quote": "I just want to stop typing everything twice."
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "statement": "Never miss a scheduled service again.",
+      "successMeasure": "Zero missed scheduled services per season.",
+      "evidence": [
+        {
+          "evidenceId": "E021",
+          "quote": "we never missed a scheduled service again"
+        },
+        {
+          "evidenceId": "E011",
+          "quote": "We missed two 250-hour services last season"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "statement": "Owners know what is happening with their boat, with photos, without calling.",
+      "successMeasure": "",
+      "evidence": [
+        {
+          "evidenceId": "E012",
+          "quote": "Owners also want to know what is happening with their boat without calling me."
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "statement": "The owner sees which jobs are open and where each technician is working, without calling around.",
+      "successMeasure": "",
+      "evidence": [
+        {
+          "evidenceId": "E019",
+          "quote": "I want to know where every tech is during the day and which jobs are open, without calling around."
+        }
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "P1",
+      "name": "Owner (Dana Ruiz)",
+      "description": "Runs the business; wants visibility of open jobs and cash flow.",
+      "headcount": "1",
+      "evidence": [
+        {
+          "evidenceId": "E019",
+          "quote": "which jobs are open, without calling around"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Operations manager (Luis Ortega)",
+      "description": "Takes job requests, records them in the tracker and dispatches technicians.",
+      "headcount": "1",
+      "evidence": [
+        {
+          "evidenceId": "E003",
+          "quote": "I write every job into our Google Sheet, the job tracker, and then I text the techs where to go."
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Office admin (Priya)",
+      "description": "Re-types job sheets into QuickBooks Online and marks jobs invoiced.",
+      "headcount": "1",
+      "evidence": [
+        {
+          "evidenceId": "E007",
+          "quote": "Priya, our office admin, re-types every job sheet into QuickBooks Online"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Field technician",
+      "description": "Mechanics, electricians and detailers who do the work on board and fill in job sheets.",
+      "headcount": "14",
+      "evidence": [
+        {
+          "evidenceId": "E004",
+          "quote": "We have 14 technicians: mechanics, electricians and detailers."
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Yacht manager (captain)",
+      "description": "Captains who manage boats for owners and talk to them most days.",
+      "headcount": "3",
+      "evidence": [
+        {
+          "evidenceId": "E028",
+          "quote": "we have 3 yacht managers"
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Yacht owner",
+      "description": "Owns a managed or walk-in vessel; approves extra work and pays invoices.",
+      "headcount": "about 60 managed",
+      "evidence": [
+        {
+          "evidenceId": "E001",
+          "quote": "We look after about 60 yachts under management"
+        }
+      ]
+    }
+  ],
+  "currentSystems": [
+    {
+      "id": "S1",
+      "name": "QuickBooks Online",
+      "usedFor": "Invoicing and accounting; the accountant works in it.",
+      "disposition": "keep",
+      "evidence": [
+        {
+          "evidenceId": "E009",
+          "quote": "I don't want to replace QuickBooks"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Google Sheet job tracker",
+      "usedFor": "List of jobs, technicians, status, hours and invoiced flag.",
+      "disposition": "replace",
+      "evidence": [
+        {
+          "evidenceId": "E003",
+          "quote": "I write every job into our Google Sheet, the job tracker"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Excel fleet list",
+      "usedFor": "Vessels, engine hours, last service and owner contacts.",
+      "disposition": "replace",
+      "evidence": [
+        {
+          "evidenceId": "E010",
+          "quote": "it's all in an Excel file on my laptop"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "Paper job sheets",
+      "usedFor": "Technicians' record of hours, parts and work done.",
+      "disposition": "replace",
+      "evidence": [
+        {
+          "evidenceId": "E005",
+          "quote": "The techs fill in a paper job sheet on the boat."
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "WhatsApp",
+      "usedFor": "Job requests from owners and work photos from technicians.",
+      "disposition": "replace",
+      "evidence": [
+        {
+          "evidenceId": "E013",
+          "quote": "the techs send photos on WhatsApp and they get lost"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "name": "ADP payroll",
+      "usedFor": "Payroll.",
+      "disposition": "keep",
+      "evidence": [
+        {
+          "evidenceId": "E017",
+          "quote": "Payroll is ADP and it works."
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M1",
+      "code": "VES",
+      "name": "Vessel and owner registry",
+      "purpose": "One place for vessels, engines, hour readings, service history and owner and yacht manager contacts.",
+      "classification": "build",
+      "classificationWhy": "The Excel fleet list cannot drive reminders or job history, and no kept tool holds vessel data.",
+      "capabilities": [
+        "Vessel records with engines and generators",
+        "Owner and yacht manager contacts",
+        "Engine and generator hour readings",
+        "Service history per vessel"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "E010",
+          "quote": "Engine hours, last service, owner contacts, it's all in an Excel file on my laptop."
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "code": "WO",
+      "name": "Work orders and dispatch",
+      "purpose": "Create, schedule, assign and track jobs, including extra-work approvals and owner status emails.",
+      "classification": "build",
+      "classificationWhy": "The Google Sheet cannot assign work, track approvals or notify owners, and QuickBooks has no job workflow.",
+      "capabilities": [
+        "Job intake",
+        "Scheduling and assignment",
+        "Status board",
+        "Extra-work approval",
+        "Owner status emails with photos"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "E003",
+          "quote": "I write every job into our Google Sheet"
+        },
+        {
+          "evidenceId": "E019",
+          "quote": "which jobs are open"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "code": "TECH",
+      "name": "Technician mobile job sheets",
+      "purpose": "Technicians record time, parts, notes and before and after photos on their own phones, including without signal.",
+      "classification": "build",
+      "classificationWhy": "Paper sheets are the root of the double entry; generic form apps cannot link time and parts to jobs and invoices.",
+      "capabilities": [
+        "My jobs list",
+        "Check in and out",
+        "Time and parts entry",
+        "Before and after photos",
+        "Offline capture"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "E005",
+          "quote": "The techs fill in a paper job sheet on the boat."
+        },
+        {
+          "evidenceId": "E016",
+          "quote": "They all use their own phones, iPhone and Android"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "code": "QBO",
+      "name": "QuickBooks Online invoicing link",
+      "purpose": "Turn completed jobs into draft invoices in QuickBooks Online with labor by trade and parts lines.",
+      "classification": "connect",
+      "classificationWhy": "QuickBooks Online works and stays; only the re-typing between job sheets and invoices is removed.",
+      "capabilities": [
+        "Draft invoice per completed job",
+        "Labor lines by trade",
+        "Parts lines",
+        "Invoiced status back to the job"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "E007",
+          "quote": "re-types every job sheet into QuickBooks Online to make the invoice"
+        },
+        {
+          "evidenceId": "E031",
+          "quote": "We bill labor by trade in QuickBooks"
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "code": "REM",
+      "name": "Maintenance reminders",
+      "purpose": "Track service intervals by engine hours and time and raise service jobs before they are due.",
+      "classification": "automate",
+      "classificationWhy": "Missed services come from nobody checking a spreadsheet; the check can run automatically.",
+      "capabilities": [
+        "Service intervals per engine and generator",
+        "Due-soon list",
+        "Draft service jobs"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "E011",
+          "quote": "We missed two 250-hour services last season"
+        },
+        {
+          "evidenceId": "E032",
+          "quote": "Generators have their own service interval"
+        }
+      ]
+    }
+  ],
+  "dataEntities": [
+    {
+      "id": "D1",
+      "name": "Vessel",
+      "keyFields": [
+        "name",
+        "make and model",
+        "marina and slip",
+        "owner",
+        "yacht manager",
+        "engines",
+        "generators"
+      ],
+      "systemOfRecord": "New registry (today: Excel fleet list)",
+      "evidence": [
+        {
+          "evidenceId": "E027",
+          "quote": "Sea Clarity (Viking 52)"
+        },
+        {
+          "evidenceId": "E010",
+          "quote": "Engine hours, last service, owner contacts"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "Owner",
+      "keyFields": [
+        "name or company",
+        "email",
+        "phone"
+      ],
+      "systemOfRecord": "New registry; customer also exists in QuickBooks Online",
+      "evidence": [
+        {
+          "evidenceId": "E010",
+          "quote": "owner contacts"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "Job",
+      "keyFields": [
+        "job number",
+        "date in",
+        "vessel",
+        "work requested",
+        "technicians",
+        "status",
+        "hours",
+        "parts",
+        "invoiced"
+      ],
+      "systemOfRecord": "New work orders (today: Google Sheet)",
+      "evidence": [
+        {
+          "evidenceId": "E022",
+          "quote": "| Job # | Date in | Vessel | Owner | Marina / slip | Work requested | Tech | Status | Hours | Parts | Invoiced |"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "Time entry",
+      "keyFields": [
+        "job",
+        "technician",
+        "trade",
+        "hours (half-hour steps)"
+      ],
+      "systemOfRecord": "New job sheets",
+      "evidence": [
+        {
+          "evidenceId": "E024",
+          "quote": "Hours are per tech, rounded to the half hour."
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "Part line",
+      "keyFields": [
+        "job",
+        "description",
+        "supplier",
+        "quantity"
+      ],
+      "systemOfRecord": "New job sheets",
+      "evidence": [
+        {
+          "evidenceId": "E018",
+          "quote": "We buy parts per job from the supplier and put them on that job."
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "Photo",
+      "keyFields": [
+        "job",
+        "before or after",
+        "taken by",
+        "taken at"
+      ],
+      "systemOfRecord": "New job sheets",
+      "evidence": [
+        {
+          "evidenceId": "E030",
+          "quote": "Every job needs before and after photos."
+        }
+      ]
+    }
+  ],
+  "integrations": [
+    {
+      "id": "I1",
+      "system": "QuickBooks Online",
+      "direction": "outbound",
+      "dataExchanged": "Draft invoices with labor lines by trade and parts lines; customer reference.",
+      "trigger": "",
+      "evidence": [
+        {
+          "evidenceId": "E031",
+          "quote": "We bill labor by trade in QuickBooks, so the mechanic hours and the detailing hours go on different lines."
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "system": "Email to owners",
+      "direction": "outbound",
+      "dataExchanged": "Job status and photos.",
+      "trigger": "",
+      "evidence": [
+        {
+          "evidenceId": "E012",
+          "quote": "Photos of the work would help a lot."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "K1",
+      "kind": "deadline",
+      "statement": "Live before the season starts in November 2027.",
+      "evidence": [
+        {
+          "evidenceId": "E020",
+          "quote": "We need this running before the season starts next November."
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "kind": "technical",
+      "statement": "Technician app must work on their own iPhone and Android phones.",
+      "evidence": [
+        {
+          "evidenceId": "E016",
+          "quote": "so it has to work on both"
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "kind": "technical",
+      "statement": "Signal at some marinas is poor.",
+      "evidence": [
+        {
+          "evidenceId": "E015",
+          "quote": "Signal at some marinas is terrible."
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "kind": "organisational",
+      "statement": "Payroll stays with ADP.",
+      "evidence": [
+        {
+          "evidenceId": "E017",
+          "quote": "Leave payroll alone."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "250-hour service",
+      "meaning": "Engine service due every 250 engine hours.",
+      "evidenceId": "E011"
+    },
+    {
+      "term": "Job sheet",
+      "meaning": "The technician's record of hours, parts and work done on a job.",
+      "evidenceId": "E005"
+    },
+    {
+      "term": "Yacht manager",
+      "meaning": "A captain who manages boats for owners on Bluewater's behalf.",
+      "evidenceId": "E028"
+    },
+    {
+      "term": "Slip",
+      "meaning": "",
+      "evidenceId": "E022"
+    },
+    {
+      "term": "Waiting approval",
+      "meaning": "Job status while extra work waits for approval.",
+      "evidenceId": "E023"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "U1",
+      "area": "WO",
+      "gap": "Who approves extra work and up to what amount is unclear.",
+      "impact": "blocking",
+      "relatedIds": [
+        "X1",
+        "M2"
+      ]
+    },
+    {
+      "id": "U2",
+      "area": "scope",
+      "gap": "Whether owners and yacht managers log in, or only receive updates, is not stated.",
+      "impact": "blocking",
+      "relatedIds": [
+        "P5",
+        "P6",
+        "G3"
+      ]
+    },
+    {
+      "id": "U3",
+      "area": "TECH",
+      "gap": "Whether job sheets must work fully offline is not confirmed.",
+      "impact": "important",
+      "relatedIds": [
+        "K3",
+        "M3"
+      ]
+    },
+    {
+      "id": "U4",
+      "area": "QBO",
+      "gap": "Which QuickBooks items labor and parts lines map to is not known.",
+      "impact": "important",
+      "relatedIds": [
+        "I1",
+        "M4"
+      ]
+    },
+    {
+      "id": "U5",
+      "area": "REM",
+      "gap": "Service intervals (hours, months or both) per engine and generator are not confirmed.",
+      "impact": "important",
+      "relatedIds": [
+        "M5"
+      ]
+    },
+    {
+      "id": "U6",
+      "area": "REM",
+      "gap": "How engine-hour readings are captured is not known.",
+      "impact": "important",
+      "relatedIds": [
+        "M5",
+        "D1"
+      ]
+    },
+    {
+      "id": "U7",
+      "area": "nfr",
+      "gap": "Job volume per week is not stated.",
+      "impact": "minor",
+      "relatedIds": []
+    },
+    {
+      "id": "U8",
+      "area": "data",
+      "gap": "How long photos must be kept is not stated.",
+      "impact": "minor",
+      "relatedIds": [
+        "D6"
+      ]
+    },
+    {
+      "id": "U9",
+      "area": "TECH",
+      "gap": "Whether 'where every tech is' means job check-ins or live GPS location is unclear.",
+      "impact": "blocking",
+      "relatedIds": [
+        "G4",
+        "M3"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "X1",
+      "description": "Extra-work approval for WO: the call says the owner approves anything over $500, the email says yacht managers approve up to $1,000.",
+      "evidenceIds": [
+        "E014",
+        "E029"
+      ]
+    }
+  ],
+  "outOfScopeSignals": [
+    {
+      "statement": "Payroll (stays with ADP).",
+      "evidenceId": "E017"
+    },
+    {
+      "statement": "Parts stock room or inventory management (parts are bought per job).",
+      "evidenceId": "E018"
+    },
+    {
+      "statement": "Replacing QuickBooks Online.",
+      "evidenceId": "E009"
+    }
+  ]
+}

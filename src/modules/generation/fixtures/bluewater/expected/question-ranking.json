@@ -1,0 +1,82 @@
+[
+  {
+    "topicKey": "wo_extra_work_approval",
+    "area": "WO",
+    "blocking": true,
+    "priorityScore": 141.4,
+    "selected": true,
+    "dropReason": null
+  },
+  {
+    "topicKey": "tech_location",
+    "area": "TECH",
+    "blocking": true,
+    "priorityScore": 141.2,
+    "selected": true,
+    "dropReason": null
+  },
+  {
+    "topicKey": "owner_access_mode",
+    "area": "scope",
+    "blocking": true,
+    "priorityScore": 134.9,
+    "selected": true,
+    "dropReason": null
+  },
+  {
+    "topicKey": "tech_offline",
+    "area": "TECH",
+    "blocking": false,
+    "priorityScore": 31.2,
+    "selected": true,
+    "dropReason": null
+  },
+  {
+    "topicKey": "yacht_manager_access",
+    "area": "scope",
+    "blocking": false,
+    "priorityScore": 29.9,
+    "selected": true,
+    "dropReason": null
+  },
+  {
+    "topicKey": "rem_hours_source",
+    "area": "REM",
+    "blocking": false,
+    "priorityScore": 24.1,
+    "selected": true,
+    "dropReason": null
+  },
+  {
+    "topicKey": "rem_intervals",
+    "area": "REM",
+    "blocking": false,
+    "priorityScore": 24.1,
+    "selected": true,
+    "dropReason": null
+  },
+  {
+    "topicKey": "qbo_labor_items",
+    "area": "QBO",
+    "blocking": false,
+    "priorityScore": 20,
+    "selected": false,
+    "dropReason": "round_cap"
+  },
+  {
+    "topicKey": "photo_retention",
+    "area": "data",
+    "blocking": false,
+    "priorityScore": 12.2,
+    "selected": false,
+    "dropReason": "round_cap"
+  },
+  {
+    "topicKey": "weekly_job_volume",
+    "area": "nfr",
+    "blocking": false,
+    "priorityScore": 12,
+    "selected": false,
+    "dropReason": "round_cap"
+  }
+]

@@ -1,0 +1,277 @@
+{
+  "_note": "Section rewrite (SPEC-05) for module:REM. Anchors are LOCAL to the section (renderWithAnchors over the section's blocks: B001 = the module heading, B003 = purpose paragraph, B005 = the story, B007-B011 = rules, B015 = permissions table). Unchanged items keep their anchors and wording; the demo shows the resulting suggestion diff.",
+  "request": {
+    "sectionKey": "module:REM",
+    "actor": "Alex Morgan",
+    "instruction": "Let Luis switch reminders off for a vessel that is laid up or out of the water, and make sure a reminder is never sent twice for the same service."
+  },
+  "output": {
+    "sectionKey": "module:REM",
+    "classification": "automate",
+    "paragraphs": [
+      {
+        "anchor": "B003",
+        "text": "Maintenance reminders remove the need to watch the fleet list. Every night the system checks each engine and generator against its service interval and puts a draft service job on the operations manager's due-soon list; nothing is scheduled or sent to an owner until he confirms it. Vessels that are laid up are paused, and each service is raised only once.",
+        "tone": "plain"
+      }
+    ],
+    "bullets": [],
+    "tables": [
+      {
+        "anchor": "B015",
+        "caption": "Permissions",
+        "columns": [
+          "Action",
+          "Owner",
+          "Operations manager",
+          "Office admin",
+          "Yacht manager",
+          "Field technician"
+        ],
+        "rows": [
+          [
+            "See the due-soon list",
+            "Yes",
+            "Yes",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Confirm or dismiss a draft service job",
+            "",
+            "Yes",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Mark a vessel laid up",
+            "Yes",
+            "Yes",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ],
+    "diagrams": [],
+    "requirements": [
+      {
+        "anchor": "B007",
+        "rationale": "",
+        "localId": "REM-R1",
+        "kind": "business_rule",
+        "title": "Main engine interval",
+        "statement": "The system shall treat a main engine as due for service at 250 engine hours or 12 months after its last service, whichever comes first.",
+        "priority": "must",
+        "classification": "automate",
+        "provenance": {
+          "kind": "client_stated",
+          "evidenceId": "A006",
+          "quote": "Whichever comes first: 250 engine hours or 12 months for main engines",
+          "note": ""
+        }
+      },
+      {
+        "anchor": "B008",
+        "rationale": "",
+        "localId": "REM-R2",
+        "kind": "business_rule",
+        "title": "Generator interval",
+        "statement": "The system shall treat a generator as due for service at 200 hours after its last service.",
+        "priority": "must",
+        "classification": "automate",
+        "provenance": {
+          "kind": "client_stated",
+          "evidenceId": "A006",
+          "quote": "200 hours for generators.",
+          "note": ""
+        }
+      },
+      {
+        "anchor": "B009",
+        "rationale": "Leaves time to book the visit.",
+        "localId": "REM-R3",
+        "kind": "business_rule",
+        "title": "Due-soon window",
+        "statement": "When an engine or generator is within 25 hours or 30 days of being due, the system shall list its vessel on the operations manager's due-soon list.",
+        "priority": "must",
+        "classification": "automate",
+        "provenance": {
+          "kind": "standard_practice",
+          "evidenceId": "",
+          "quote": "",
+          "note": "Advance window so the service can be booked before it is due."
+        }
+      },
+      {
+        "anchor": "B010",
+        "rationale": "",
+        "localId": "REM-R4",
+        "kind": "functional",
+        "title": "Draft service job",
+        "statement": "When a vessel enters the due-soon list, the system shall create a draft service job for it that the operations manager confirms or dismisses.",
+        "priority": "must",
+        "classification": "automate",
+        "provenance": {
+          "kind": "inferred",
+          "evidenceId": "E011",
+          "quote": "",
+          "note": "Missed services came from nobody checking; a draft job puts the check in front of Luis."
+        }
+      },
+      {
+        "anchor": "B011",
+        "rationale": "Hour-based reminders are only as good as the last reading.",
+        "localId": "REM-R5",
+        "kind": "business_rule",
+        "title": "Stale hour readings",
+        "statement": "If an engine's latest hour reading is more than 60 days old, then the system shall flag the vessel as Reading needed on the due-soon list.",
+        "priority": "should",
+        "classification": "automate",
+        "provenance": {
+          "kind": "standard_practice",
+          "evidenceId": "",
+          "quote": "",
+          "note": "Flag stale inputs to an automated rule."
+        }
+      },
+      {
+        "anchor": "",
+        "localId": "REM-R6",
+        "kind": "functional",
+        "title": "Mark a vessel laid up",
+        "statement": "The system shall let the operations manager mark a vessel as laid up from a date and clear the mark when it returns to service.",
+        "rationale": "Boats in storage or out of the water should not raise reminders.",
+        "priority": "must",
+        "classification": "automate",
+        "provenance": {
+          "kind": "assumption",
+          "evidenceId": "",
+          "quote": "",
+          "note": "Requested by the company (Alex Morgan) during review; confirm with Bluewater."
+        }
+      },
+      {
+        "anchor": "",
+        "localId": "REM-R7",
+        "kind": "business_rule",
+        "title": "No reminders while laid up",
+        "statement": "While a vessel is marked laid up, the system shall not list it as due soon or create draft service jobs for it.",
+        "rationale": "",
+        "priority": "must",
+        "classification": "automate",
+        "provenance": {
+          "kind": "assumption",
+          "evidenceId": "",
+          "quote": "",
+          "note": "Requested by the company during review; confirm with Bluewater."
+        }
+      },
+      {
+        "anchor": "",
+        "localId": "REM-R8",
+        "kind": "business_rule",
+        "title": "One reminder per service",
+        "statement": "The system shall create at most one draft service job per engine or generator and service interval until that service is recorded as done or the draft is dismissed.",
+        "rationale": "A reminder must never be raised twice for the same service.",
+        "priority": "must",
+        "classification": "automate",
+        "provenance": {
+          "kind": "standard_practice",
+          "evidenceId": "",
+          "quote": "",
+          "note": "Automated reminders are idempotent per due event."
+        }
+      }
+    ],
+    "stories": [
+      {
+        "anchor": "B005",
+        "localId": "REM-S1",
+        "title": "Confirm a due service",
+        "asA": "operations manager",
+        "iWant": "to see which boats are due for service and confirm a draft job",
+        "soThat": "no scheduled service is missed",
+        "priority": "must",
+        "classification": "automate",
+        "satisfies": [
+          "REM-R1",
+          "REM-R2",
+          "REM-R3",
+          "REM-R4",
+          "REM-R7",
+          "REM-R8"
+        ],
+        "provenance": {
+          "kind": "client_stated",
+          "evidenceId": "E021",
+          "quote": "we never missed a scheduled service again",
+          "note": ""
+        },
+        "criteria": [
+          {
+            "kind": "happy",
+            "given": "Sea Clarity's port engine was serviced at 1,000 hours and now reads 1,230 hours",
+            "when": "Luis opens the due-soon list",
+            "then": "Sea Clarity is listed with a draft 250-hour service job that he can confirm"
+          },
+          {
+            "kind": "boundary",
+            "given": "a generator was serviced at 400 hours and now reads 575 hours",
+            "when": "the nightly check runs",
+            "then": "the vessel appears on the due-soon list because it is exactly 25 hours from due"
+          },
+          {
+            "kind": "negative",
+            "given": "Luis dismisses a draft job for Blue Note",
+            "when": "the nightly check runs again the next day",
+            "then": "no new draft job is created for the same service until Luis restores it"
+          },
+          {
+            "kind": "negative",
+            "given": "Halcyon is marked laid up and its port engine is 240 hours past its last service",
+            "when": "the nightly check runs",
+            "then": "Halcyon is not listed as due soon and no draft service job is created"
+          },
+          {
+            "kind": "boundary",
+            "given": "a draft 250-hour service job already exists for Sea Clarity's port engine",
+            "when": "the nightly check runs again",
+            "then": "no second draft job is created for the same engine and interval"
+          }
+        ]
+      }
+    ],
+    "nfrs": [],
+    "useCases": [],
+    "edgeCases": [
+      "Vessel with no hour reading: listed as Reading needed; no hour-based draft job is created.",
+      "Draft job confirmed for a vessel that already has an open service job: rejected with \"A service job is already open\"; the existing job stays.",
+      "Vessel marked laid up with an open draft service job: the draft is dismissed automatically and shown to Luis; confirmed jobs stay."
+    ],
+    "acceptance": {
+      "milestone": "3",
+      "conditions": [
+        "Every vessel within 25 hours or 30 days of a due service appears on the list in a check of the full fleet.",
+        "No draft job is sent to an owner without confirmation in 10 out of 10 tests.",
+        "No draft job is created for a laid-up vessel, and none twice for the same service, in 10 out of 10 tests."
+      ]
+    },
+    "glossary": [],
+    "assumptions": [],
+    "risks": [],
+    "openQuestions": [
+      {
+        "anchor": "",
+        "text": "When a laid-up vessel returns to service and its 12 months passed during the lay-up, should the service be due right away?",
+        "blocking": false,
+        "whyItMatters": "It decides whether boats coming out of storage go straight onto the due-soon list.",
+        "defaultAssumption": "Yes, the vessel appears on the due-soon list on the day it returns to service."
+      }
+    ],
+    "outOfScope": []
+  }
+}

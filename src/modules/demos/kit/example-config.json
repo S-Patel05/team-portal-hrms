@@ -1,0 +1,775 @@
+{
+  "$schema": "../demo-config.schema.json",
+  "version": 1,
+  "meta": {
+    "specVersion": "v1.3 (baseline)",
+    "tier": "pro",
+    "generatedAt": "2026-11-24"
+  },
+  "brand": {
+    "product": "Dockside",
+    "client": "Harbor & Pine Marine Service",
+    "builtBy": "The company",
+    "theme": "light"
+  },
+  "locale": {
+    "code": "en-US",
+    "currency": "USD"
+  },
+  "seed": 4127,
+  "defaultRole": "owner",
+  "defaultTier": "pro",
+  "icons": {
+    "wrench": "<path d=\"M14.7 6.3a4 4 0 0 0 5 5L21 10a5.5 5.5 0 0 1-7.6 5L6.5 21.9a2.1 2.1 0 0 1-3-3L10.4 12A5.5 5.5 0 0 1 15.4 3.5L14 4.8a4 4 0 0 0 .7 1.5z\"/>",
+    "anchor": "<circle cx=\"12\" cy=\"5\" r=\"2.5\"/><path d=\"M12 7.5V21M5 12H2.5a9.5 9.5 0 0 0 19 0H19M8 10.5h8\"/>"
+  },
+  "tones": {
+    "Scheduled": "info",
+    "In progress": "warn",
+    "Awaiting parts": "bad",
+    "Completed": "good",
+    "Paid": "good",
+    "Sent": "info",
+    "Overdue": "bad",
+    "Due soon": "warn"
+  },
+  "roles": [
+    {
+      "id": "owner",
+      "name": "Owner",
+      "person": {
+        "name": "Rhea Castillo",
+        "title": "Owner"
+      },
+      "home": "today"
+    },
+    {
+      "id": "manager",
+      "name": "Service manager",
+      "person": {
+        "name": "Jordan Ellis",
+        "title": "Service manager"
+      },
+      "home": "today"
+    },
+    {
+      "id": "tech",
+      "name": "Technician",
+      "person": {
+        "name": "Dana Ruiz",
+        "title": "Marine technician"
+      },
+      "home": "workorders",
+      "scope": {
+        "workOrders": {
+          "tech": "Dana Ruiz"
+        }
+      }
+    }
+  ],
+  "tiers": [
+    {
+      "id": "basic",
+      "name": "Jobs",
+      "modules": [
+        "today",
+        "workorders",
+        "new"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Jobs + billing",
+      "modules": [
+        "today",
+        "workorders",
+        "new",
+        "schedule",
+        "invoices"
+      ]
+    },
+    {
+      "id": "max",
+      "name": "Full desk",
+      "modules": [
+        "today",
+        "workorders",
+        "new",
+        "schedule",
+        "invoices",
+        "reports"
+      ]
+    }
+  ],
+  "requirements": {
+    "REQ-WO-001": {
+      "title": "Open, active and stalled work at a glance",
+      "priority": "Must",
+      "kind": "Build",
+      "story": "As the owner, I want today’s workload in one view so I can spot stalled jobs early."
+    },
+    "REQ-WO-003": {
+      "title": "Search and filter work orders by status",
+      "priority": "Must",
+      "kind": "Build"
+    },
+    "REQ-WO-004": {
+      "title": "Create a work order against a known vessel",
+      "priority": "Must",
+      "kind": "Build",
+      "story": "As a service manager, I want to log a job in under a minute."
+    },
+    "REQ-WO-005": {
+      "title": "Technician marks a job complete from the list",
+      "priority": "Must",
+      "kind": "Build"
+    },
+    "REQ-WO-006": {
+      "title": "Technicians see only the jobs assigned to them",
+      "priority": "Must",
+      "kind": "Build"
+    },
+    "REQ-SC-001": {
+      "title": "Week board of jobs per technician",
+      "priority": "Should",
+      "kind": "Build"
+    },
+    "REQ-IN-001": {
+      "title": "Completed work becomes a QuickBooks invoice",
+      "priority": "Must",
+      "kind": "Connect"
+    },
+    "REQ-IN-002": {
+      "title": "One-click reminder on overdue invoices",
+      "priority": "Should",
+      "kind": "Automate"
+    },
+    "REQ-RP-001": {
+      "title": "Value by job type, month to date",
+      "priority": "Could",
+      "kind": "Build"
+    }
+  },
+  "datasets": {
+    "vessels": {
+      "rows": [
+        {
+          "name": "Salt Ledger",
+          "model": "Grady-White Canyon 376",
+          "length": 37,
+          "owner": "Peter Lindqvist",
+          "slip": "B-14",
+          "lastService": "@-41d"
+        },
+        {
+          "name": "Blue Heron II",
+          "model": "Sea Ray Sundancer 320",
+          "length": 32,
+          "owner": "Marisol Ortega",
+          "slip": "A-03",
+          "lastService": "@-12d"
+        },
+        {
+          "name": "Second Wind",
+          "model": "Boston Whaler 280 Outrage",
+          "length": 28,
+          "owner": "Gary Feldman",
+          "slip": "C-22",
+          "lastService": "@-88d"
+        },
+        {
+          "name": "Low Tide Lounge",
+          "model": "Bennington 25 QX",
+          "length": 25,
+          "owner": "Tamika Brooks",
+          "slip": "D-07",
+          "lastService": "@-6d"
+        },
+        {
+          "name": "Halcyon",
+          "model": "Hatteras GT45",
+          "length": 45,
+          "owner": "Ellis & Ward LLC",
+          "slip": "A-11",
+          "lastService": "@-20d"
+        }
+      ]
+    },
+    "workOrders": {
+      "rows": [
+        {
+          "id": "WO-1062",
+          "vessel": "Halcyon",
+          "service": "Generator repair",
+          "tech": "Dana Ruiz",
+          "status": "Awaiting parts",
+          "opened": "@-2d 10:15",
+          "due": "@3d",
+          "estimate": 2840
+        },
+        {
+          "id": "WO-1061",
+          "vessel": "Salt Ledger",
+          "service": "Engine service",
+          "tech": "Malik Grant",
+          "status": "In progress",
+          "opened": "@-1d 08:40",
+          "due": "@1d",
+          "estimate": 1950
+        }
+      ],
+      "generate": {
+        "count": 46,
+        "fields": {
+          "id": {
+            "seq": "WO-{n}",
+            "start": 1015
+          },
+          "vessel": {
+            "ref": "vessels.name"
+          },
+          "service": {
+            "pick": [
+              "Engine service",
+              "Hull cleaning",
+              "Electrical",
+              "Bottom paint",
+              "Winterization",
+              "Generator repair"
+            ]
+          },
+          "tech": {
+            "weighted": {
+              "Dana Ruiz": 4,
+              "Malik Grant": 4,
+              "Tess Okafor": 3,
+              "Luis Bravo": 2
+            }
+          },
+          "status": {
+            "weighted": {
+              "Scheduled": 4,
+              "In progress": 3,
+              "Awaiting parts": 1,
+              "Completed": 6,
+              "Invoiced": 3
+            }
+          },
+          "opened": {
+            "date": [
+              -13,
+              0
+            ]
+          },
+          "due": {
+            "date": [
+              -4,
+              9
+            ]
+          },
+          "estimate": {
+            "money": [
+              240,
+              6400
+            ],
+            "step": 10
+          }
+        }
+      }
+    },
+    "invoices": {
+      "generate": {
+        "count": 18,
+        "fields": {
+          "id": {
+            "seq": "INV-{n}",
+            "start": 2205
+          },
+          "vessel": {
+            "ref": "vessels.name"
+          },
+          "amount": {
+            "money": [
+              380,
+              7200
+            ],
+            "step": 5
+          },
+          "status": {
+            "weighted": {
+              "Paid": 6,
+              "Sent": 4,
+              "Due soon": 2,
+              "Overdue": 2
+            }
+          },
+          "issued": {
+            "date": [
+              -40,
+              -1
+            ]
+          }
+        }
+      }
+    },
+    "activity": {
+      "rows": [
+        {
+          "title": "Malik Grant started WO-1061 on Salt Ledger",
+          "who": "Engine bay",
+          "at": "@0d 08:52"
+        },
+        {
+          "title": "Parts ordered for WO-1062: Kohler exhaust elbow",
+          "who": "Dana Ruiz",
+          "at": "@0d 08:10"
+        },
+        {
+          "title": "Mira Sol picked up after detailing",
+          "who": "Front desk",
+          "at": "@-1d 16:35"
+        }
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "today",
+      "title": "Today",
+      "icon": "home",
+      "group": "Service",
+      "reqs": "REQ-WO-001",
+      "description": "What the yard is working on, what is stuck, and what changed today.",
+      "actions": [
+        {
+          "label": "New work order",
+          "route": "new",
+          "icon": "plus",
+          "primary": true,
+          "roles": [
+            "owner",
+            "manager"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "stats",
+          "dataset": "workOrders",
+          "req": "REQ-WO-001",
+          "items": [
+            {
+              "label": "Open work orders",
+              "where": {
+                "status": [
+                  "Scheduled",
+                  "In progress",
+                  "Awaiting parts"
+                ]
+              },
+              "note": "Not yet completed"
+            },
+            {
+              "label": "Waiting on parts",
+              "where": {
+                "status": "Awaiting parts"
+              },
+              "note": "Chase these first"
+            },
+            {
+              "label": "Open estimate value",
+              "agg": "sum",
+              "field": "estimate",
+              "where": {
+                "status": [
+                  "Scheduled",
+                  "In progress",
+                  "Awaiting parts"
+                ]
+              },
+              "format": "money0",
+              "note": "Approved, not yet billed"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "kind": "line",
+          "span": 8,
+          "title": "Work orders opened",
+          "sub": "Last 14 days.",
+          "dataset": "workOrders",
+          "byDate": {
+            "field": "opened",
+            "days": 14
+          },
+          "series": [
+            {
+              "name": "Opened"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "kind": "hbar",
+          "span": 4,
+          "title": "Where open work sits",
+          "sub": "By status, all technicians.",
+          "dataset": "workOrders",
+          "groupBy": "status",
+          "order": [
+            "Scheduled",
+            "In progress",
+            "Awaiting parts"
+          ]
+        },
+        {
+          "type": "list",
+          "span": 12,
+          "title": "Since this morning",
+          "dataset": "activity",
+          "primary": "{title}",
+          "secondary": "{who}",
+          "time": "at",
+          "limit": 3
+        }
+      ]
+    },
+    {
+      "id": "workorders",
+      "title": "Work orders",
+      "icon": "wrench",
+      "group": "Service",
+      "reqs": "REQ-WO-003 REQ-WO-006",
+      "description": "Every job in the yard. Technicians see only their own.",
+      "actions": [
+        {
+          "label": "New work order",
+          "route": "new",
+          "icon": "plus",
+          "primary": true,
+          "roles": [
+            "owner",
+            "manager"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "req": "REQ-WO-003 REQ-WO-005",
+          "title": "All work orders",
+          "noun": "Work orders",
+          "dataset": "workOrders",
+          "filterBy": "status",
+          "filterOrder": [
+            "Scheduled",
+            "In progress",
+            "Awaiting parts",
+            "Completed",
+            "Invoiced"
+          ],
+          "searchPlaceholder": "Search vessel, job or WO number",
+          "sort": {
+            "key": "opened",
+            "dir": "desc"
+          },
+          "limit": 10,
+          "columns": [
+            {
+              "key": "id",
+              "label": "WO"
+            },
+            {
+              "key": "vessel",
+              "label": "Vessel"
+            },
+            {
+              "key": "service",
+              "label": "Job"
+            },
+            {
+              "key": "tech",
+              "label": "Technician",
+              "muted": true
+            },
+            {
+              "key": "status",
+              "label": "Status",
+              "format": "badge"
+            },
+            {
+              "key": "due",
+              "label": "Due",
+              "format": "date"
+            },
+            {
+              "key": "estimate",
+              "label": "Estimate",
+              "format": "money0"
+            }
+          ],
+          "actions": [
+            {
+              "label": "Mark complete",
+              "when": {
+                "status": "In progress"
+              },
+              "set": {
+                "status": "Completed"
+              },
+              "toast": "{id} on {vessel} marked complete.",
+              "confirm": {
+                "title": "Mark {id} complete?",
+                "body": "{service} on {vessel}. The customer gets a pickup text once this is saved.",
+                "ok": "Mark complete"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new",
+      "title": "New work order",
+      "icon": "plus",
+      "nav": false,
+      "parent": "workorders",
+      "roles": [
+        "owner",
+        "manager"
+      ],
+      "reqs": "REQ-WO-004",
+      "description": "Log the job against a vessel already on file. It lands on the board straight away.",
+      "blocks": [
+        {
+          "type": "form",
+          "title": "Job details",
+          "req": "REQ-WO-004",
+          "dataset": "workOrders",
+          "idField": "id",
+          "idPattern": "WO-{n}",
+          "submitLabel": "Create work order",
+          "cancel": "workorders",
+          "then": "workorders",
+          "success": "{id} created for {vessel}.",
+          "defaults": {
+            "status": "Scheduled",
+            "opened": "@0d"
+          },
+          "fields": [
+            {
+              "key": "vessel",
+              "label": "Vessel",
+              "type": "select",
+              "optionsFrom": "vessels.name",
+              "required": true,
+              "half": true
+            },
+            {
+              "key": "service",
+              "label": "Job",
+              "type": "select",
+              "required": true,
+              "half": true,
+              "options": [
+                "Engine service",
+                "Hull cleaning",
+                "Electrical",
+                "Bottom paint",
+                "Winterization",
+                "Generator repair"
+              ]
+            },
+            {
+              "key": "tech",
+              "label": "Technician",
+              "type": "select",
+              "required": true,
+              "half": true,
+              "options": [
+                "Dana Ruiz",
+                "Malik Grant",
+                "Tess Okafor",
+                "Luis Bravo"
+              ]
+            },
+            {
+              "key": "due",
+              "label": "Due date",
+              "type": "date",
+              "required": true,
+              "half": true,
+              "value": "@3d"
+            },
+            {
+              "key": "estimate",
+              "label": "Estimate",
+              "type": "money",
+              "required": true,
+              "half": true,
+              "placeholder": "1250",
+              "hint": "In US dollars, before tax."
+            },
+            {
+              "key": "notes",
+              "label": "Notes for the technician",
+              "type": "textarea",
+              "placeholder": "Port engine idles rough below 800 rpm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "Schedule",
+      "icon": "calendar",
+      "group": "Planning",
+      "roles": [
+        "owner",
+        "manager"
+      ],
+      "reqs": "REQ-SC-001",
+      "blurb": "A week board of every technician's jobs, so the service manager can rebalance work before it slips.",
+      "description": "The next seven days, one row per technician.",
+      "blocks": [
+        {
+          "type": "custom",
+          "view": "weekBoard",
+          "title": "This week",
+          "req": "REQ-SC-001"
+        }
+      ]
+    },
+    {
+      "id": "invoices",
+      "title": "Invoicing",
+      "icon": "receipt",
+      "group": "Planning",
+      "roles": [
+        "owner",
+        "manager"
+      ],
+      "reqs": "REQ-IN-001 REQ-IN-002",
+      "blurb": "Completed work orders become invoices in QuickBooks, and overdue ones get a reminder in one click.",
+      "description": "Invoices raised from completed work. QuickBooks stays the system of record.",
+      "blocks": [
+        {
+          "type": "stats",
+          "dataset": "invoices",
+          "items": [
+            {
+              "label": "Outstanding",
+              "agg": "sum",
+              "field": "amount",
+              "where": {
+                "status": [
+                  "Sent",
+                  "Due soon",
+                  "Overdue"
+                ]
+              },
+              "format": "money0"
+            },
+            {
+              "label": "Overdue",
+              "agg": "sum",
+              "field": "amount",
+              "where": {
+                "status": "Overdue"
+              },
+              "format": "money0",
+              "req": "REQ-IN-002"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "req": "REQ-IN-001",
+          "title": "Invoices",
+          "noun": "Invoices",
+          "dataset": "invoices",
+          "filterBy": "status",
+          "sort": {
+            "key": "issued",
+            "dir": "desc"
+          },
+          "limit": 8,
+          "columns": [
+            {
+              "key": "id",
+              "label": "Invoice"
+            },
+            {
+              "key": "vessel",
+              "label": "Vessel"
+            },
+            {
+              "key": "issued",
+              "label": "Issued",
+              "format": "date"
+            },
+            {
+              "key": "status",
+              "label": "Status",
+              "format": "badge"
+            },
+            {
+              "key": "amount",
+              "label": "Amount",
+              "format": "money"
+            }
+          ],
+          "actions": [
+            {
+              "label": "Send reminder",
+              "when": {
+                "status": "Overdue"
+              },
+              "toast": "Reminder queued for {id}. Demo only, nothing was sent."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Bulk reminders",
+          "tiers": [
+            "max"
+          ],
+          "text": "Send every overdue reminder at once."
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "title": "Reports",
+      "icon": "chart",
+      "group": "Insights",
+      "roles": [
+        "owner"
+      ],
+      "reqs": "REQ-RP-001",
+      "blurb": "Revenue by service type and technician utilisation, month to date.",
+      "description": "Month to date.",
+      "blocks": [
+        {
+          "type": "chart",
+          "kind": "hbar",
+          "title": "Estimate value by job type",
+          "req": "REQ-RP-001",
+          "dataset": "workOrders",
+          "groupBy": "service",
+          "series": [
+            {
+              "name": "Value",
+              "agg": "sum",
+              "field": "estimate"
+            }
+          ],
+          "format": "money0"
+        }
+      ]
+    }
+  ]
+}

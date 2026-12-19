@@ -1,0 +1,88 @@
+{
+  "sectionKey": "glossary",
+  "classification": "none",
+  "paragraphs": [],
+  "bullets": [],
+  "tables": [],
+  "diagrams": [],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [
+    {
+      "anchor": "",
+      "term": "Slip",
+      "definition": "The numbered berth at a marina where a vessel is kept, recorded with the marina name (for example Pier 66, slip 14)."
+    },
+    {
+      "anchor": "",
+      "term": "Engine hours",
+      "definition": "The running time shown on a vessel's engine or generator hour meter, used to decide when a service is due."
+    },
+    {
+      "anchor": "",
+      "term": "250-hour service",
+      "definition": "Routine main-engine service due every 250 engine hours or 12 months, whichever comes first."
+    },
+    {
+      "anchor": "",
+      "term": "Job",
+      "definition": "One piece of work on one vessel, from the request to the invoice, shown with a job number such as 2026-0412."
+    },
+    {
+      "anchor": "",
+      "term": "Job sheet",
+      "definition": "The technician's record of time, parts, notes and photos for a job, kept in the app instead of on paper."
+    },
+    {
+      "anchor": "",
+      "term": "Extra work",
+      "definition": "Work found during a job that was not in the original request and needs approval before it is done."
+    },
+    {
+      "anchor": "",
+      "term": "Yacht manager",
+      "definition": "A captain who manages boats for their owners on Bluewater's behalf and may approve extra work up to a limit."
+    },
+    {
+      "anchor": "",
+      "term": "Trade",
+      "definition": "The kind of labor a technician performs: mechanical, electrical or detailing. Labor is invoiced per trade."
+    },
+    {
+      "anchor": "",
+      "term": "Draft invoice",
+      "definition": "An invoice created in QuickBooks Online that the office admin reviews and sends; it is never sent automatically."
+    },
+    {
+      "anchor": "",
+      "term": "QuickBooks Online (QBO)",
+      "definition": "Bluewater's accounting system, kept as it is."
+    },
+    {
+      "anchor": "",
+      "term": "ADP",
+      "definition": "Bluewater's payroll provider, kept as it is."
+    },
+    {
+      "anchor": "",
+      "term": "Check-in",
+      "definition": "A technician starting work on a job in the app; it records the time, not the phone's location."
+    },
+    {
+      "anchor": "",
+      "term": "Laid up",
+      "definition": "A vessel stored or out of the water for a period, during which no service is expected."
+    }
+  ],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

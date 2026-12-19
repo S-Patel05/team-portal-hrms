@@ -1,0 +1,44 @@
+{
+  "name": "@team-portal/extension",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Team Portal for Chrome: clock, status, action items, leave, approvals, notifications and EOD from the browser toolbar and side panel.",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:dev": "wxt build --mode development",
+    "zip": "wxt zip",
+    "postinstall": "wxt prepare",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.3",
+    "clsx": "^2.1.1",
+    "eventsource-parser": "4.1.3",
+    "lucide-react": "^1.77.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "1.2.2",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "~6.0.3",
+    "vite": "8.2.6",
+    "vitest": "^5.1.1",
+    "wxt": "0.21.5"
+  }
+}

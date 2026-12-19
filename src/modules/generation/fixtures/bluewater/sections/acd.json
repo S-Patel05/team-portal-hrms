@@ -1,0 +1,107 @@
+{
+  "sectionKey": "acd",
+  "classification": "none",
+  "paragraphs": [],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Constraints",
+      "columns": [
+        "ID",
+        "Constraint",
+        "Source"
+      ],
+      "rows": [
+        [
+          "CON-1",
+          "Live in use before November 1, 2027",
+          "Blueprint call, 00:11:02"
+        ],
+        [
+          "CON-2",
+          "Technician app runs on personal iPhone and Android phones",
+          "Blueprint call, 00:08:30"
+        ]
+      ]
+    },
+    {
+      "anchor": "",
+      "caption": "Dependencies",
+      "columns": [
+        "ID",
+        "Dependency",
+        "Owner",
+        "Needed by"
+      ],
+      "rows": [
+        [
+          "DEP-1",
+          "QuickBooks Online user for the connection",
+          "Bluewater",
+          "Milestone 3"
+        ],
+        [
+          "DEP-2",
+          "Current Excel fleet list and Google Sheet export",
+          "Bluewater",
+          "Milestone 1"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "November starts the busiest season.",
+      "localId": "ACD-R1",
+      "kind": "business_rule",
+      "title": "Live before the November 2027 season",
+      "statement": "The platform shall be in live use by all office staff and technicians before November 1, 2027.",
+      "priority": "must",
+      "classification": "none",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E020",
+        "quote": "We need this running before the season starts next November.",
+        "note": ""
+      }
+    }
+  ],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [
+    {
+      "anchor": "",
+      "validateBy": "Milestone 3",
+      "text": "Bluewater provides a QuickBooks Online user with permission to create invoices and read customers and items for the connection.",
+      "impactIfWrong": "Draft invoices cannot be created and the QuickBooks link cannot be tested.",
+      "owner": "client"
+    },
+    {
+      "anchor": "",
+      "validateBy": "Milestone 2",
+      "text": "Each technician installs the app on a personal iPhone (iOS 17 or later) or Android phone (Android 12 or later).",
+      "impactIfWrong": "Older phones need a separate support decision.",
+      "owner": "client"
+    },
+    {
+      "anchor": "",
+      "validateBy": "Milestone 1",
+      "text": "Technicians record the engine-hour reading on every job until Bluewater confirms how readings are taken today.",
+      "impactIfWrong": "Hour-based reminders may fire late.",
+      "owner": "client"
+    }
+  ],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

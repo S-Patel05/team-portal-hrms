@@ -1,0 +1,33 @@
+{
+  "sectionKey": "milestones",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Weeks are counted from kickoff. Each milestone ends with Bluewater testing the delivered modules on real jobs.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [
+    "Milestone 1 (weeks 1-6): VES and WO, plus the data import; accepted when Luis runs a week of jobs on the board.",
+    "Milestone 2 (weeks 7-11): TECH; accepted when two crews complete jobs in the app, including offline.",
+    "Milestone 3 (weeks 12-16): QBO and REM; accepted when Priya sends a week of invoices from drafts and due services appear for confirmation.",
+    "Milestone 4 (weeks 17-20): introduction to all crews and support; live before November 1, 2027."
+  ],
+  "tables": [],
+  "diagrams": [],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

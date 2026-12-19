@@ -1,0 +1,55 @@
+{
+  "sectionKey": "risks",
+  "classification": "none",
+  "paragraphs": [],
+  "bullets": [],
+  "tables": [],
+  "diagrams": [],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [
+    {
+      "anchor": "",
+      "text": "Technicians keep using paper job sheets or WhatsApp out of habit.",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Introduce the app crew by crew with Luis, stop accepting paper sheets two weeks after each crew starts, and keep the app to the few fields technicians need.",
+      "owner": "both"
+    },
+    {
+      "anchor": "",
+      "text": "The Excel fleet list is incomplete or out of date, so reminders start from wrong hour readings.",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Import review list of missing readings; technicians record readings on the first job per vessel.",
+      "owner": "client"
+    },
+    {
+      "anchor": "",
+      "text": "Changes to the QuickBooks Online API or permissions interrupt invoice creation.",
+      "likelihood": "low",
+      "impact": "medium",
+      "mitigation": "Failure alerts to the office admin and a manual fallback of exporting the job summary.",
+      "owner": "team"
+    },
+    {
+      "anchor": "",
+      "text": "The November 2027 season deadline leaves no slack for late decisions.",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Blocking questions answered before baseline; modules delivered in order of value so the QuickBooks link and reminders can ship separately.",
+      "owner": "both"
+    }
+  ],
+  "openQuestions": [],
+  "outOfScope": []
+}

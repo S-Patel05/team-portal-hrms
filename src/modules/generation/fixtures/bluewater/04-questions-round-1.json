@@ -1,0 +1,177 @@
+{
+  "questions": [
+    {
+      "topicKey": "wo_extra_work_approval",
+      "area": "WO",
+      "text": "Who can approve extra work on a job, and up to what amount?",
+      "whyItMatters": "Your call and your email give different limits, and the app will block extra work until the right person approves.",
+      "blocking": true,
+      "answerFormat": "choice",
+      "options": [
+        "The owner approves anything over $500",
+        "The yacht manager approves up to $1,000; the owner approves above that",
+        "Something else"
+      ],
+      "defaultAssumption": "",
+      "resolves": [
+        "U1",
+        "X1"
+      ],
+      "ambiguityReduction": 3,
+      "clientEffort": 1
+    },
+    {
+      "topicKey": "tech_location",
+      "area": "TECH",
+      "text": "When you want to know where every tech is, is it enough to see which job each tech has checked in to, or do you want live GPS location from their phones?",
+      "whyItMatters": "Live GPS on personal phones needs consent and changes the app; job check-ins do not.",
+      "blocking": true,
+      "answerFormat": "choice",
+      "options": [
+        "Job check-ins are enough",
+        "Live GPS location during working hours"
+      ],
+      "defaultAssumption": "",
+      "resolves": [
+        "U9",
+        "G4"
+      ],
+      "ambiguityReduction": 3,
+      "clientEffort": 1
+    },
+    {
+      "topicKey": "owner_access_mode",
+      "area": "scope",
+      "text": "Should yacht owners log in to see their jobs, or just get an email with status and photos?",
+      "whyItMatters": "A login means a customer portal to build and support; emails do not.",
+      "blocking": true,
+      "answerFormat": "choice",
+      "options": [
+        "Email updates with photos, no login",
+        "Owners log in to a portal",
+        "Both"
+      ],
+      "defaultAssumption": "",
+      "resolves": [
+        "U2"
+      ],
+      "ambiguityReduction": 3,
+      "clientEffort": 1
+    },
+    {
+      "topicKey": "yacht_manager_access",
+      "area": "scope",
+      "text": "Should your three yacht managers log in to see the jobs on the boats they manage?",
+      "whyItMatters": "It decides whether yacht managers get accounts and what they can see.",
+      "blocking": false,
+      "answerFormat": "yes_no",
+      "options": [],
+      "defaultAssumption": "Yacht managers get a login and can see all jobs on the boats they manage.",
+      "resolves": [
+        "U2",
+        "P5"
+      ],
+      "ambiguityReduction": 2,
+      "clientEffort": 1
+    },
+    {
+      "topicKey": "tech_offline",
+      "area": "TECH",
+      "text": "Do technicians need to fill in job sheets where there is no signal at all?",
+      "whyItMatters": "Working without signal needs the app to store entries on the phone and send them later.",
+      "blocking": false,
+      "answerFormat": "yes_no",
+      "options": [],
+      "defaultAssumption": "Job sheets work without signal and send when the phone is back online.",
+      "resolves": [
+        "U3",
+        "K3"
+      ],
+      "ambiguityReduction": 2,
+      "clientEffort": 1
+    },
+    {
+      "topicKey": "rem_intervals",
+      "area": "REM",
+      "text": "Should service reminders go by engine hours, by months, or whichever comes first?",
+      "whyItMatters": "It decides when a boat shows up as due for service.",
+      "blocking": false,
+      "answerFormat": "choice",
+      "options": [
+        "Engine hours only",
+        "Months only",
+        "Whichever comes first"
+      ],
+      "defaultAssumption": "250 engine hours or 12 months, whichever comes first; generators every 200 hours.",
+      "resolves": [
+        "U5"
+      ],
+      "ambiguityReduction": 2,
+      "clientEffort": 1
+    },
+    {
+      "topicKey": "rem_hours_source",
+      "area": "REM",
+      "text": "How do you find out a boat's current engine hours today?",
+      "whyItMatters": "Reminders by hours only work if someone records the hour meter.",
+      "blocking": false,
+      "answerFormat": "short_text",
+      "options": [],
+      "defaultAssumption": "The technician records the engine-hour reading on every job.",
+      "resolves": [
+        "U6"
+      ],
+      "ambiguityReduction": 2,
+      "clientEffort": 1
+    },
+    {
+      "topicKey": "qbo_labor_items",
+      "area": "QBO",
+      "text": "Which QuickBooks items do you use for labor and for parts on an invoice?",
+      "whyItMatters": "Draft invoices must use your existing QuickBooks items so your accountant's reports stay the same.",
+      "blocking": false,
+      "answerFormat": "short_text",
+      "options": [],
+      "defaultAssumption": "One labor item per trade and parts as separate lines.",
+      "resolves": [
+        "U4"
+      ],
+      "ambiguityReduction": 2,
+      "clientEffort": 2
+    },
+    {
+      "topicKey": "weekly_job_volume",
+      "area": "nfr",
+      "text": "Roughly how many jobs do you handle in a busy week?",
+      "whyItMatters": "It sets the volume the system is tested for.",
+      "blocking": false,
+      "answerFormat": "number",
+      "options": [],
+      "defaultAssumption": "70 jobs a week in season.",
+      "resolves": [
+        "U7"
+      ],
+      "ambiguityReduction": 1,
+      "clientEffort": 1
+    },
+    {
+      "topicKey": "photo_retention",
+      "area": "data",
+      "text": "How long should job photos be kept?",
+      "whyItMatters": "It sets storage size and what you can show an insurer later.",
+      "blocking": false,
+      "answerFormat": "choice",
+      "options": [
+        "1 year",
+        "3 years",
+        "7 years"
+      ],
+      "defaultAssumption": "Keep photos for 3 years.",
+      "resolves": [
+        "U8"
+      ],
+      "ambiguityReduction": 1,
+      "clientEffort": 1
+    }
+  ]
+}

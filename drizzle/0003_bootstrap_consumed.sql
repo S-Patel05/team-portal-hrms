@@ -1,0 +1,1 @@
+ALTER TABLE "company_settings" ADD COLUMN "bootstrap_consumed_emails" jsonb DEFAULT '[]'::jsonb NOT NULL;

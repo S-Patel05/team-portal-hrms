@@ -1,0 +1,56 @@
+[
+  {
+    "step": "understanding",
+    "inputTokens": 3640,
+    "cachedPrefixTokens": 3597,
+    "outputTokens": 3162
+  },
+  {
+    "step": "questions",
+    "inputTokens": 5185,
+    "cachedPrefixTokens": 5132,
+    "outputTokens": 1089
+  },
+  {
+    "step": "blueprint",
+    "inputTokens": 9116,
+    "cachedPrefixTokens": 9094,
+    "outputTokens": 721
+  },
+  {
+    "step": "outline",
+    "inputTokens": 9306,
+    "cachedPrefixTokens": 9238,
+    "outputTokens": 1380
+  },
+  {
+    "step": "section (other)",
+    "inputTokens": 168414,
+    "cachedPrefixTokens": 166230,
+    "outputTokens": 7479
+  },
+  {
+    "step": "section (module)",
+    "inputTokens": 58175,
+    "cachedPrefixTokens": 55410,
+    "outputTokens": 7797
+  },
+  {
+    "step": "consistency",
+    "inputTokens": 13628,
+    "cachedPrefixTokens": 1114,
+    "outputTokens": 488
+  },
+  {
+    "step": "blind reader",
+    "inputTokens": 15480,
+    "cachedPrefixTokens": 15328,
+    "outputTokens": 1355
+  },
+  {
+    "step": "rewrite",
+    "inputTokens": 12014,
+    "cachedPrefixTokens": 11082,
+    "outputTokens": 1810
+  }
+]

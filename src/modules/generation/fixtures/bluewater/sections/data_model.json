@@ -1,0 +1,202 @@
+{
+  "sectionKey": "data_model",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Conventions: every record has a permanent ID and created and updated timestamps in Eastern Time; nothing is hard-deleted except photos at the end of their retention period.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Vessel",
+      "columns": [
+        "Field",
+        "Type",
+        "Rules",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Required; unique with marina and slip",
+          ""
+        ],
+        [
+          "Make and model",
+          "Text",
+          "Required",
+          "e.g. Viking 52"
+        ],
+        [
+          "Marina and slip",
+          "Text",
+          "Required",
+          ""
+        ],
+        [
+          "Owner",
+          "Owner",
+          "Required",
+          ""
+        ],
+        [
+          "Yacht manager",
+          "User",
+          "Optional",
+          "Managed vessels only"
+        ],
+        [
+          "Laid up from",
+          "Date",
+          "Optional",
+          "Pauses reminders"
+        ]
+      ]
+    },
+    {
+      "anchor": "",
+      "caption": "Engine or generator",
+      "columns": [
+        "Field",
+        "Type",
+        "Rules",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Vessel",
+          "Vessel",
+          "Required",
+          ""
+        ],
+        [
+          "Kind",
+          "Main engine or generator",
+          "Required",
+          "Sets the service interval"
+        ],
+        [
+          "Latest hour reading",
+          "Number",
+          "Not lower than the previous reading",
+          "With date and who recorded it"
+        ],
+        [
+          "Last service",
+          "Date and hours",
+          "Set when a service job is closed",
+          ""
+        ]
+      ]
+    },
+    {
+      "anchor": "",
+      "caption": "Job",
+      "columns": [
+        "Field",
+        "Type",
+        "Rules",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Job number",
+          "Text",
+          "Assigned by the system, yyyy-nnnn",
+          ""
+        ],
+        [
+          "Vessel",
+          "Vessel",
+          "Required",
+          ""
+        ],
+        [
+          "Work requested",
+          "Text",
+          "Required",
+          ""
+        ],
+        [
+          "Status",
+          "Status",
+          "One of the six statuses",
+          ""
+        ],
+        [
+          "Technicians",
+          "Users",
+          "One or more",
+          ""
+        ]
+      ]
+    },
+    {
+      "anchor": "",
+      "caption": "Time entry, part line and photo",
+      "columns": [
+        "Field",
+        "Type",
+        "Rules",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Time entry: hours",
+          "Number",
+          "Half-hour steps, by trade",
+          "Per technician"
+        ],
+        [
+          "Part line: description, quantity, supplier",
+          "Text and number",
+          "Quantity above zero",
+          ""
+        ],
+        [
+          "Photo: before or after",
+          "Image",
+          "At least one of each to finish a job",
+          "Retention per rule below"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "Owners and the insurer may ask for them later.",
+      "localId": "DM-R1",
+      "kind": "data",
+      "title": "Photo retention",
+      "statement": "The platform shall keep job photos for 3 years after the job is closed and then delete them.",
+      "priority": "should",
+      "classification": "none",
+      "provenance": {
+        "kind": "assumption",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Default until Bluewater answers how long photos must be kept."
+      }
+    }
+  ],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

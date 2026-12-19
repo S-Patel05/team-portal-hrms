@@ -1,0 +1,66 @@
+[
+  {
+    "number": 1,
+    "id": "open_questions",
+    "passed": true,
+    "issues": []
+  },
+  {
+    "number": 2,
+    "id": "requirement_quality",
+    "passed": false,
+    "issues": [
+      "REQ-BWY-001 QuickBooks Online stays the accounting system: Statement should state exactly one behaviour (one \"shall\", no \"and/or\").",
+      "NFR-BWY-006 Photo retention: Same title as another item in this module: \"Photo retention\"",
+      "REQ-BWY-039 Approval audit trail: Statement should state exactly one behaviour (one \"shall\", no \"and/or\")."
+    ]
+  },
+  {
+    "number": 3,
+    "id": "acceptance_criteria",
+    "passed": true,
+    "issues": []
+  },
+  {
+    "number": 4,
+    "id": "nfr_measurable",
+    "passed": true,
+    "issues": []
+  },
+  {
+    "number": 5,
+    "id": "glossary_actors",
+    "passed": true,
+    "issues": []
+  },
+  {
+    "number": 6,
+    "id": "traceability",
+    "passed": true,
+    "issues": []
+  },
+  {
+    "number": 7,
+    "id": "assumptions",
+    "passed": false,
+    "issues": [
+      "Not acknowledged: Bluewater provides a QuickBooks Online user with permission to create invoices and read…",
+      "Not acknowledged: Each technician installs the app on a personal iPhone (iOS 17 or later) or Android phon…",
+      "Not acknowledged: Technicians record the engine-hour reading on every job until Bluewater confirms how re…"
+    ]
+  },
+  {
+    "number": 8,
+    "id": "out_of_scope",
+    "passed": true,
+    "issues": []
+  },
+  {
+    "number": 9,
+    "id": "blind_reader",
+    "passed": false,
+    "issues": [
+      "Blind reader (WO): unresolved blocking guess"
+    ]
+  }
+]

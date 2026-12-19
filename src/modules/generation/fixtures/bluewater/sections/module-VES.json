@@ -1,0 +1,218 @@
+{
+  "sectionKey": "module:VES",
+  "classification": "build",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "The vessel and owner registry replaces the Excel fleet list. The operations manager keeps it up to date, yacht managers see the vessels they manage, and maintenance reminders and invoices read from it. Each vessel holds its engines and generators with their hour readings and a service history built from closed jobs.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Permissions",
+      "columns": [
+        "Action",
+        "Owner",
+        "Operations manager",
+        "Office admin",
+        "Yacht manager",
+        "Field technician"
+      ],
+      "rows": [
+        [
+          "Create or edit vessels",
+          "Yes",
+          "Yes",
+          "",
+          "",
+          ""
+        ],
+        [
+          "View vessels",
+          "Yes",
+          "Yes",
+          "Yes",
+          "Own vessels",
+          "Assigned jobs only"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "These are the fields Bluewater uses to identify a boat today.",
+      "localId": "VES-R1",
+      "kind": "data",
+      "title": "Vessel record",
+      "statement": "The system shall store for each vessel its name, make and model, marina and slip, owner and, where one is assigned, its yacht manager.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E010",
+        "quote": "Engine hours, last service, owner contacts, it's all in an Excel file on my laptop.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Generators have their own service interval.",
+      "localId": "VES-R2",
+      "kind": "data",
+      "title": "Engines and generators",
+      "statement": "The system shall store each main engine and generator of a vessel separately with its own latest hour reading and last service date.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E032",
+        "quote": "Generators have their own service interval",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "VES-R3",
+      "kind": "functional",
+      "title": "Service history from jobs",
+      "statement": "When a job on a vessel is closed, the system shall add it to that vessel's service history with its date, work done, technicians and hour readings.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E011",
+        "quote": "",
+        "note": "Missed services came from history kept outside the job record."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "VES-R4",
+      "kind": "permission",
+      "title": "Who edits vessels",
+      "statement": "The system shall allow only the owner and the operations manager to create or edit vessel, owner and engine records.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Restrict master-data edits to the people accountable for it."
+      }
+    }
+  ],
+  "stories": [
+    {
+      "anchor": "",
+      "localId": "VES-S1",
+      "title": "Add a vessel",
+      "asA": "operations manager",
+      "iWant": "to add a vessel with its owner, slip, engines and generators",
+      "soThat": "jobs and reminders can be attached to it from the first call",
+      "priority": "must",
+      "classification": "build",
+      "satisfies": [
+        "VES-R1",
+        "VES-R2"
+      ],
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E010",
+        "quote": "",
+        "note": "Replaces adding a row to the Excel fleet list."
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "the operations manager has a new managed yacht with two main engines and one generator",
+          "when": "he saves the vessel with its owner, marina, slip, engines and generator",
+          "then": "the vessel appears in the registry with three hour meters and can be selected on a new job"
+        },
+        {
+          "kind": "negative",
+          "given": "a vessel named Sea Clarity already exists at Pier 66, slip 14",
+          "when": "he saves another vessel with the same name at the same marina and slip",
+          "then": "the system shows the existing vessel and does not create a duplicate"
+        },
+        {
+          "kind": "boundary",
+          "given": "a vessel has no generator",
+          "when": "he saves it with zero generators",
+          "then": "the vessel is saved and no generator reminders are created for it"
+        }
+      ]
+    },
+    {
+      "anchor": "",
+      "localId": "VES-S2",
+      "title": "Yacht manager sees their boats",
+      "asA": "yacht manager",
+      "iWant": "to see the vessels I manage with their service history",
+      "soThat": "I can answer owners without calling the office",
+      "priority": "should",
+      "classification": "build",
+      "satisfies": [
+        "VES-R3"
+      ],
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E028",
+        "quote": "The captains who manage boats for us (we have 3 yacht managers) should be able to see their boats' jobs too.",
+        "note": ""
+      },
+      "criteria": [
+        {
+          "kind": "happy",
+          "given": "a yacht manager manages Sea Clarity and Blue Note",
+          "when": "she opens the registry",
+          "then": "she sees exactly those two vessels with their service history"
+        },
+        {
+          "kind": "negative",
+          "given": "a yacht manager does not manage Lady Mae",
+          "when": "she opens the link to Lady Mae's record",
+          "then": "the system shows that the vessel is not available to her"
+        }
+      ]
+    }
+  ],
+  "nfrs": [],
+  "useCases": [
+    {
+      "anchor": "",
+      "name": "Record a new vessel",
+      "actors": "Operations manager (Luis)",
+      "steps": [
+        "Operations manager: opens the registry and chooses New vessel",
+        "Operations manager: enters name, make and model, marina, slip and owner",
+        "Operations manager: adds each engine and generator with its current hour reading",
+        "System: checks for a vessel with the same name, marina and slip and saves the record"
+      ]
+    }
+  ],
+  "edgeCases": [
+    "Hour reading lower than the previous reading: rejected with \"Reading is lower than the last one\"; the previous reading stays.",
+    "Two people edit the same vessel at once: the second save is rejected with \"This vessel was changed by someone else\"; the first change stays.",
+    "Yacht manager opens a vessel they do not manage: rejected with \"Not available\"; nothing is shown."
+  ],
+  "acceptance": {
+    "milestone": "1",
+    "conditions": [
+      "All vessels from the fleet list are imported or listed with a reason.",
+      "The operations manager adds 3 new vessels with engines without help.",
+      "A yacht manager sees only the vessels assigned to them in 10 out of 10 checks."
+    ]
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

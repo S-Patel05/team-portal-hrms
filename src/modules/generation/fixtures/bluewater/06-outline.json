@@ -1,0 +1,252 @@
+{
+  "documentTitle": "Bluewater Operations Platform for Bluewater Yacht Services",
+  "subtitle": "Jobs, technician job sheets, service reminders and QuickBooks Online invoicing in one place.",
+  "docCode": "BWY",
+  "modules": [
+    {
+      "code": "VES",
+      "name": "Vessel and owner registry",
+      "classification": "build",
+      "priority": "must",
+      "brief": "Vessel records (name, make and model, marina and slip), engines and generators with hour-meter readings, owners and yacht managers, service history from closed jobs. Settle duplicate vessels, who edits vessel data and what yacht managers see.",
+      "evidenceIds": [
+        "E010",
+        "E027",
+        "E028"
+      ],
+      "dependsOn": []
+    },
+    {
+      "code": "WO",
+      "name": "Work orders and dispatch",
+      "classification": "build",
+      "priority": "must",
+      "brief": "Job intake from calls and messages, statuses as used today, assigning one or more technicians, the open-jobs board, extra-work approval (yacht manager up to $1,000, owner in writing above), and start and finish emails with photos to owners. Cover missing data, declined approvals and multi-technician jobs.",
+      "evidenceIds": [
+        "E002",
+        "E003",
+        "E019",
+        "E023",
+        "E026",
+        "A001",
+        "A003"
+      ],
+      "dependsOn": [
+        "VES"
+      ]
+    },
+    {
+      "code": "TECH",
+      "name": "Technician mobile job sheets",
+      "classification": "build",
+      "priority": "must",
+      "brief": "Technicians' job list, check in and out, hours by trade in half-hour steps, parts bought for the job, before and after photos, extra-work requests, and full offline use with later sync on their own iPhone and Android phones. No live location tracking.",
+      "evidenceIds": [
+        "E005",
+        "E015",
+        "E016",
+        "E018",
+        "E024",
+        "E030",
+        "A002",
+        "A004"
+      ],
+      "dependsOn": [
+        "WO"
+      ]
+    },
+    {
+      "code": "REM",
+      "name": "Maintenance reminders",
+      "classification": "automate",
+      "priority": "must",
+      "brief": "Service intervals for main engines (250 hours or 12 months, whichever first) and generators (200 hours), the due-soon list, draft service jobs that Luis confirms, and what happens when hour readings are missing or stale.",
+      "evidenceIds": [
+        "E011",
+        "E032",
+        "A006"
+      ],
+      "dependsOn": [
+        "VES",
+        "WO"
+      ]
+    },
+    {
+      "code": "QBO",
+      "name": "QuickBooks Online invoicing link",
+      "classification": "connect",
+      "priority": "must",
+      "brief": "Draft invoice per closed job with labor lines by trade and parts lines, matching the QuickBooks customer, marking jobs invoiced, and never touching payments or the chart of accounts. Cover unmatched customers and connection failures.",
+      "evidenceIds": [
+        "E007",
+        "E009",
+        "E025",
+        "E031"
+      ],
+      "dependsOn": [
+        "WO",
+        "TECH"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "key": "executive_summary",
+      "include": true,
+      "brief": "Bluewater's double entry and missed services, what changes for Luis, Priya, technicians and owners, which tools stay (QuickBooks Online, ADP), and the five modules.",
+      "evidenceIds": [
+        "E007",
+        "E008",
+        "E009",
+        "E011",
+        "E021"
+      ]
+    },
+    {
+      "key": "context_goals",
+      "include": true,
+      "brief": "Today's flow from call to invoice and the four goals with how success is recognised and who owns each.",
+      "evidenceIds": [
+        "E001",
+        "E002",
+        "E003",
+        "E005",
+        "E007",
+        "E019",
+        "E021"
+      ]
+    },
+    {
+      "key": "stakeholders",
+      "include": true,
+      "brief": "Owner, operations manager, office admin, field technicians, yacht managers and yacht owners.",
+      "evidenceIds": [
+        "E003",
+        "E004",
+        "E007",
+        "E028",
+        "A003"
+      ]
+    },
+    {
+      "key": "scope",
+      "include": true,
+      "brief": "Five modules in scope with classification; QuickBooks Online and ADP kept; payroll, parts inventory, replacing QuickBooks, an owner portal and GPS tracking excluded.",
+      "evidenceIds": [
+        "E009",
+        "E017",
+        "E018",
+        "A002",
+        "A003"
+      ]
+    },
+    {
+      "key": "glossary",
+      "include": true,
+      "brief": "Slip, engine hours, 250-hour service, job, job sheet, extra work, yacht manager, trade, draft invoice, check-in, QuickBooks Online, ADP.",
+      "evidenceIds": [
+        "E011",
+        "E022",
+        "E028"
+      ]
+    },
+    {
+      "key": "acd",
+      "include": true,
+      "brief": "QuickBooks admin access, technicians' own phones, data import, hour readings by technicians until confirmed, the November 2027 deadline.",
+      "evidenceIds": [
+        "E016",
+        "E020"
+      ]
+    },
+    {
+      "key": "system_overview",
+      "include": true,
+      "brief": "One web app for the office and yacht managers, the same app on technicians' phones with offline storage, QuickBooks Online and an email service alongside.",
+      "evidenceIds": [
+        "E009",
+        "E015"
+      ]
+    },
+    {
+      "key": "data_model",
+      "include": true,
+      "brief": "Vessel, engine, owner, job, time entry, part line, photo; retention of photos.",
+      "evidenceIds": [
+        "E010",
+        "E022",
+        "E024"
+      ]
+    },
+    {
+      "key": "integrations",
+      "include": true,
+      "brief": "QuickBooks Online (draft invoices, customers, items) and outbound email to owners, with failure behaviour.",
+      "evidenceIds": [
+        "E031",
+        "A003"
+      ]
+    },
+    {
+      "key": "nfr",
+      "include": true,
+      "brief": "Offline use and sync, job board performance, availability, supported phones, no location tracking, photo retention, accessibility, backups.",
+      "evidenceIds": [
+        "E015",
+        "E016",
+        "A002",
+        "A004"
+      ]
+    },
+    {
+      "key": "security",
+      "include": true,
+      "brief": "Sign-in, roles and what each role sees, audit of approvals, backups.",
+      "evidenceIds": [
+        "A002"
+      ]
+    },
+    {
+      "key": "migration",
+      "include": true,
+      "brief": "One-time import of the Excel fleet list and open jobs from the Google Sheet, with a review list.",
+      "evidenceIds": [
+        "E010",
+        "E022"
+      ]
+    },
+    {
+      "key": "reporting",
+      "include": false,
+      "brief": "No reports were requested beyond the job board and the due-soon list.",
+      "evidenceIds": []
+    },
+    {
+      "key": "risks",
+      "include": true,
+      "brief": "Technicians keep using paper, incomplete fleet data, QuickBooks connection changes, the season deadline.",
+      "evidenceIds": [
+        "E006",
+        "E010",
+        "E020"
+      ]
+    },
+    {
+      "key": "milestones",
+      "include": true,
+      "brief": "Four milestones by module ending before the November 2027 season; slippage policy.",
+      "evidenceIds": [
+        "E020"
+      ]
+    },
+    {
+      "key": "testing_acceptance",
+      "include": true,
+      "brief": "UAT with real jobs from the previous week, acceptance matrix by module, definition of done, defect severities.",
+      "evidenceIds": [
+        "E021"
+      ]
+    }
+  ],
+  "suggestedModules": []
+}

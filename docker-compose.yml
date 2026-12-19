@@ -1,0 +1,182 @@
+# Single-server deployment (docs/deployment.md): web, worker (with Chromium), Postgres 18,
+# MinIO (S3-compatible private storage) and a one-shot migrate job. Put Caddy in front of
+# `web` for TLS (docker/Caddyfile.example: it must OVERWRITE X-Forwarded-For). Secrets come
+# from an env file kept OUTSIDE the build context (never committed, never in an image):
+#
+#   docker compose --env-file /etc/portal/portal.env up -d --build
+#
+# Database roles: `migrate` runs as the database owner and creates the app role
+# (APP_DB_PASSWORD) and the pricing role (PRICING_DB_PASSWORD); `web` and `worker` connect
+# as the app role, which has no rights on schema `pricing`, and refuse to start otherwise.
+#
+# (Local development does NOT use this file: it uses a local Postgres container on
+# port 5433 plus `pnpm dev` / `pnpm worker`; see README.)
+# Project name: volumes are named after it (<name>_pgdata, ...). An existing deployment that was
+# started under another name must set COMPOSE_PROJECT_NAME to that name, or it gets fresh volumes.
+name: ${COMPOSE_PROJECT_NAME:-team-portal}
+
+x-app-env: &app-env
+  NODE_ENV: production
+  APP_NAME: ${APP_NAME:-Team Portal}
+  APP_URL: ${APP_URL}
+  BETTER_AUTH_URL: ${APP_URL}
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+  # App role (no pricing access) and pricing role, both created by the migrate job.
+  # Override with DATABASE_URL / PRICING_DATABASE_URL for an external database.
+  DATABASE_URL: ${DATABASE_URL:-postgres://${APP_DB_ROLE:-app_rw}:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-portal}}
+  PRICING_DATABASE_URL: ${PRICING_DATABASE_URL:-postgres://${PRICING_DB_ROLE:-pricing_rw}:${PRICING_DB_PASSWORD:?set PRICING_DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-portal}}
+  DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-10}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  # Fallback first sign-in (README "Production setup"): first address = Owner. Remove after use.
+  BOOTSTRAP_SUPER_ADMIN_EMAILS: ${BOOTSTRAP_SUPER_ADMIN_EMAILS:-}
+  BOOTSTRAP_SUPER_ADMIN_EMAIL: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:-}
+  # Read only by scripts/setup-production.ts (docs/deployment.md, step 3).
+  SETUP_ORG_NAME: ${SETUP_ORG_NAME:-}
+  SETUP_ORG_DOMAIN: ${SETUP_ORG_DOMAIN:-}
+  SETUP_OWNER_EMAIL: ${SETUP_OWNER_EMAIL:-}
+  SETUP_OWNER_NAME: ${SETUP_OWNER_NAME:-}
+  SETUP_OWNER_LEGAL_NAME: ${SETUP_OWNER_LEGAL_NAME:-}
+  SETUP_SUPERADMIN_EMAILS: ${SETUP_SUPERADMIN_EMAILS:-}
+  SETUP_ORG_LEGAL_NAME: ${SETUP_ORG_LEGAL_NAME:-}
+  SETUP_OWNER_TITLE: ${SETUP_OWNER_TITLE:-}
+  SETUP_TIME_ZONES: ${SETUP_TIME_ZONES:-}
+  SETUP_TIMEZONE: ${SETUP_TIMEZONE:-}
+  SETUP_SECOND_TIMEZONE: ${SETUP_SECOND_TIMEZONE:-}
+  SETUP_BASE_CURRENCY: ${SETUP_BASE_CURRENCY:-}
+  SETUP_PAYOUT_CURRENCY: ${SETUP_PAYOUT_CURRENCY:-}
+  SETUP_HOLIDAY_CALENDARS: ${SETUP_HOLIDAY_CALENDARS:-}
+  DEMO_TRUST_FORWARDED_HOST: ${DEMO_TRUST_FORWARDED_HOST:-}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+  GOOGLE_WORKSPACE_DOMAIN: ${GOOGLE_WORKSPACE_DOMAIN:-}
+  VAULT_KEY_ID: ${VAULT_KEY_ID}
+  VAULT_PUBLIC_KEYS: ${VAULT_PUBLIC_KEYS}
+  STORAGE_DRIVER: s3
+  S3_ENDPOINT: http://minio:9000
+  S3_REGION: us-east-1
+  S3_BUCKET: ${S3_BUCKET:-portal-private}
+  S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-portal}
+  S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+  S3_FORCE_PATH_STYLE: "1"
+  # Outgoing email (README "Email"). Never pass the host's USER through: use SMTP_USER.
+  EMAIL_DRIVER: ${EMAIL_DRIVER:-auto}
+  SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+  SMTP_PORT: ${SMTP_PORT:-465}
+  SMTP_SECURE: ${SMTP_SECURE:-}
+  SMTP_USER: ${SMTP_USER:-${GMAIL_USER:-}}
+  SMTP_PASS: ${SMTP_PASS:-${GOOGLE_APP_PASS:-}}
+  RESEND_API_KEY: ${RESEND_API_KEY:-}
+  EMAIL_FROM: ${EMAIL_FROM:-}
+  EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-${APP_NAME:-Team Portal}}
+  EMAIL_REPLY_TO: ${EMAIL_REPLY_TO:-}
+  # This stack always runs NODE_ENV=production (above and in both Dockerfiles), so the
+  # development email guard and this allowlist do NOT apply to it, staging included, unless
+  # APP_URL points at localhost (a local trial of the images). A staging stack with a real
+  # APP_URL sends real email to everyone in its database; never load the dev seed into it.
+  EMAIL_DEV_ALLOWLIST: ${EMAIL_DEV_ALLOWLIST:-}
+  AI_PROVIDER: ${AI_PROVIDER:-anthropic}
+  AI_DEFAULT_MODEL: ${AI_DEFAULT_MODEL:-claude-opus-5-5}
+  DEMO_ORIGIN: ${DEMO_ORIGIN}
+  # Caddy/Traefik in front of `web` = 1 trusted hop. The proxy must overwrite (or append to)
+  # X-Forwarded-For, never pass the client's value through (README "Reverse proxy").
+  TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kw}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-portal}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kw} -d ${POSTGRES_DB:-portal}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-portal}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "mc alias set store http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD} &&
+      mc mb --ignore-existing store/$${S3_BUCKET} && mc anonymous set none store/$${S3_BUCKET}"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-portal}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      S3_BUCKET: ${S3_BUCKET:-portal-private}
+    restart: "no"
+
+  migrate:
+    build: { context: ., dockerfile: docker/worker.Dockerfile }
+    # Migrations, then the app/pricing role split (idempotent). Plain node: no pnpm download.
+    command:
+      - sh
+      - -c
+      - node node_modules/tsx/dist/cli.mjs --import ./scripts/node-hooks.mjs scripts/db-migrate.ts && node node_modules/tsx/dist/cli.mjs --import ./scripts/node-hooks.mjs scripts/db-roles.ts
+    environment:
+      <<: *app-env
+      KW_PROCESS: script
+      # Only the migrate job connects as the database OWNER.
+      DATABASE_URL: ${MIGRATE_DATABASE_URL:-postgres://${POSTGRES_USER:-kw}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-portal}}
+      APP_DB_ROLE: ${APP_DB_ROLE:-app_rw}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD}
+      PRICING_DB_ROLE: ${PRICING_DB_ROLE:-pricing_rw}
+      PRICING_DB_PASSWORD: ${PRICING_DB_PASSWORD:?set PRICING_DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    build: { context: ., dockerfile: docker/web.Dockerfile, args: { APP_NAME: "${APP_NAME:-Team Portal}" } }
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      KW_PROCESS: web
+      # No VAULT_PRIVATE_KEYS here: the web process can encrypt but never decrypt.
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      minio-init:
+        condition: service_completed_successfully
+
+  worker:
+    build: { context: ., dockerfile: docker/worker.Dockerfile }
+    restart: unless-stopped
+    # Longer than the worker's own graceful drain (pg-boss stop timeout 20 s + Chrome/SMTP
+    # close), so deploys and restarts do not SIGKILL in-flight renders and email sends.
+    stop_grace_period: 45s
+    environment:
+      <<: *app-env
+      KW_PROCESS: worker
+      VAULT_PRIVATE_KEYS: ${VAULT_PRIVATE_KEYS}
+      CHROME_PATH: /usr/bin/chromium
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  miniodata:

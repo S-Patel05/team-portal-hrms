@@ -1,0 +1,382 @@
+[
+  {
+    "id": "E001",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:01:20",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:01:20",
+    "statement": "Bluewater manages about 60 yachts and also does walk-in repair work.",
+    "quote": "We look after about 60 yachts under management, plus walk-in repair work.",
+    "clientVoice": true
+  },
+  {
+    "id": "E002",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:01:20",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:01:20",
+    "statement": "Owners and captains report work to Luis by phone call, text or WhatsApp.",
+    "quote": "Owners or captains call, text or WhatsApp Luis when something breaks or a service is due.",
+    "clientVoice": true
+  },
+  {
+    "id": "E003",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:02:02",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:02:02",
+    "statement": "Luis records every job in a Google Sheet job tracker and texts technicians where to go.",
+    "quote": "I write every job into our Google Sheet, the job tracker, and then I text the techs where to go.",
+    "clientVoice": true
+  },
+  {
+    "id": "E004",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:02:02",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:02:02",
+    "statement": "Bluewater has 14 technicians: mechanics, electricians and detailers.",
+    "quote": "We have 14 technicians: mechanics, electricians and detailers.",
+    "clientVoice": true
+  },
+  {
+    "id": "E005",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:02:40",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:02:40",
+    "statement": "Technicians record hours, parts and work done on a paper job sheet on the boat.",
+    "quote": "The techs fill in a paper job sheet on the boat. Hours, parts, what they did.",
+    "clientVoice": true
+  },
+  {
+    "id": "E006",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:02:40",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:02:40",
+    "statement": "Paper job sheets come back to the office late or not at all.",
+    "quote": "They bring the sheets back to the office on Friday, if they remember.",
+    "clientVoice": true
+  },
+  {
+    "id": "E007",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:03:15",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:03:15",
+    "statement": "The office admin, Priya, re-types every job sheet into QuickBooks Online to invoice.",
+    "quote": "Then Priya, our office admin, re-types every job sheet into QuickBooks Online to make the invoice.",
+    "clientVoice": true
+  },
+  {
+    "id": "E008",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:03:48",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:03:48",
+    "statement": "Invoices go out one to two weeks after the work, which hurts cash flow.",
+    "quote": "Invoices go out one to two weeks after the work is done. That hurts our cash flow and owners forget what the job was.",
+    "clientVoice": true
+  },
+  {
+    "id": "E009",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:04:41",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:04:41",
+    "statement": "QuickBooks Online stays; the goal is to stop double entry.",
+    "quote": "I don't want to replace QuickBooks, I just want to stop typing everything twice.",
+    "clientVoice": true
+  },
+  {
+    "id": "E010",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:05:10",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:05:10",
+    "statement": "The fleet list (engine hours, last service, owner contacts) is an Excel file on Luis's laptop.",
+    "quote": "Engine hours, last service, owner contacts, it's all in an Excel file on my laptop.",
+    "clientVoice": true
+  },
+  {
+    "id": "E011",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:05:44",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:05:44",
+    "statement": "Two 250-hour services were missed last season.",
+    "quote": "We missed two 250-hour services last season because nobody looked at the spreadsheet.",
+    "clientVoice": true
+  },
+  {
+    "id": "E012",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:06:20",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:06:20",
+    "statement": "Owners want to follow their boat's work and see photos without calling.",
+    "quote": "Owners also want to know what is happening with their boat without calling me. Photos of the work would help a lot.",
+    "clientVoice": true
+  },
+  {
+    "id": "E013",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:06:20",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:06:20",
+    "statement": "Work photos sent over WhatsApp get lost.",
+    "quote": "Right now the techs send photos on WhatsApp and they get lost.",
+    "clientVoice": true
+  },
+  {
+    "id": "E014",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:07:15",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:07:15",
+    "statement": "Extra work over $500 needs the owner's approval first (according to Luis).",
+    "quote": "Anything over $500 the owner has to approve before we do it.",
+    "clientVoice": true
+  },
+  {
+    "id": "E015",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:08:03",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:08:03",
+    "statement": "Technicians work on docks and in engine rooms where signal is poor.",
+    "quote": "Signal at some marinas is terrible.",
+    "clientVoice": true
+  },
+  {
+    "id": "E016",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:08:30",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:08:30",
+    "statement": "Technicians use their own iPhone and Android phones.",
+    "quote": "They all use their own phones, iPhone and Android, so it has to work on both.",
+    "clientVoice": true
+  },
+  {
+    "id": "E017",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:09:12",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:09:12",
+    "statement": "Payroll stays with ADP.",
+    "quote": "Payroll is ADP and it works. Leave payroll alone.",
+    "clientVoice": true
+  },
+  {
+    "id": "E018",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:09:40",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:09:40",
+    "statement": "There is no parts stock room; parts are bought per job.",
+    "quote": "We don't keep a parts stock room. We buy parts per job from the supplier and put them on that job.",
+    "clientVoice": true
+  },
+  {
+    "id": "E019",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:10:25",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:10:25",
+    "statement": "Dana wants to see where technicians are and which jobs are open.",
+    "quote": "I want to know where every tech is during the day and which jobs are open, without calling around.",
+    "clientVoice": true
+  },
+  {
+    "id": "E020",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:11:02",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:11:02",
+    "statement": "The system must be running before next November's season.",
+    "quote": "We need this running before the season starts next November.",
+    "clientVoice": true
+  },
+  {
+    "id": "E021",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a001#00:11:42",
+    "title": "Blueprint call transcript 2026-11-10",
+    "locator": "00:11:42",
+    "statement": "Success: invoices within two days of job completion and no missed scheduled services.",
+    "quote": "If invoices went out within two days of the job being finished, and we never missed a scheduled service again, I would call that a win.",
+    "clientVoice": true
+  },
+  {
+    "id": "E022",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a002#Jobs, header row",
+    "title": "Job Tracker 2026 (Google Sheet export)",
+    "locator": "Jobs, header row",
+    "statement": "The job tracker records job number, date in, vessel, owner, marina and slip, work requested, technician, status, hours, parts and whether it is invoiced.",
+    "quote": "| Job # | Date in | Vessel | Owner | Marina / slip | Work requested | Tech | Status | Hours | Parts | Invoiced |",
+    "clientVoice": true
+  },
+  {
+    "id": "E023",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a002#Notes tab",
+    "title": "Job Tracker 2026 (Google Sheet export)",
+    "locator": "Notes tab",
+    "statement": "Job statuses in use: New, Scheduled, In progress, Waiting parts, Waiting approval, Done.",
+    "quote": "Status values we use: New, Scheduled, In progress, Waiting parts, Waiting approval, Done.",
+    "clientVoice": true
+  },
+  {
+    "id": "E024",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a002#Notes tab",
+    "title": "Job Tracker 2026 (Google Sheet export)",
+    "locator": "Notes tab",
+    "statement": "Hours are recorded per technician, rounded to the half hour.",
+    "quote": "Hours are per tech, rounded to the half hour.",
+    "clientVoice": true
+  },
+  {
+    "id": "E025",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a002#Notes tab",
+    "title": "Job Tracker 2026 (Google Sheet export)",
+    "locator": "Notes tab",
+    "statement": "Priya sets the Invoiced flag once the job is in QuickBooks.",
+    "quote": "\"Invoiced\" is set by Priya when the job is in QuickBooks.",
+    "clientVoice": true
+  },
+  {
+    "id": "E026",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a002#Jobs, row 2026-0414",
+    "title": "Job Tracker 2026 (Google Sheet export)",
+    "locator": "Jobs, row 2026-0414",
+    "statement": "A job can have more than one technician.",
+    "quote": "Detail + wax before charter | Kim, Tasha | Done | 14",
+    "clientVoice": true
+  },
+  {
+    "id": "E027",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a002#Jobs, row 2026-0412",
+    "title": "Job Tracker 2026 (Google Sheet export)",
+    "locator": "Jobs, row 2026-0412",
+    "statement": "Vessels are identified by name and model.",
+    "quote": "Sea Clarity (Viking 52)",
+    "clientVoice": true
+  },
+  {
+    "id": "E028",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a003#item 1",
+    "title": "Email from Dana: follow-ups from our call",
+    "locator": "item 1",
+    "statement": "The three yacht managers (captains) should see their boats' jobs.",
+    "quote": "The captains who manage boats for us (we have 3 yacht managers) should be able to see their boats' jobs too.",
+    "clientVoice": true
+  },
+  {
+    "id": "E029",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a003#item 2",
+    "title": "Email from Dana: follow-ups from our call",
+    "locator": "item 2",
+    "statement": "Captains may approve extra work up to $1,000; above that the owner signs off.",
+    "quote": "Actually Luis says the captains approve extra work up to $1,000 without calling the owner. Above that the owner signs off.",
+    "clientVoice": true
+  },
+  {
+    "id": "E030",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a003#item 3",
+    "title": "Email from Dana: follow-ups from our call",
+    "locator": "item 3",
+    "statement": "Every job needs before and after photos.",
+    "quote": "Every job needs before and after photos.",
+    "clientVoice": true
+  },
+  {
+    "id": "E031",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a003#item 4",
+    "title": "Email from Dana: follow-ups from our call",
+    "locator": "item 4",
+    "statement": "Labor is billed by trade on separate QuickBooks lines.",
+    "quote": "We bill labor by trade in QuickBooks, so the mechanic hours and the detailing hours go on different lines.",
+    "clientVoice": true
+  },
+  {
+    "id": "E032",
+    "kind": "source_fact",
+    "sourceRef": "src:019a6f00-0001-7000-8000-00000000a003#item 5",
+    "title": "Email from Dana: follow-ups from our call",
+    "locator": "item 5",
+    "statement": "Generators have their own service interval, possibly every 200 hours (to confirm with Luis).",
+    "quote": "Generators have their own service interval, I think every 200 hours, but check with Luis.",
+    "clientVoice": true
+  },
+  {
+    "id": "A001",
+    "kind": "answer",
+    "sourceRef": "ans:q-0001",
+    "title": "Answer to: Who can approve extra work on a job, and up to what amount?",
+    "locator": "Call 2026-11-18, Dana Ruiz",
+    "statement": "Yacht managers can approve extra work up to $1,000 per job. Above $1,000 the owner has to approve in writing, and an email reply is fine.",
+    "quote": "Yacht managers can approve extra work up to $1,000 per job. Above $1,000 the owner has to approve in writing, and an email reply is fine.",
+    "clientVoice": true
+  },
+  {
+    "id": "A002",
+    "kind": "answer",
+    "sourceRef": "ans:q-0002",
+    "title": "Answer to: When you want to know where every tech is, is it enough to see which job each tech has checked in to, or do you want live GPS location from their phones?",
+    "locator": "Call 2026-11-18, Dana Ruiz",
+    "statement": "Seeing which job each tech has checked in to is enough. No live GPS tracking, the guys would hate that.",
+    "quote": "Seeing which job each tech has checked in to is enough. No live GPS tracking, the guys would hate that.",
+    "clientVoice": true
+  },
+  {
+    "id": "A003",
+    "kind": "answer",
+    "sourceRef": "ans:q-0003",
+    "title": "Answer to: Should yacht owners log in to see their jobs, or just get an email with status and photos?",
+    "locator": "Call 2026-11-18, Dana Ruiz",
+    "statement": "Owners do not want another login. Send them an email with photos when the job starts and when it is finished.",
+    "quote": "Owners do not want another login. Send them an email with photos when the job starts and when it is finished.",
+    "clientVoice": true
+  },
+  {
+    "id": "A004",
+    "kind": "answer",
+    "sourceRef": "ans:q-0004",
+    "title": "Answer to: Do technicians need to fill in job sheets where there is no signal at all?",
+    "locator": "Email 2026-11-19, Luis Ortega",
+    "statement": "Yes. Half the marinas have no signal on the dock.",
+    "quote": "Yes. Half the marinas have no signal on the dock.",
+    "clientVoice": true
+  },
+  {
+    "id": "A005",
+    "kind": "answer",
+    "sourceRef": "ans:q-0005",
+    "title": "Answer to: Should your three yacht managers log in to see the jobs on the boats they manage?",
+    "locator": "The company note: Dana confirmed by text message, Alex Morgan",
+    "statement": "Yes, the three yacht managers should log in and see all jobs on the boats they manage.",
+    "quote": "Yes, the three yacht managers should log in and see all jobs on the boats they manage.",
+    "clientVoice": false
+  },
+  {
+    "id": "A006",
+    "kind": "answer",
+    "sourceRef": "ans:q-0007",
+    "title": "Answer to: Should service reminders go by engine hours, by months, or whichever comes first?",
+    "locator": "Email 2026-11-19, Luis Ortega",
+    "statement": "Whichever comes first: 250 engine hours or 12 months for main engines, 200 hours for generators.",
+    "quote": "Whichever comes first: 250 engine hours or 12 months for main engines, 200 hours for generators.",
+    "clientVoice": true
+  }
+]

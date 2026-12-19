@@ -1,0 +1,168 @@
+{
+  "_note": "Sample client project for the GENERATION kit. Fictional client in the style of the company's marine portfolio work. All ids are fixed so every fixture is reproducible.",
+  "project": {
+    "id": "019a6f00-0000-7000-8000-000000000001",
+    "code": "BWY-01",
+    "name": "Bluewater Operations Platform",
+    "type": "new_build",
+    "typeLabel": "New custom build",
+    "deadline": "2027-10-15",
+    "summary": "Marine service and yacht management company in Fort Lauderdale. Blueprint session held 2026-11-10 with Dana (owner) and Luis (ops)."
+  },
+  "client": {
+    "name": "Bluewater Yacht Services",
+    "industry": "Marine services",
+    "contacts": [
+      {
+        "name": "Dana Ruiz",
+        "role": "Owner"
+      },
+      {
+        "name": "Luis Ortega",
+        "role": "Operations Manager"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "019a6f00-0001-7000-8000-00000000a001",
+      "key": "S1",
+      "title": "Blueprint call transcript 2026-11-10",
+      "kind": "file",
+      "contentType": "text/plain",
+      "file": "sources/S1-discovery-call.txt",
+      "addedOn": "2026-11-10"
+    },
+    {
+      "id": "019a6f00-0001-7000-8000-00000000a002",
+      "key": "S2",
+      "title": "Job Tracker 2026 (Google Sheet export)",
+      "kind": "file",
+      "contentType": "text/csv",
+      "file": "sources/S2-job-tracker-sheet.txt",
+      "addedOn": "2026-11-11"
+    },
+    {
+      "id": "019a6f00-0001-7000-8000-00000000a003",
+      "key": "S3",
+      "title": "Email from Dana: follow-ups from our call",
+      "kind": "text",
+      "contentType": "text/plain",
+      "file": "sources/S3-email-followups.txt",
+      "addedOn": "2026-11-12"
+    }
+  ],
+  "teamNotes": "Alex: Dana is price-sensitive but values reliability. Luis is the day-to-day champion. Technicians are not desk people; anything on the phone must be one-thumb simple.",
+  "confirmedModules": [
+    {
+      "code": "VES",
+      "name": "Vessel and owner registry",
+      "classification": "build",
+      "confirmedBy": "Alex Morgan"
+    },
+    {
+      "code": "WO",
+      "name": "Work orders and dispatch",
+      "classification": "build",
+      "confirmedBy": "Alex Morgan"
+    },
+    {
+      "code": "TECH",
+      "name": "Technician mobile job sheets",
+      "classification": "build",
+      "confirmedBy": "Alex Morgan"
+    },
+    {
+      "code": "QBO",
+      "name": "QuickBooks Online invoicing link",
+      "classification": "connect",
+      "confirmedBy": "Alex Morgan"
+    },
+    {
+      "code": "REM",
+      "name": "Maintenance reminders",
+      "classification": "automate",
+      "confirmedBy": "Alex Morgan"
+    }
+  ],
+  "answers": [
+    {
+      "topicKey": "wo_extra_work_approval",
+      "answer": "Yacht managers can approve extra work up to $1,000 per job. Above $1,000 the owner has to approve in writing, and an email reply is fine.",
+      "answeredBy": {
+        "kind": "client",
+        "name": "Dana Ruiz"
+      },
+      "channel": "Call 2026-11-18"
+    },
+    {
+      "topicKey": "owner_access_mode",
+      "answer": "Owners do not want another login. Send them an email with photos when the job starts and when it is finished.",
+      "answeredBy": {
+        "kind": "client",
+        "name": "Dana Ruiz"
+      },
+      "channel": "Call 2026-11-18"
+    },
+    {
+      "topicKey": "tech_location",
+      "answer": "Seeing which job each tech has checked in to is enough. No live GPS tracking, the guys would hate that.",
+      "answeredBy": {
+        "kind": "client",
+        "name": "Dana Ruiz"
+      },
+      "channel": "Call 2026-11-18"
+    },
+    {
+      "topicKey": "yacht_manager_access",
+      "answer": "Yes, the three yacht managers should log in and see all jobs on the boats they manage.",
+      "answeredBy": {
+        "kind": "team",
+        "name": "Alex Morgan"
+      },
+      "channel": "The company note: Dana confirmed by text message"
+    },
+    {
+      "topicKey": "tech_offline",
+      "answer": "Yes. Half the marinas have no signal on the dock.",
+      "answeredBy": {
+        "kind": "client",
+        "name": "Luis Ortega"
+      },
+      "channel": "Email 2026-11-19"
+    },
+    {
+      "topicKey": "rem_intervals",
+      "answer": "Whichever comes first: 250 engine hours or 12 months for main engines, 200 hours for generators.",
+      "answeredBy": {
+        "kind": "client",
+        "name": "Luis Ortega"
+      },
+      "channel": "Email 2026-11-19"
+    },
+    {
+      "topicKey": "qbo_labor_items",
+      "answer": "Mechanical Labor, Electrical Labor and Detailing Labor are our three labor items. Parts go on as their own lines with the supplier invoice number in the description.",
+      "answeredBy": {
+        "kind": "client",
+        "name": "Dana Ruiz"
+      },
+      "channel": "Call 2026-11-18"
+    },
+    {
+      "topicKey": "weekly_job_volume",
+      "answer": "Around 70 a week in season, 40 off season.",
+      "answeredBy": {
+        "kind": "team",
+        "name": "Alex Morgan"
+      },
+      "channel": "The company note after call"
+    }
+  ],
+  "rewriteRequest": {
+    "sectionKey": "module:REM",
+    "actor": "Alex Morgan",
+    "instruction": "Let Luis switch reminders off for a vessel that is laid up or out of the water, and make sure a reminder is never sent twice for the same service."
+  },
+  "_answersNote": "Answers are recorded against the register by topicKey. Round 1 asks 7 questions (see expected/question-ranking.json); qbo_labor_items and weekly_job_volume are answered in round 2 and are not used by the round-1 fixtures. yacht_manager_access was relayed by a team member, so it cannot back a client_stated requirement (the demo shows the downgrade)."
+}

@@ -1,0 +1,401 @@
+[
+  {
+    "section": "scope",
+    "item": "QuickBooks Online stays the accounting system",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "scope",
+    "item": "ADP stays the payroll provider",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "acd",
+    "item": "Live before the November 2027 season",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "data_model",
+    "item": "Photo retention",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:VES",
+    "item": "Add a vessel",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:VES",
+    "item": "Yacht manager sees their boats",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:VES",
+    "item": "Vessel record",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:VES",
+    "item": "Engines and generators",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:VES",
+    "item": "Service history from jobs",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:VES",
+    "item": "Who edits vessels",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Create and assign a job",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Approve extra work",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Owner hears about the work",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Create a job",
+    "status": "elided",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Job statuses",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Assign technicians",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Open jobs board",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Yacht manager approval limit",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Owner approval above the limit",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Start and finish emails to owners",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:WO",
+    "item": "Yacht managers see their boats' jobs",
+    "status": "failed",
+    "downgraded": true,
+    "reason": "the evidence is a team note, not the client's words."
+  },
+  {
+    "section": "module:TECH",
+    "item": "Complete a job sheet without signal",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:TECH",
+    "item": "Request extra work",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:TECH",
+    "item": "My jobs",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:TECH",
+    "item": "Check in and check out",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:TECH",
+    "item": "Hours by trade in half hours",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:TECH",
+    "item": "Parts bought for the job",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:TECH",
+    "item": "Before and after photos",
+    "status": "failed",
+    "downgraded": true,
+    "reason": "Quote not found in the cited source (best match 53%)."
+  },
+  {
+    "section": "module:TECH",
+    "item": "Work offline",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:TECH",
+    "item": "Hour reading on each job",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:REM",
+    "item": "Confirm a due service",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:REM",
+    "item": "Main engine interval",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:REM",
+    "item": "Generator interval",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:REM",
+    "item": "Due-soon window",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:REM",
+    "item": "Draft service job",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:REM",
+    "item": "Stale hour readings",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:QBO",
+    "item": "Review a draft invoice",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:QBO",
+    "item": "Labor lines by trade",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:QBO",
+    "item": "Parts lines",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:QBO",
+    "item": "Invoiced status",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:QBO",
+    "item": "Draft invoice when a job is closed",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "module:QBO",
+    "item": "Customer matching",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "integrations",
+    "item": "Official QuickBooks connection only",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "integrations",
+    "item": "Failed invoice creation is visible",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "integrations",
+    "item": "Owner emails through an email service",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "nfr",
+    "item": "Job sheets work without signal",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "nfr",
+    "item": "Job board load time",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "nfr",
+    "item": "Availability in working hours",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "nfr",
+    "item": "Supported phones",
+    "status": "fuzzy",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "nfr",
+    "item": "No location tracking",
+    "status": "exact",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "nfr",
+    "item": "Photo retention",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "nfr",
+    "item": "Accessible office screens",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "security",
+    "item": "Individual accounts with multi-factor sign-in",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "security",
+    "item": "Role-based access",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "security",
+    "item": "Approval audit trail",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "security",
+    "item": "Backups",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  },
+  {
+    "section": "migration",
+    "item": "Import with a review list",
+    "status": "not_applicable",
+    "downgraded": false,
+    "reason": null
+  }
+]

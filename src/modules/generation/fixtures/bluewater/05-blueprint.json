@@ -1,0 +1,76 @@
+{
+  "headline": "Bluewater Yacht Services: every job entered once, no service missed",
+  "situation": "You told us every job is written into a Google Sheet, technicians fill in paper job sheets, and Priya re-types each sheet into QuickBooks Online, so invoices go out one to two weeks late. The fleet list lives in an Excel file on Luis's laptop, and two 250-hour services were missed last season.",
+  "keep": {
+    "text": "QuickBooks Online stays as your books and ADP stays as payroll. Both work, and your accountant lives in QuickBooks. Buying parts per job from your suppliers also stays; there is no stock room to manage.",
+    "items": [
+      {
+        "item": "QuickBooks Online for invoices, payments and reports",
+        "basis": "client_stated",
+        "evidenceId": "E009"
+      },
+      {
+        "item": "ADP for payroll",
+        "basis": "client_stated",
+        "evidenceId": "E017"
+      },
+      {
+        "item": "Buying parts per job",
+        "basis": "client_stated",
+        "evidenceId": "E018"
+      }
+    ]
+  },
+  "connect": {
+    "text": "Send each finished job's hours by trade and its parts from the technician's job sheet to QuickBooks Online as a draft invoice. Priya reviews and sends it instead of re-typing it. QuickBooks stays the source of truth for invoices and payments.",
+    "items": [
+      {
+        "item": "Job sheet to QuickBooks Online draft invoice, with labor lines by trade",
+        "basis": "client_stated",
+        "evidenceId": "E031"
+      }
+    ]
+  },
+  "automate": {
+    "text": "Service reminders by engine hours and months, so a boat that is coming due appears on Luis's list as a draft service job he confirms. Owner updates by email with before and after photos when work starts and finishes, which Luis can hold back.",
+    "items": [
+      {
+        "item": "Service reminders (rules).",
+        "approach": "rules",
+        "humanCheck": "Luis confirms each draft job.",
+        "basis": "client_stated",
+        "evidenceId": "A006"
+      },
+      {
+        "item": "Owner start and finish emails with photos (rules).",
+        "approach": "rules",
+        "humanCheck": "Luis can hold any email.",
+        "basis": "client_stated",
+        "evidenceId": "A003"
+      }
+    ]
+  },
+  "build": {
+    "text": "A job board for Luis, a job sheet on technicians' own phones that keeps working without signal, and a vessel registry to replace the Excel fleet list. Your current tools cannot assign work or tie time, parts and photos to a boat.",
+    "items": [
+      {
+        "item": "Job board and phone job sheet",
+        "condition": "needed because no current tool assigns jobs or works offline on the dock",
+        "basis": "inferred",
+        "evidenceId": "E005"
+      },
+      {
+        "item": "Vessel registry",
+        "condition": "needed because reminders must read engine hours per boat",
+        "basis": "client_stated",
+        "evidenceId": "E010"
+      }
+    ]
+  },
+  "discovery": [
+    "How engine-hour readings are taken today and by whom.",
+    "Which QuickBooks items labor and parts lines should use.",
+    "How long job photos must be kept."
+  ],
+  "nextStep": "A paid scoping engagement: working sessions with Luis, Priya and two technicians to walk one real job from the first call to the paid invoice, plus read access to QuickBooks Online. You receive a written specification with acceptance criteria and a proposal with options."
+}

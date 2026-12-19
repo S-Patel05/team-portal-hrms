@@ -1,0 +1,90 @@
+{
+  "sectionKey": "security",
+  "classification": "none",
+  "paragraphs": [],
+  "bullets": [],
+  "tables": [],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "SE-R1",
+      "kind": "security",
+      "title": "Individual accounts with multi-factor sign-in",
+      "statement": "The platform shall require every office user, the owner and every yacht manager to sign in with their own account and a second factor.",
+      "priority": "must",
+      "classification": "none",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Individual accounts with multi-factor sign-in for anyone who sees all jobs or approves work."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "SE-R2",
+      "kind": "security",
+      "title": "Role-based access",
+      "statement": "The platform shall check the user's role on every screen and every request, so that technicians see only their assigned jobs and yacht managers only the vessels they manage.",
+      "priority": "must",
+      "classification": "none",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Least-privilege access enforced on the server."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "Approvals above $1,000 involve the owner's money.",
+      "localId": "SE-R3",
+      "kind": "security",
+      "title": "Approval audit trail",
+      "statement": "When extra work is approved or declined, the platform shall record who decided, when, the amount and any attached written approval, and shall not allow the record to be changed.",
+      "priority": "must",
+      "classification": "none",
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "A001",
+        "quote": "",
+        "note": "Approval limits depend on who approves, so each decision must be attributable."
+      }
+    }
+  ],
+  "stories": [],
+  "nfrs": [
+    {
+      "anchor": "",
+      "localId": "SE-N1",
+      "title": "Backups",
+      "category": "reliability",
+      "statement": "Platform data can be restored after a failure.",
+      "metric": "Recovery point and recovery time",
+      "threshold": "At most 24 hours of data lost; restored within 8 working hours",
+      "condition": "Loss of the primary database",
+      "method": "Restore drill in UAT before go-live, then twice a year",
+      "priority": "must",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Daily backups with a tested restore."
+      }
+    }
+  ],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

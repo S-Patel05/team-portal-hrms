@@ -1,0 +1,60 @@
+{
+  "sectionKey": "context_goals",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Owners and captains report work to the operations manager by phone, text or WhatsApp. He records each job in the job tracker, a Google Sheet, and texts technicians where to go. Technicians fill in a paper job sheet on board with hours, parts and the work done and bring the sheets to the office at the end of the week. The office admin re-types each sheet into QuickBooks Online, which takes most of two working days a week. Photos are shared on WhatsApp and are often lost, and service intervals are tracked in an Excel fleet list.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Goals",
+      "columns": [
+        "Goal",
+        "How we will know",
+        "Owner"
+      ],
+      "rows": [
+        [
+          "Stop re-typing job sheets into QuickBooks Online",
+          "Every invoice in the two-week UAT window is created from a draft and sent within two days of the job being closed, checked against QuickBooks Online",
+          "Dana Ruiz"
+        ],
+        [
+          "Never miss a scheduled service",
+          "No engine or generator passes its interval without a confirmed or dismissed draft service job, checked monthly for one season",
+          "Luis Ortega"
+        ],
+        [
+          "Owners follow their boat's work without calling",
+          "Every job sends a start and a finish email with photos, or shows why it could not",
+          "Luis Ortega"
+        ],
+        [
+          "See open jobs and where technicians are working",
+          "The job board shows every open job and each technician's current check-in",
+          "Dana Ruiz"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

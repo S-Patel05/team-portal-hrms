@@ -1,0 +1,69 @@
+{
+  "sectionKey": "system_overview",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "The platform is one web application used by the office, the owner and the yacht managers in a browser, and installed on technicians' phones as an app that keeps job sheets on the phone when there is no signal, so data flows seamlessly between the dock and the office. QuickBooks Online remains the accounting system and receives draft invoices through Intuit's official connection. Owner emails are sent through a transactional email service.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [
+    "Keep before build: anything QuickBooks Online already does stays there.",
+    "Offline first on the phone: nothing a technician records depends on signal.",
+    "A person confirms anything that reaches an owner or an invoice."
+  ],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Locked decisions",
+      "columns": [
+        "Layer",
+        "Choice",
+        "Version",
+        "Rationale"
+      ],
+      "rows": [
+        [
+          "Office app",
+          "Web application",
+          "Current",
+          "Used in a browser by office staff and yacht managers"
+        ],
+        [
+          "Technician app",
+          "Installable app with offline storage",
+          "Current",
+          "Works on the dock without signal"
+        ],
+        [
+          "Accounting",
+          "QuickBooks Online (kept)",
+          "Current",
+          "Client's system of record for invoices and payments"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "anchor": "",
+      "caption": "Context",
+      "mermaid": "flowchart LR\n  Office[Office and yacht managers] --> App[Bluewater platform]\n  Tech[Technician phones, offline capable] --> App\n  App --> QBO[QuickBooks Online: draft invoices]\n  QBO --> App\n  App --> Mail[Email service] --> Owners[Yacht owners]"
+    }
+  ],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

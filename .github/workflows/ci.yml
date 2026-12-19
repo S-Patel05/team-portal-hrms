@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Safe placeholders only: CI never uses real credentials, AI keys or email.
+  NODE_ENV: test
+  AI_PROVIDER: fake
+  EMAIL_DRIVER: log
+  GOOGLE_WORKSPACE_DOMAIN: example.com
+  BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Typecheck and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - name: Extension typecheck and unit tests
+        run: pnpm ext:typecheck && pnpm ext:test
+
+  test:
+    name: Unit and integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: kw
+          POSTGRES_PASSWORD: kw
+          POSTGRES_DB: postgres
+        # Tests refuse localhost:5432, so the service listens on 5433 like local development.
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U kw"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Each database test creates and drops its own kw_test_* database on this server.
+      TEST_DATABASE_URL: postgres://kw:kw@localhost:5433/postgres
+      DATABASE_URL: postgres://kw:kw@localhost:5433/postgres
+      # Chrome is preinstalled on GitHub's Ubuntu runners; PDF tests skip when it is missing.
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Vitest (unit + database integration)
+        run: pnpm exec vitest run --maxWorkers=2

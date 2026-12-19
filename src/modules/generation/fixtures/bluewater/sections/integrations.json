@@ -1,0 +1,114 @@
+{
+  "sectionKey": "integrations",
+  "classification": "none",
+  "paragraphs": [],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Interfaces",
+      "columns": [
+        "System",
+        "Direction",
+        "Data",
+        "Auth",
+        "Frequency",
+        "Source of truth",
+        "If it fails"
+      ],
+      "rows": [
+        [
+          "QuickBooks Online",
+          "Outbound",
+          "Draft invoice with labor lines by trade and parts lines",
+          "OAuth connection by an office user",
+          "When a job is closed",
+          "QuickBooks Online for invoices",
+          "Retry for 24 hours, then alert the office admin"
+        ],
+        [
+          "QuickBooks Online",
+          "Inbound",
+          "Customers and items for matching",
+          "Same connection",
+          "Daily and on demand",
+          "QuickBooks Online",
+          "Matching list shows the last successful refresh"
+        ],
+        [
+          "Email service",
+          "Outbound",
+          "Start and finish emails with photos",
+          "API key held in the vault",
+          "Job started, job finished",
+          "Platform",
+          "Retry 3 times, then show on the job"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "IN-R1",
+      "kind": "interface",
+      "title": "Official QuickBooks connection only",
+      "statement": "The platform shall exchange data with QuickBooks Online only through Intuit's official API using a connection that an office user authorises and can disconnect.",
+      "priority": "must",
+      "classification": "connect",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Use the vendor's supported API and OAuth connection rather than screen scraping or file uploads."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "A silent failure would bring back late invoices.",
+      "localId": "IN-R2",
+      "kind": "interface",
+      "title": "Failed invoice creation is visible",
+      "statement": "If a draft invoice cannot be created in QuickBooks Online within 24 hours of the job being closed, then the platform shall alert the office admin and show the job's invoice status as Invoice failed.",
+      "priority": "must",
+      "classification": "connect",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Failed integrations must surface to a named person."
+      }
+    },
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "IN-R3",
+      "kind": "interface",
+      "title": "Owner emails through an email service",
+      "statement": "The platform shall send owner emails through a transactional email service that records delivery and bounces per message.",
+      "priority": "should",
+      "classification": "automate",
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "A003",
+        "quote": "",
+        "note": "Owners receive status by email, so delivery must be traceable."
+      }
+    }
+  ],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

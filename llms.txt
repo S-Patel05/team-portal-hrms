@@ -1,0 +1,50 @@
+# Team Portal
+
+> Team Portal is a free, open-source (MIT), self-hosted HRMS and employee portal for small and distributed companies: attendance and presence, action items, end-of-day reports, leave management, team chat, payroll with salary slips and cross-border remittances, finance and expenses, and an AI Requirements Engine that turns client inputs into versioned specifications, tiered proposals and shareable demos. Built with Next.js 16, React 19, TypeScript, PostgreSQL 18, Drizzle ORM and Better Auth (Google sign-in).
+
+Key facts:
+
+- License: MIT. Repository: https://github.com/umer-jahangier/team-portal-hrms
+- Deploy with Docker Compose on one server, or Vercel + managed Postgres (Neon) with a separate always-on worker.
+- Sign-in is Google only (Workspace domain plus admin-allowed personal addresses); no open sign-up.
+- Five roles: Super Admin, Admin, Manager, Team Lead, Employee. Payroll and finance are Super Admin only.
+- Each person has their own IANA time zone; companies set office zones, a base currency and an optional payout currency.
+- AI providers: Anthropic, OpenAI, Google Gemini and xAI Grok with your own keys in an encrypted vault and a failover chain; `AI_PROVIDER=fake` runs offline.
+- Proposal prices are isolated in a separate database schema and role.
+
+## Docs
+
+- [README](https://github.com/umer-jahangier/team-portal-hrms/blob/main/README.md): overview, features, quick start, FAQ
+- [Getting started](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/getting-started.md): local development with demo data
+- [Production setup](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/production-setup.md): SETUP_* variables, first sign-in, launch hub
+- [Deployment](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/deployment.md): Docker Compose, VPS, Vercel + Neon, backups
+- [Configuration reference](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/configuration.md): every environment variable
+- [Google sign-in](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/google-sign-in.md)
+- [AI providers](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/ai-providers.md)
+- [Security](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/security.md)
+- [FAQ](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/FAQ.md)
+
+## Feature guides
+
+- [Roles and permissions](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/roles-and-permissions.md)
+- [Attendance and presence](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/attendance-and-presence.md)
+- [Tasks and action items](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/tasks-and-action-items.md)
+- [End-of-day reports](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/eod-reports.md)
+- [Leave](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/leave.md)
+- [Payroll and salary slips](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/payroll-and-salary-slips.md)
+- [Finance and expenses](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/finance-and-expenses.md)
+- [Team chat and notifications](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/team-chat-and-notifications.md)
+- [My space](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/my-space.md)
+- [People and org chart](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/people-and-org.md)
+- [Requirements engine](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/requirements-engine.md)
+- [Time zones and currencies](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/time-zones-and-currencies.md)
+- [Keyboard shortcuts and command palette](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/keyboard-shortcuts-and-command-palette.md)
+- [Chrome extension](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/chrome-extension.md)
+- [Email](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/email.md)
+
+## Optional
+
+- [Architecture](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/architecture.md)
+- [Troubleshooting](https://github.com/umer-jahangier/team-portal-hrms/blob/main/docs/guides/troubleshooting.md)
+- [Contributing](https://github.com/umer-jahangier/team-portal-hrms/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/umer-jahangier/team-portal-hrms/blob/main/CHANGELOG.md)

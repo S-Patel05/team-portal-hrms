@@ -1,0 +1,91 @@
+{
+  "sectionKey": "testing_acceptance",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "User acceptance testing uses real jobs from the previous week, re-entered in the platform, and compares the draft invoices with what was actually invoiced. Signing this specification and accepting the delivered system are separate events: delivery is accepted per milestone against the criteria below.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [
+    "Done means: the module's acceptance conditions pass in UAT, Bluewater signs the milestone, and support contacts are in place."
+  ],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Acceptance matrix",
+      "columns": [
+        "Module",
+        "Acceptance reference",
+        "Evidenced by",
+        "Signed by"
+      ],
+      "rows": [
+        [
+          "VES, WO",
+          "Milestone 1 conditions",
+          "One week of live jobs on the board",
+          "Luis Ortega"
+        ],
+        [
+          "TECH",
+          "Milestone 2 conditions",
+          "Two crews' completed jobs, including offline",
+          "Luis Ortega"
+        ],
+        [
+          "QBO, REM",
+          "Milestone 3 conditions",
+          "One week of invoices sent from drafts; reminder list",
+          "Dana Ruiz"
+        ]
+      ]
+    },
+    {
+      "anchor": "",
+      "caption": "Defect severity",
+      "columns": [
+        "Severity",
+        "Definition",
+        "Response",
+        "Resolution target"
+      ],
+      "rows": [
+        [
+          "1",
+          "Jobs, invoices or job sheets cannot be created or are lost",
+          "Same working day",
+          "2 working days"
+        ],
+        [
+          "2",
+          "A module works with a workaround",
+          "Next working day",
+          "5 working days"
+        ],
+        [
+          "3",
+          "Cosmetic or wording",
+          "Within a week",
+          "Next release"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

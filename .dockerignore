@@ -1,0 +1,18 @@
+node_modules
+.next
+.data
+.git
+coverage
+*.log
+# Every env file (secrets: BETTER_AUTH_SECRET, VAULT_PRIVATE_KEYS, SMTP/Google secrets).
+# Next copies .env/.env.production into .next/standalone, so a file here would ship in the
+# web image and leak the worker-only vault keys into the web process. Keep production env
+# files outside the build context (e.g. /etc/portal/portal.env).
+.env*
+!.env.example
+**/.env*
+!**/.env.example
+tests
+.planning
+.claude
+*.pem

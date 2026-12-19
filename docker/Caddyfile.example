@@ -1,0 +1,34 @@
+# Caddy in front of the `web` service (bound to 127.0.0.1:3000 by docker-compose.yml).
+# REQUIRED: overwrite X-Forwarded-For / X-Real-IP with the address Caddy actually saw.
+# The portal's rate limits (sign-in, share codes, acknowledgements) and the audit trail key
+# on that address; passing a client-supplied X-Forwarded-For through would let anyone
+# rotate it and dodge every limit. With this config set TRUSTED_PROXY_HOPS=1
+# (the docker-compose.yml default); add one hop per extra proxy in front of Caddy.
+#
+#   sudo cp docker/Caddyfile.example /etc/caddy/Caddyfile   # then edit the host names
+
+portal.example.com {
+	encode zstd gzip
+	# The Chrome extension's API (/api/ext/v1): small JSON only. /token answers without a sign-in,
+	# so cap bodies here as well as in the app (128 KB for API writes, 2 KB for /token).
+	@extapi path /api/ext/*
+	request_body @extapi {
+		max_size 256KB
+	}
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Real-IP {remote_host}
+		# SSE streams (run progress, realtime): never buffer.
+		flush_interval -1
+	}
+}
+
+# Sandboxed demos (DEMO_ORIGIN): a different host name from the portal (DEMO-02).
+demos.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-Host {host}
+	}
+}

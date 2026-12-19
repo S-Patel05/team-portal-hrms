@@ -1,0 +1,10 @@
+node_modules
+.output
+.wxt
+web-ext.config.ts
+# Generated from the portal's stylesheet on every build (build/tokens.ts).
+assets/tokens.generated.css
+# Playwright
+test-results
+playwright-report
+e2e/.auth

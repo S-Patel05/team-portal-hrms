@@ -1,0 +1,51 @@
+{
+  "_note": "Anchors refer to renderWithAnchors() over the assembled draft (see expected/spec-plain-text.txt). Deterministic lint findings (vague wording, the two-shall statement, the duplicate title) were passed in <already_found> and are not repeated.",
+  "findings": [
+    {
+      "kind": "contradiction",
+      "severity": "blocking",
+      "anchors": [
+        "B065",
+        "B189"
+      ],
+      "description": "Photo retention is 3 years in the data model rule (B065) and 7 years in the non-functional requirement (B189).",
+      "suggestedFix": "Keep one retention rule in the non-functional requirements and delete the other; use the client's answer once it is known.",
+      "questionForClient": "How long should job photos be kept after a job is closed: 3 years or 7 years?"
+    },
+    {
+      "kind": "missing_requirement",
+      "severity": "major",
+      "anchors": [
+        "B103",
+        "B127"
+      ],
+      "description": "The start email to the owner (B103) is sent when the job moves to In progress, which happens at check-in, but before photos (B127) are only required when the job is finished, so the start email can go out without photos.",
+      "suggestedFix": "Send the start email when the first before photo is uploaded, or 30 minutes after check-in if none is uploaded, and say which in B103.",
+      "questionForClient": ""
+    },
+    {
+      "kind": "missing_requirement",
+      "severity": "major",
+      "anchors": [
+        "B121",
+        "B101",
+        "B102"
+      ],
+      "description": "No requirement says how the approver learns about an extra-work request: the yacht manager (up to $1,000) or the operations manager, who must obtain the owner's written approval above $1,000.",
+      "suggestedFix": "Add: When extra work is requested, the system shall notify the vessel's yacht manager in the app and by email, and for amounts over $1,000 shall notify the operations manager to obtain the owner's written approval.",
+      "questionForClient": ""
+    },
+    {
+      "kind": "contradiction",
+      "severity": "major",
+      "anchors": [
+        "B181",
+        "B167",
+        "B098"
+      ],
+      "description": "B181 introduces Invoice failed and B167 Invoiced as job states, but the job status rule B098 allows only New, Scheduled, In progress, Waiting parts, Waiting approval and Done.",
+      "suggestedFix": "Model invoicing as a separate invoice status on the job (Pending, Draft created, Invoice failed, Invoiced) and leave the job statuses in B098 unchanged.",
+      "questionForClient": ""
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "sectionKey": "stakeholders",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Operations manager: the main daily user. Every job passes through him, so the job board must show everything he now keeps in the Google Sheet and in his head.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "Field technician: works on the dock or in the engine room, often without signal, on a personal iPhone or Android phone, usually with one free hand.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "Office admin: reviews draft invoices in QuickBooks Online and sends them; no longer types job sheets.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "Yacht manager: a captain who manages boats for their owners and approves extra work within a limit.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "Yacht owner: does not log in; receives emails and approves extra work above the yacht manager's limit in writing.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Stakeholders",
+      "columns": [
+        "Role",
+        "Person",
+        "Uses the system for",
+        "Decision authority",
+        "Signs off"
+      ],
+      "rows": [
+        [
+          "Owner",
+          "Dana Ruiz",
+          "Job board, invoicing status",
+          "Scope, priorities, acceptance",
+          "Yes"
+        ],
+        [
+          "Operations manager",
+          "Luis Ortega",
+          "Creating and assigning jobs, approvals, service reminders",
+          "Day-to-day process decisions",
+          "Yes"
+        ],
+        [
+          "Office admin",
+          "Priya",
+          "Reviewing and sending draft invoices",
+          "Invoice content",
+          "No"
+        ],
+        [
+          "Field technician",
+          "14 mechanics, electricians and detailers",
+          "Job sheets on their own phones",
+          "None",
+          "No"
+        ],
+        [
+          "Yacht manager",
+          "3 captains",
+          "Seeing and approving work on the boats they manage",
+          "Extra work up to $1,000",
+          "No"
+        ],
+        [
+          "Yacht owner",
+          "About 60 managed boats plus walk-in customers",
+          "Start and finish emails",
+          "Extra work above $1,000",
+          "No"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

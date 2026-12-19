@@ -1,0 +1,80 @@
+{
+  "sectionKey": "migration",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Cut-over: vessels and open jobs are imported once and checked by Luis against the source files. The Google Sheet stays read-only for two weeks after go-live, then it is archived.",
+      "tone": "plain"
+    }
+  ],
+  "bullets": [],
+  "tables": [
+    {
+      "anchor": "",
+      "caption": "Client inputs",
+      "columns": [
+        "#",
+        "Item",
+        "Format",
+        "Owner",
+        "Needed by"
+      ],
+      "rows": [
+        [
+          "1",
+          "Fleet list with vessels, owners, engines and last service",
+          "Excel file",
+          "Luis Ortega",
+          "Milestone 1"
+        ],
+        [
+          "2",
+          "Open jobs",
+          "Google Sheet export",
+          "Luis Ortega",
+          "Milestone 1"
+        ],
+        [
+          "3",
+          "QuickBooks Online customer list",
+          "Read through the connection",
+          "Priya",
+          "Milestone 3"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [],
+  "requirements": [
+    {
+      "anchor": "",
+      "rationale": "",
+      "localId": "MI-R1",
+      "kind": "data",
+      "title": "Import with a review list",
+      "statement": "When the fleet list or the job export is imported, the platform shall list every row it could not import with the reason and import none of that row's data.",
+      "priority": "must",
+      "classification": "build",
+      "provenance": {
+        "kind": "inferred",
+        "evidenceId": "E010",
+        "quote": "",
+        "note": "The fleet list is the only current vessel data."
+      }
+    }
+  ],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

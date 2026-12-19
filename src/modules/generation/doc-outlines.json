@@ -1,0 +1,1627 @@
+{
+  "$comment": "Machine-readable document outlines for the generation pipeline (GENERATION: ENG-10, SPEC-01, SPEC-13; PROPOSALS: PROP-01/02; EXPORTS: DOC-02/03). Block types match src/modules/specs/model/blocks.ts. 'derived.*' blocks are rendered at export time from records (never written by the model). 'fixed.*' blocks are constant house text. 'legal_kit' text is inserted verbatim from the brand/legal kit. 'pricing_module' content is rendered only by src/modules/pricing for actors with pricing.view (and pricing.share_external for client copies).",
+  "schemaVersion": 1,
+  "kitVersion": "2026-11-24",
+  "blockTypes": {
+    "authored": [
+      "heading",
+      "paragraph",
+      "list",
+      "table",
+      "callout",
+      "requirement",
+      "user_story",
+      "nfr",
+      "glossary_term",
+      "assumption",
+      "risk",
+      "open_question",
+      "image",
+      "diagram",
+      "pricing_ref",
+      "page_break"
+    ],
+    "calloutTones": [
+      "note",
+      "info",
+      "warning",
+      "decision"
+    ],
+    "headingRoles": [
+      "none",
+      "scope",
+      "out_of_scope",
+      "module",
+      "glossary",
+      "assumptions",
+      "risks",
+      "open_questions",
+      "nfr"
+    ],
+    "derived": {
+      "derived.cover": "Cover page from document record: doc type label, title, subtitle, facts strip (doc ID, version/baseline, date, copy type). Never shows money.",
+      "derived.letterhead": "Blueprint letterhead: logo, 'Build Blueprint', date, prepared by, doc ID.",
+      "derived.document_control": "Document control table (fields listed per docType.documentControl).",
+      "derived.revision_history": "Versions/baselines with linked change requests (from spec_versions, spec_baselines, spec_change_requests). No price impact column.",
+      "derived.toc": "Table of contents with page numbers (PDF: Paged.js target-counter; DOCX: TOC field; web: outline nav).",
+      "derived.classification_summary": "Table of modules with Keep/Connect/Automate/Build classification and requirement counts (from module headings' classification + requirement index).",
+      "derived.open_question_register": "All open_question blocks with status, blocking flag, owner, answer/default.",
+      "derived.cr_log": "Approved change requests: key, title, requested by, scope/timeline impact. Never price impact.",
+      "derived.traceability_matrix": "Requirement -> source -> module -> story -> acceptance criteria -> tier -> milestone -> demo screen (traceabilityMatrix()).",
+      "derived.tier_mapping": "Requirement/module IDs per proposal tier (from the tier model).",
+      "derived.tier_matrix": "Options-at-a-glance matrix: rows = modules (with requirement ID ranges) + delivery weeks + effort person-days; columns = tiers; recommended tier marked. No price row unless rendered by pricing_module.",
+      "derived.tier_scope": "Per-tier module list with included requirement keys and 'not included' list.",
+      "derived.milestone_table": "Milestones: name, weeks from kickoff, deliverables (requirement refs), acceptance reference. No payment percentages.",
+      "derived.demo_index": "Demo screens mapped to requirement keys.",
+      "derived.source_register": "Every chat, file and connected system analysed, with dates.",
+      "derived.signature_block": "Two-party signature block (company / client) + optional e-stamp, plus option selection for proposals.",
+      "derived.acknowledgement_record": "Electronic acknowledgement captured via share link: name, email, timestamp (UTC), version label, content hash, email-code verified flag.",
+      "derived.commercial_terms": "PRICING MODULE ONLY. Price per tier, line items, payment milestones, add-ons, currency, taxes, validity of prices. Absent (not empty, not hidden) for every other audience."
+    }
+  },
+  "audiences": {
+    "client": "Client copy: no internal blocks, no reviewer comments, no pricing_ref, no commercial section.",
+    "client_priced": "Client copy WITH commercial terms. Only actors with pricing.share_external; audited.",
+    "client_technical": "Proposal without the commercial section (default proposal share).",
+    "reviewer": "Developer reviewer copy: pricing structurally removed; effort person-days visible; internal blocks visible.",
+    "internal": "Team view without pricing.",
+    "manager": "Everything, including commercial section (pricing.view)."
+  },
+  "numbering": {
+    "rule": "Numbers are computed AFTER audience filtering, so removed sections never leave gaps. Front matter is unnumbered. Body H1 = '1', H2 = '1.1', H3 unnumbered. Appendices A, B, C... Cross-references are rendered from anchors, never typed as text.",
+    "idSchemes": {
+      "requirement": "REQ-<DOCCODE>-<nnn> (server-allocated, never reused)",
+      "userStory": "US-<DOCCODE>-<nnn>",
+      "nfr": "NFR-<DOCCODE>-<nnn>",
+      "acceptanceCriterion": "<parentKey>.AC-<n> (display label; n = 1-based order within the story)",
+      "openQuestion": "OQ-<nnn> (display label by document order within the register)",
+      "assumption": "ASM-<nnn>",
+      "constraint": "CON-<nnn>",
+      "dependency": "DEP-<nnn>",
+      "risk": "RSK-<nnn>",
+      "changeRequest": "CR-<nnn> (spec_change_requests.key)",
+      "document": "DOC-<TYPE>-<DOCCODE> where TYPE in BP (blueprint), SRS (specification), PRP (proposal)",
+      "version": "v<major>.<minor>; baselines are 'Baseline <n>'"
+    }
+  },
+  "docTypes": {
+    "blueprint": {
+      "title": "Build Blueprint",
+      "req": [
+        "ENG-10",
+        "SPEC-13"
+      ],
+      "documentIdPrefix": "DOC-BP",
+      "pageBudget": {
+        "maxPages": 1,
+        "targetWords": [
+          250,
+          450
+        ]
+      },
+      "numbered": false,
+      "cover": "letterhead",
+      "runningHeader": {
+        "left": null,
+        "right": null
+      },
+      "runningFooter": {
+        "left": "{docId} · v{version} · {date} · Not a specification, prototype or fixed quote",
+        "right": "Page {page} of {pages}"
+      },
+      "documentControl": [
+        "docId",
+        "client",
+        "date",
+        "preparedBy",
+        "version"
+      ],
+      "forbidden": [
+        "requirement",
+        "user_story",
+        "nfr",
+        "pricing_ref",
+        "money amounts",
+        "delivery dates or durations",
+        "guarantees or outcome numbers"
+      ],
+      "sections": [
+        {
+          "key": "letterhead",
+          "title": null,
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.letterhead"
+            ],
+            "allowed": []
+          },
+          "guidance": "Logo (light variant), 'Build Blueprint', session date, 'Prepared by Alex Morgan' (or the session lead), client name. No cover page."
+        },
+        {
+          "key": "headline",
+          "title": "{Client}: {the problem in the client's words}",
+          "level": 1,
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "heading"
+            ],
+            "allowed": []
+          },
+          "guidance": "6-12 words. Name the outcome the client wants, in their vocabulary. No product names, no adjectives like 'seamless' or 'smart'.",
+          "example": "Meadowbrook Supply Co.: one order, entered once"
+        },
+        {
+          "key": "situation",
+          "title": null,
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": []
+          },
+          "style": "lead",
+          "depth": {
+            "words": [
+              35,
+              70
+            ]
+          },
+          "guidance": "Restate what the client told us: how the process works today and what goes wrong. Second person ('You told us...'). Facts from the session only; no inferred numbers.",
+          "example": "You told us the order team types every order into HubSpot and then into QuickBooks, and that credit checks happen from memory. Here is what we would keep, connect, automate and build."
+        },
+        {
+          "key": "keep",
+          "title": "What to keep",
+          "classification": "keep",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": [
+              "list"
+            ]
+          },
+          "depth": {
+            "words": [
+              20,
+              60
+            ]
+          },
+          "guidance": "Name the tools and habits that work and should stay. Say why in one clause. If nothing is worth keeping, say so plainly.",
+          "example": "HubSpot as the customer record and QuickBooks Online as the books. Both work and your team knows them."
+        },
+        {
+          "key": "connect",
+          "title": "What to connect",
+          "classification": "connect",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": [
+              "list"
+            ]
+          },
+          "depth": {
+            "words": [
+              20,
+              60
+            ]
+          },
+          "guidance": "Which information should flow between which systems, in which direction, and what manual step it removes. Name the source of truth for each piece of data.",
+          "example": "Send confirmed orders from HubSpot to QuickBooks as invoices, so nobody re-keys them."
+        },
+        {
+          "key": "automate",
+          "title": "Where automation or AI fits",
+          "classification": "automate",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": [
+              "list"
+            ]
+          },
+          "depth": {
+            "words": [
+              20,
+              60
+            ]
+          },
+          "guidance": "Repeatable tasks with clear rules. For AI: one defined job and the point where a person decides. 'Nothing yet' is a valid answer.",
+          "example": "A credit check on save, using the limits you already keep in QuickBooks. A person releases each hold."
+        },
+        {
+          "key": "build",
+          "title": "What may need building",
+          "classification": "build",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": [
+              "list"
+            ]
+          },
+          "depth": {
+            "words": [
+              15,
+              60
+            ]
+          },
+          "guidance": "Only what existing tools cannot do, with the condition that would make it necessary. Prefer 'Nothing needs building yet' when true. Never the default answer.",
+          "example": "A single order screen, only if the HubSpot deal view cannot hold 50-line orders. We check that first."
+        },
+        {
+          "key": "discovery",
+          "title": "What still needs discovery",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "list"
+            ],
+            "allowed": []
+          },
+          "depth": {
+            "items": [
+              2,
+              5
+            ]
+          },
+          "guidance": "Questions we could not answer in 30 minutes, phrased as things to find out. Each item one line.",
+          "example": "How credit limits are set today and who can change them."
+        },
+        {
+          "key": "next_step",
+          "title": "Proposed next step",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": []
+          },
+          "depth": {
+            "words": [
+              25,
+              60
+            ]
+          },
+          "guidance": "Exactly one step. What it involves (sessions, access) and what the client receives. No price, no dates, no duration promises.",
+          "example": "A paid scoping engagement: two working sessions with your order desk and access to both systems. You get a written specification with acceptance criteria and a proposal with options."
+        },
+        {
+          "key": "disclaimer",
+          "title": null,
+          "required": true,
+          "source": "fixed",
+          "blocks": {
+            "required": [
+              "callout"
+            ],
+            "allowed": []
+          },
+          "fixedText": "This Blueprint is a written recommendation. It is not a technical specification, prototype, or fixed quote. Implementation is a separate paid engagement agreed in writing.",
+          "guidance": "Constant text, rendered as the disclaimer callout. Never edited by the engine."
+        }
+      ]
+    },
+    "srs": {
+      "title": "Requirements Specification",
+      "req": [
+        "SPEC-01",
+        "SPEC-02",
+        "SPEC-13",
+        "DOC-02",
+        "DOC-03"
+      ],
+      "documentIdPrefix": "DOC-SRS",
+      "numbered": true,
+      "cover": "night (PDF/web) | paper (DOCX, print-economy option)",
+      "runningHeader": {
+        "left": "{client} · {project} · Requirements Specification",
+        "right": "{current H1 title}"
+      },
+      "runningFooter": {
+        "left": "{docId} · v{version} · {stateLabel} {date} · {copyType} · {companyName}",
+        "right": "Page {page} of {pages}"
+      },
+      "documentControl": [
+        "title",
+        "docId",
+        "client",
+        "project",
+        "versionAndState",
+        "contentHash",
+        "preparedBy",
+        "reviewedBy",
+        "approvedForBaselineBy",
+        "clientSignOffAuthority",
+        "copyType",
+        "brandKitVersion",
+        "governingAgreement"
+      ],
+      "forbidden": [
+        "money amounts for our fees",
+        "payment terms",
+        "add-on prices",
+        "support rates",
+        "penalties",
+        "price impact of change requests",
+        "words 'investment', 'deposit', 'fee' in a commercial sense"
+      ],
+      "sections": [
+        {
+          "key": "cover",
+          "title": null,
+          "frontMatter": true,
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.cover"
+            ],
+            "allowed": []
+          },
+          "guidance": "Doc type 'Requirements specification'; title '{Project} for {Client}'; one-sentence subtitle; facts strip: Document ID, Version and baseline, Date, Copy type."
+        },
+        {
+          "key": "document_control",
+          "title": "Document control",
+          "frontMatter": true,
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.document_control",
+              "derived.revision_history"
+            ],
+            "allowed": []
+          },
+          "guidance": "Control table then revision history. Draft and In review states also print 'Not for signature' in the footer."
+        },
+        {
+          "key": "toc",
+          "title": "Contents",
+          "frontMatter": true,
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.toc"
+            ],
+            "allowed": []
+          },
+          "guidance": "H1 and H2 entries with page numbers. Appendices listed."
+        },
+        {
+          "key": "how_to_read",
+          "title": "How to read this document",
+          "frontMatter": true,
+          "required": true,
+          "source": "fixed+engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": [
+              "table",
+              "list"
+            ]
+          },
+          "guidance": "Fixed text: ID scheme, MoSCoW legend, Keep/Connect/Automate/Build legend, provenance legend, precedence rule ('the signed agreement governs commercial scope; this document governs what is built and how it is accepted'). Engine adds only audience names.",
+          "example": "Every requirement has a permanent ID. REQ is a functional requirement, US a user story, NFR a quality requirement. IDs are never reused; withdrawn items stay listed as withdrawn."
+        },
+        {
+          "key": "executive_summary",
+          "title": "Executive summary",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": [
+              "callout",
+              "list"
+            ]
+          },
+          "depth": {
+            "words": [
+              120,
+              250
+            ]
+          },
+          "guidance": "Problem in the client's words, what changes, what stays. One paragraph per idea, max 4 paragraphs. Ends with a 'What this document is not' note callout (not prices, not a contract).",
+          "example": "Meadowbrook's sales team re-keys every phone and email order from the CRM into the accounting system. This specification describes an order desk that takes the order once and passes it to both."
+        },
+        {
+          "key": "context_goals",
+          "title": "Business context and goals",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph",
+              "table"
+            ],
+            "allowed": [
+              "list",
+              "diagram",
+              "callout"
+            ]
+          },
+          "depth": {
+            "goals": [
+              2,
+              6
+            ]
+          },
+          "guidance": "Current state ('as-is'), including connected-system findings. Goals table: Goal | How we will know (measurable success criterion with baseline and source) | Owner. A goal without a measure is written as a question in the open-question register instead.",
+          "example": "Goal: orders are entered once. How we will know: zero orders re-keyed into QuickBooks during the two-week UAT window, checked against the QuickBooks audit log."
+        },
+        {
+          "key": "stakeholders",
+          "title": "Stakeholders and personas",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "table"
+            ],
+            "allowed": [
+              "paragraph"
+            ]
+          },
+          "guidance": "Table: Role | Person (if named) | Uses the system for | Decision authority | Signs off. Every actor used in a story or use case must appear here."
+        },
+        {
+          "key": "scope",
+          "title": "Scope",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "headingRole": "scope",
+          "source": "engine+derived",
+          "blocks": {
+            "required": [
+              "derived.classification_summary",
+              "list"
+            ],
+            "allowed": [
+              "paragraph",
+              "callout"
+            ]
+          },
+          "children": [
+            {
+              "key": "in_scope",
+              "title": "In scope",
+              "level": 2,
+              "headingRole": "scope",
+              "blocks": {
+                "required": [
+                  "derived.classification_summary"
+                ],
+                "allowed": [
+                  "paragraph"
+                ]
+              },
+              "guidance": "Module table with Approach (Keep/Connect/Automate/Build glyph + word), What changes, Requirement count."
+            },
+            {
+              "key": "out_of_scope",
+              "title": "Out of scope",
+              "level": 2,
+              "headingRole": "out_of_scope",
+              "blocks": {
+                "required": [
+                  "list"
+                ],
+                "allowed": [
+                  "paragraph"
+                ]
+              },
+              "depth": {
+                "items": [
+                  3,
+                  15
+                ]
+              },
+              "guidance": "Explicit list, client-acknowledged before baseline. Lead sentence: 'These are not part of this release. Asking for any of them after baseline is a change request.'"
+            },
+            {
+              "key": "deferred",
+              "title": "Later, not now",
+              "level": 2,
+              "required": "if_applicable",
+              "blocks": {
+                "required": [
+                  "list"
+                ],
+                "allowed": []
+              },
+              "guidance": "Won't-this-release items with the reason they wait."
+            }
+          ]
+        },
+        {
+          "key": "glossary",
+          "title": "Glossary",
+          "level": 1,
+          "audience": "both",
+          "required": true,
+          "headingRole": "glossary",
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "glossary_term"
+            ],
+            "allowed": [
+              "paragraph"
+            ]
+          },
+          "guidance": "Alphabetical. Every domain noun capitalised or used as a field name elsewhere. Definitions specific to this client, not dictionary text.",
+          "example": "Credit hold: an order state in which the order is saved but not sent to accounting until credit control releases it."
+        },
+        {
+          "key": "acd",
+          "title": "Assumptions, constraints and dependencies",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "headingRole": "assumptions",
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "assumption"
+            ],
+            "allowed": [
+              "table",
+              "paragraph",
+              "list"
+            ]
+          },
+          "guidance": "Each assumption: statement, owner, validate-by date, acknowledged flag, impact if wrong. Constraints (CON) and dependencies (DEP) as tables. Unacknowledged assumptions block baseline."
+        },
+        {
+          "key": "system_overview",
+          "title": "System overview and architecture",
+          "level": 1,
+          "audience": "developer",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph",
+              "diagram"
+            ],
+            "allowed": [
+              "table",
+              "list",
+              "callout"
+            ]
+          },
+          "guidance": "Context diagram (mermaid), component topology, locked technology decisions table (Layer | Choice | Version | Rationale), deployment, cross-cutting principles as a numbered list with a bold lead phrase. 'Substitutions require a change request.'"
+        },
+        {
+          "key": "data_model",
+          "title": "Data model",
+          "level": 1,
+          "audience": "developer",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "table"
+            ],
+            "allowed": [
+              "diagram",
+              "paragraph",
+              "list"
+            ]
+          },
+          "guidance": "Conventions first (IDs, timestamps, money in minor units, soft delete). Then entities: Field | Type | Rules | Notes. Relationships as a diagram. Retention per entity."
+        },
+        {
+          "key": "functional",
+          "title": "Functional requirements by module",
+          "level": 1,
+          "audience": "both",
+          "required": true,
+          "source": "engine",
+          "repeatPerModule": true,
+          "blocks": {
+            "required": [
+              "heading"
+            ],
+            "allowed": [
+              "paragraph"
+            ]
+          },
+          "moduleTemplate": [
+            {
+              "key": "module_heading",
+              "title": "{Module name}",
+              "level": 2,
+              "headingRole": "module",
+              "requiresClassification": true,
+              "blocks": {
+                "required": [
+                  "heading"
+                ],
+                "allowed": []
+              },
+              "guidance": "H2 with classification glyph (SPEC-13)."
+            },
+            {
+              "key": "purpose",
+              "title": "Purpose and users",
+              "level": 3,
+              "required": true,
+              "blocks": {
+                "required": [
+                  "paragraph"
+                ],
+                "allowed": [
+                  "list"
+                ]
+              },
+              "depth": {
+                "words": [
+                  40,
+                  120
+                ]
+              },
+              "guidance": "Who uses it, what job it does, what it replaces."
+            },
+            {
+              "key": "stories",
+              "title": "User stories and acceptance criteria",
+              "level": 3,
+              "required": true,
+              "blocks": {
+                "required": [
+                  "user_story"
+                ],
+                "allowed": [
+                  "paragraph"
+                ]
+              },
+              "gates": [
+                "every story has >=1 happy, >=1 negative and >=1 boundary AC where a boundary exists",
+                "INVEST: one user value per story"
+              ],
+              "guidance": "As a / I want / so that, priority, provenance with verbatim quote for client-stated, classification. ACs in Given/When/Then with kind."
+            },
+            {
+              "key": "rules",
+              "title": "Business rules",
+              "level": 3,
+              "required": "if_applicable",
+              "blocks": {
+                "required": [
+                  "requirement"
+                ],
+                "allowed": []
+              },
+              "guidance": "EARS 'shall' statements, one behaviour each. Patterns: ubiquitous ('The system shall...'), event ('When X, the system shall...'), state ('While X, ...'), unwanted ('If X, then the system shall...'), optional ('Where X is enabled, ...')."
+            },
+            {
+              "key": "use_cases",
+              "title": "Use cases",
+              "level": 3,
+              "required": true,
+              "blocks": {
+                "required": [
+                  "paragraph",
+                  "list"
+                ],
+                "allowed": [
+                  "callout"
+                ]
+              },
+              "guidance": "Title 'Use case: {name}'. 'Actors:' line with role (named persona). Ordered list; each step starts with the bold actor; system behaviour lists state changes; variants written as 'Differs from {use case} in steps n and m'. 'Implementation note:' callout (info) for deliberate simplifications."
+            },
+            {
+              "key": "screens",
+              "title": "Screens and interaction notes",
+              "level": 3,
+              "required": "if_applicable",
+              "blocks": {
+                "required": [
+                  "paragraph"
+                ],
+                "allowed": [
+                  "list",
+                  "image",
+                  "table"
+                ]
+              },
+              "guidance": "Per screen: purpose, key elements, states (empty, loading, error), link to demo screen ID. No pixel specs."
+            },
+            {
+              "key": "validation",
+              "title": "Validation, errors and edge cases",
+              "level": 3,
+              "required": true,
+              "blocks": {
+                "required": [
+                  "list"
+                ],
+                "allowed": [
+                  "table"
+                ]
+              },
+              "guidance": "One bullet per case: '{Condition}: rejected with {code or message}; {what stays unchanged}.' Include concurrency and permission-denied cases."
+            },
+            {
+              "key": "api",
+              "title": "Interfaces",
+              "level": 3,
+              "required": "if_applicable",
+              "blocks": {
+                "required": [
+                  "table"
+                ],
+                "allowed": [
+                  "paragraph"
+                ]
+              },
+              "guidance": "Table: Method | Path | Purpose | Permission (house API-surface format)."
+            },
+            {
+              "key": "permissions",
+              "title": "Permissions",
+              "level": 3,
+              "required": true,
+              "blocks": {
+                "required": [
+                  "table"
+                ],
+                "allowed": []
+              },
+              "guidance": "Action x role grid; mark text 'Yes' / blank, plus scope notes ('own records')."
+            },
+            {
+              "key": "module_acceptance",
+              "title": "Module acceptance",
+              "level": 3,
+              "required": true,
+              "blocks": {
+                "required": [
+                  "list"
+                ],
+                "allowed": []
+              },
+              "guidance": "'{Module} is accepted at milestone {M} when:' numbered measurable conditions (counts, percentiles, run counts)."
+            }
+          ]
+        },
+        {
+          "key": "integrations",
+          "title": "Integrations and interfaces",
+          "level": 1,
+          "audience": "developer",
+          "required": "if_applicable",
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "table"
+            ],
+            "allowed": [
+              "paragraph",
+              "requirement",
+              "diagram"
+            ]
+          },
+          "guidance": "Per external system: direction, data, auth, frequency, source of truth, failure behaviour (retry, alert, manual fallback). Read-only by default."
+        },
+        {
+          "key": "nfr",
+          "title": "Non-functional requirements",
+          "level": 1,
+          "audience": "both",
+          "required": true,
+          "headingRole": "nfr",
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "nfr"
+            ],
+            "allowed": [
+              "paragraph",
+              "table"
+            ]
+          },
+          "gates": [
+            "every NFR has metric, threshold, condition and method"
+          ],
+          "guidance": "Grouped by ISO/IEC 25010 category. Load and conditions stated before any performance table."
+        },
+        {
+          "key": "security",
+          "title": "Security, privacy and compliance",
+          "level": 1,
+          "audience": "both",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "requirement"
+            ],
+            "allowed": [
+              "nfr",
+              "paragraph",
+              "table",
+              "list"
+            ]
+          },
+          "guidance": "Authentication, authorisation model, audit, data classes and retention, backups/restore, regulations named only when the client confirmed they apply."
+        },
+        {
+          "key": "migration",
+          "title": "Data migration and onboarding",
+          "level": 1,
+          "required": "if_applicable",
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "table"
+            ],
+            "allowed": [
+              "paragraph",
+              "requirement",
+              "list"
+            ]
+          },
+          "guidance": "Client inputs register: # | Item | Format | Owner | Needed by. Cut-over approach and reconciliation check."
+        },
+        {
+          "key": "reporting",
+          "title": "Reporting and analytics",
+          "level": 1,
+          "required": "if_applicable",
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "table"
+            ],
+            "allowed": [
+              "requirement",
+              "paragraph"
+            ]
+          },
+          "guidance": "Report catalogue: Code | Report | Question it answers | Audience | Refresh."
+        },
+        {
+          "key": "risks",
+          "title": "Risks and mitigations",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "headingRole": "risks",
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "risk"
+            ],
+            "allowed": [
+              "paragraph"
+            ]
+          },
+          "guidance": "Likelihood, impact, mitigation, owner. Delivery and adoption risks, not only technical."
+        },
+        {
+          "key": "milestones",
+          "title": "Milestones and delivery plan",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "source": "engine+derived",
+          "blocks": {
+            "required": [
+              "derived.milestone_table"
+            ],
+            "allowed": [
+              "paragraph",
+              "list"
+            ]
+          },
+          "guidance": "Weeks from kickoff, not calendar promises, unless a kickoff date is agreed. Each milestone names deliverables by requirement key and its acceptance reference. Add a slippage policy: what is cut first and what is never cut. No payment triggers."
+        },
+        {
+          "key": "testing_acceptance",
+          "title": "Testing and acceptance",
+          "level": 1,
+          "audience": "both",
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph",
+              "table"
+            ],
+            "allowed": [
+              "list"
+            ]
+          },
+          "guidance": "UAT approach, who tests, acceptance matrix (Module | Acceptance reference | Evidenced by | Signed by), definition of done, defect severity table (Severity | Definition | Response | Resolution target). Spec sign-off and delivery acceptance are separate events."
+        },
+        {
+          "key": "change_control",
+          "title": "Change control",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "source": "fixed+engine",
+          "blocks": {
+            "required": [
+              "paragraph",
+              "list"
+            ],
+            "allowed": [
+              "derived.cr_log"
+            ]
+          },
+          "guidance": "Fixed procedure text: baseline definition; clarification vs change; CR fields (what, why, who asked, affected IDs, scope and timeline impact); who approves; response time. Commercial impact is stated only as 'handled under the agreement'."
+        },
+        {
+          "key": "open_questions",
+          "title": "Open questions and decisions",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "headingRole": "open_questions",
+          "source": "engine+derived",
+          "blocks": {
+            "required": [
+              "open_question"
+            ],
+            "allowed": [
+              "derived.open_question_register",
+              "callout"
+            ]
+          },
+          "gates": [
+            "zero blocking open questions at baseline"
+          ],
+          "guidance": "Every question carries 'Default if no answer' so non-decision is a decision. Answered items stay listed with the answer and who gave it."
+        },
+        {
+          "key": "signoff",
+          "title": "Acceptance and sign-off",
+          "level": 1,
+          "audience": "client",
+          "required": true,
+          "source": "fixed+derived",
+          "blocks": {
+            "required": [
+              "paragraph",
+              "derived.signature_block"
+            ],
+            "allowed": [
+              "derived.acknowledgement_record"
+            ]
+          },
+          "fixedText": "Signing confirms that this version describes what will be built and how it will be accepted. It does not accept the delivered system; delivery acceptance happens per milestone against the criteria in the Testing and acceptance section.",
+          "guidance": "Signature block only on Baselined versions; drafts render 'Not for signature'."
+        },
+        {
+          "key": "appendix_rtm",
+          "title": "Requirements traceability matrix",
+          "appendix": "A",
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.traceability_matrix"
+            ],
+            "allowed": []
+          }
+        },
+        {
+          "key": "appendix_tiers",
+          "title": "Option mapping",
+          "appendix": "B",
+          "required": "if_applicable",
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.tier_mapping"
+            ],
+            "allowed": []
+          },
+          "guidance": "Only when a proposal exists for this baseline. IDs only, no prices."
+        },
+        {
+          "key": "appendix_demo",
+          "title": "Demo index",
+          "appendix": "C",
+          "required": "if_applicable",
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.demo_index"
+            ],
+            "allowed": []
+          }
+        },
+        {
+          "key": "appendix_sources",
+          "title": "Source register",
+          "appendix": "D",
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.source_register"
+            ],
+            "allowed": []
+          }
+        },
+        {
+          "key": "appendix_changes",
+          "title": "Revision history and approved changes",
+          "appendix": "E",
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.revision_history",
+              "derived.cr_log"
+            ],
+            "allowed": []
+          }
+        },
+        {
+          "key": "appendix_terms",
+          "title": "Terms and conditions",
+          "appendix": "F",
+          "required": "if_applicable",
+          "source": "legal_kit",
+          "pageTemplate": "legal",
+          "blocks": {
+            "required": [],
+            "allowed": []
+          },
+          "guidance": "Verbatim from the pinned legal kit version. Never generated, never summarised."
+        }
+      ]
+    },
+    "proposal": {
+      "title": "Proposal",
+      "req": [
+        "PROP-01",
+        "PROP-02",
+        "PROP-04",
+        "PROP-05",
+        "PROP-06",
+        "SPEC-13"
+      ],
+      "documentIdPrefix": "DOC-PRP",
+      "numbered": true,
+      "setup": {
+        "decision": "Brief vs Proposal, versions optional, pricing optional, professional names (user decision 2026-11-24). The manager chooses each in the Create client document setup and can change it until the client document is issued.",
+        "docKinds": ["brief", "proposal"],
+        "versionsModes": ["single", "multiple"],
+        "defaults": { "brief": { "versionsMode": "single", "versions": 1, "includePricing": false }, "proposal": { "versionsMode": "multiple", "versions": 3, "includePricing": true } },
+        "pricing": "includePricing off: no commercial content in any client copy (priced client copies are refused). On: the pricing module adds the commercial section to priced copies only (pricing.view; shared externally only with pricing.share_external, audited). Reviewer and internal copies never carry pricing either way. What was issued decides: a document issued without pricing says so under Next steps and never gets a priced client copy.",
+        "singleVersion": "One version is named from its scope (Full platform); no client copy mentions the option chosen or selected, no recommendation, no option comparison, no requirements-by-option appendix.",
+        "validity": "Proposal only (Next steps, cover, control table). A Brief states no validity.",
+        "setupChange": "Drafted text records the setup it was written for. A change of type or versions makes it out of date and blocks Mark ready until it is redrafted, or reviewed and saved by hand. A type change moves the reference to the type's letter (B/P), updates a default title and replaces house-draft terms. Issuing fixes the setup (confirmed before Mark ready).",
+        "names": "AI-suggested names run in the worker (engine run proposal_names); the preview's names are applied exactly; typed subtitles are kept."
+      },
+      "versions": {
+        "min": 1,
+        "max": 3,
+        "multipleMin": 2,
+        "recommendedRequired": "versions:multiple",
+        "cumulative": true,
+        "namingRule": "Professional names, never forced (user decision 2026-11-24). Use each version name exactly as the manager set it. The engine suggests names from the scope through a preset; every name stays editable. Hard checks only: a name is required, unique within the document and at most 40 characters (a demo switcher shortens names over 20 characters for display only). No word is refused; a name that reads like an internal code (Option 2, tier-1, T1) gets a soft hint. Never invent a price. The internal keys basic/pro/max are never printed as keys.",
+        "namingPresets": {
+          "essential": ["Essential", "Professional", "Enterprise"],
+          "foundation": ["Foundation", "Growth", "Scale"],
+          "launch": ["Launch", "Expand", "Transform"],
+          "outcome": "AI-suggested from each version's scope, for example Connect your tools · Automate operations · Full platform",
+          "basic_pro_max": ["Basic", "Pro", "Max"],
+          "custom": "the manager's own names"
+        },
+        "defaultNamingPreset": "the professional preset suggested for the scope (launch when mostly Build, foundation when mostly Connect/Automate, else essential); never basic_pro_max",
+        "subtitle": "optional, one line (the version tagline)"
+      },
+      "cover": "paper (default) | night",
+      "runningHeader": {
+        "left": "{client} · {project} · Proposal",
+        "right": "{current H1 title}"
+      },
+      "runningFooter": {
+        "left": "{docId} · v{version} · Valid until {validUntil} · {copyType}",
+        "right": "Page {page} of {pages}"
+      },
+      "documentControl": [
+        "docId",
+        "client",
+        "version",
+        "basedOnSpec",
+        "specContentHash",
+        "issued",
+        "validUntil",
+        "preparedBy",
+        "decisionMaker",
+        "copyType",
+        "brandKitVersion"
+      ],
+      "sections": [
+        {
+          "key": "cover",
+          "title": null,
+          "frontMatter": true,
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.cover"
+            ],
+            "allowed": []
+          },
+          "guidance": "Facts strip: Proposal ID, Based on (spec ID + version), Issued, Valid until. NEVER an investment figure, even in a priced copy, so every copy has the same cover."
+        },
+        {
+          "key": "document_control",
+          "title": "Document control",
+          "frontMatter": true,
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.document_control"
+            ],
+            "allowed": []
+          }
+        },
+        {
+          "key": "toc",
+          "title": "Contents",
+          "frontMatter": true,
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.toc"
+            ],
+            "allowed": []
+          }
+        },
+        {
+          "key": "summary",
+          "title": "Summary",
+          "level": 1,
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph",
+              "callout"
+            ],
+            "allowed": []
+          },
+          "depth": {
+            "words": [
+              100,
+              200
+            ]
+          },
+          "guidance": "What we understood (one paragraph), what the options are (one sentence each), which we recommend and why (decision callout). No price words.",
+          "example": "We recommend Connect + Automate. It removes the re-keying and the credit risk you described, and leaves the decision about a new screen until you have used the sync for a month."
+        },
+        {
+          "key": "situation",
+          "title": "Your situation and goals",
+          "level": 1,
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "paragraph"
+            ],
+            "allowed": [
+              "list",
+              "table"
+            ]
+          },
+          "depth": {
+            "words": [
+              120,
+              300
+            ]
+          },
+          "guidance": "Drawn from SRS context/goals. Quote the client at least once with source. Goals with their success measures."
+        },
+        {
+          "key": "approach",
+          "title": "How we would solve it",
+          "level": 1,
+          "required": true,
+          "source": "engine+derived",
+          "blocks": {
+            "required": [
+              "derived.classification_summary",
+              "paragraph"
+            ],
+            "allowed": [
+              "diagram"
+            ]
+          },
+          "guidance": "Keep / Connect / Automate / Build summary across all modules, then a short paragraph on what is deliberately not built."
+        },
+        {
+          "key": "options_at_a_glance",
+          "title": "Options at a glance",
+          "level": 1,
+          "required": true,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.tier_matrix",
+              "callout"
+            ],
+            "allowed": [
+              "paragraph"
+            ]
+          },
+          "guidance": "Matrix using SRS requirement IDs and module names; rows also carry delivery weeks and effort person-days. Recommended column marked with the word 'Recommended'. One decision callout with the reason. No price row."
+        },
+        {
+          "key": "option_detail",
+          "title": "{Option name}",
+          "level": 1,
+          "required": true,
+          "source": "engine+derived",
+          "repeatPerTier": true,
+          "blocks": {
+            "required": [
+              "paragraph",
+              "derived.tier_scope",
+              "derived.milestone_table",
+              "list"
+            ],
+            "allowed": [
+              "assumption",
+              "image",
+              "callout"
+            ]
+          },
+          "guidance": "Per option: outcome in one paragraph; scope by module (derived); 3-6 key stories by ID; 'Not included in this option' list; timeline and milestones (weeks); assumptions that differ from the base; demo link. 'Includes everything in {previous option}, plus...'."
+        },
+        {
+          "key": "data_flow",
+          "title": "How the pieces connect",
+          "level": 1,
+          "required": "if_applicable",
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "table"
+            ],
+            "allowed": [
+              "diagram",
+              "paragraph"
+            ]
+          },
+          "guidance": "House step table: Step | Who or what | What happens. One representative flow, 4-8 steps, real names from the client's world."
+        },
+        {
+          "key": "delivery",
+          "title": "How we deliver",
+          "level": 1,
+          "required": true,
+          "source": "fixed+engine",
+          "blocks": {
+            "required": [
+              "table",
+              "list"
+            ],
+            "allowed": [
+              "paragraph"
+            ]
+          },
+          "guidance": "Stages Understand -> Scope -> Build -> Test -> Introduce -> Support with what the client sees at each; review points; communication cadence; who does the work ('a named lead guides the engagement; our delivery team builds, tests and supports what is agreed'); client responsibilities (access, decision-maker, feedback within N business days)."
+        },
+        {
+          "key": "acceptance_change",
+          "title": "Acceptance and change control",
+          "level": 1,
+          "required": true,
+          "source": "fixed+engine",
+          "blocks": {
+            "required": [
+              "paragraph",
+              "list"
+            ],
+            "allowed": []
+          },
+          "guidance": "Summary of SRS testing/acceptance and change-control sections with section references. No price wording."
+        },
+        {
+          "key": "risks_assumptions",
+          "title": "Risks, assumptions and dependencies",
+          "level": 1,
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "table"
+            ],
+            "allowed": [
+              "risk",
+              "assumption",
+              "paragraph"
+            ]
+          },
+          "guidance": "Only option-specific deltas plus the top 3 shared risks. Refer to the SRS register for the rest."
+        },
+        {
+          "key": "upgrade_path",
+          "title": "What comes later",
+          "level": 1,
+          "required": true,
+          "source": "engine",
+          "blocks": {
+            "required": [
+              "list"
+            ],
+            "allowed": [
+              "paragraph"
+            ]
+          },
+          "guidance": "Deferred items and how a smaller option grows into a larger one without rework. No prices, no 'priced add-on' wording."
+        },
+        {
+          "key": "why_us",
+          "title": "Why us",
+          "level": 1,
+          "required": true,
+          "source": "fixed",
+          "blocks": {
+            "required": [
+              "paragraph",
+              "list"
+            ],
+            "allowed": []
+          },
+          "guidance": "Constant, fact-checked text from COMPANY-PROFILE: operator-led, the four options, 'we would rather lose a project than build something you did not need', relevant portfolio items with any required disclosures (for example, work for a related business or the company's own product). Edit to your company's own fact-checked profile. No unverified metrics."
+        },
+        {
+          "key": "commercial",
+          "title": "Commercial terms",
+          "level": 1,
+          "required": "audience:manager|client_priced",
+          "source": "pricing_module",
+          "blocks": {
+            "required": [
+              "derived.commercial_terms"
+            ],
+            "allowed": []
+          },
+          "guidance": "Rendered only by the pricing module. For every other audience the section does not exist and later sections renumber."
+        },
+        {
+          "key": "next_steps",
+          "title": "Next steps",
+          "level": 1,
+          "required": true,
+          "source": "fixed+engine",
+          "blocks": {
+            "required": [
+              "list"
+            ],
+            "allowed": [
+              "paragraph"
+            ]
+          },
+          "guidance": "Ordered list: choose an option, sign, kickoff session, first access needed. Validity stated once: 'This proposal is valid until {date}.' No deposit wording here."
+        },
+        {
+          "key": "acceptance_signature",
+          "title": "Acceptance",
+          "level": 1,
+          "required": true,
+          "source": "derived+legal_kit",
+          "blocks": {
+            "required": [
+              "derived.signature_block"
+            ],
+            "allowed": [
+              "derived.acknowledgement_record"
+            ]
+          },
+          "guidance": "Option selection (one checkbox per option), two-party signature block, optional e-stamp. Terms follow verbatim from the legal kit."
+        },
+        {
+          "key": "terms",
+          "title": "Terms and conditions",
+          "appendix": "A",
+          "required": "if_applicable",
+          "source": "legal_kit",
+          "pageTemplate": "legal",
+          "blocks": {
+            "required": [],
+            "allowed": []
+          }
+        },
+        {
+          "key": "appendix_requirements",
+          "title": "Requirements by option",
+          "appendix": "B",
+          "required": "versions:multiple",
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "derived.tier_mapping"
+            ],
+            "allowed": []
+          }
+        },
+        {
+          "key": "appendix_glossary",
+          "title": "Glossary",
+          "appendix": "C",
+          "required": false,
+          "source": "derived",
+          "blocks": {
+            "required": [
+              "glossary_term"
+            ],
+            "allowed": []
+          }
+        }
+      ]
+    },
+    "brief": {
+      "title": "Requirements brief",
+      "req": ["PROP-01", "PROP-02", "PROP-04", "PROP-05", "PROP-06", "SPEC-13"],
+      "documentIdPrefix": "DOC-BRF",
+      "numbered": true,
+      "purpose": "The detailed requirements brief a client reviews and signs off. Written from the baselined specification; no sales narrative (no recommendation, no Why us, no persuasion). Issued as a client document like a proposal (same export, share and pricing canary machinery); block ids start with brf-.",
+      "setup": { "defaults": { "versionsMode": "single", "versions": 1, "includePricing": false }, "pricing": "optional, as for proposals; the brief says so in Next steps when pricing is off", "validity": "none: a brief is not an offer", "recommendation": "never" },
+      "versions": { "min": 1, "max": 3, "multipleMin": 2, "recommendedRequired": false, "namingRule": "Same as docTypes.proposal.versions.namingRule: professional names, used exactly as given, never forced." },
+      "runningHeader": { "left": "{client} · {project} · Requirements Brief", "right": "{current H1 title}" },
+      "runningFooter": { "left": "{docId} · v{version} · {state} · {copyType}", "right": "Page {page} of {pages}" },
+      "sections": [
+        { "key": "cover", "title": "Cover", "level": 0, "required": true, "source": "frame", "frontMatter": true },
+        { "key": "document_control", "title": "Document control", "level": 0, "required": true, "source": "frame", "frontMatter": true },
+        { "key": "toc", "title": "Contents", "level": 0, "required": true, "source": "frame", "frontMatter": true },
+        { "key": "purpose", "title": "Purpose of this brief", "level": 1, "required": true, "source": "engine", "guidance": "What the brief covers and why, in one or two short paragraphs. No selling, no recommendation, no price words." },
+        { "key": "background", "title": "Background", "level": 1, "required": "if_applicable", "source": "engine", "guidance": "How the client works today and what must change, from the specification." },
+        { "key": "scope", "title": "Scope", "level": 1, "required": true, "source": "derived", "guidance": "Based-on sentence (spec ID, version, content hash), the areas in scope with their Keep/Connect/Automate/Build approach, and the single version's scope summary." },
+        { "key": "versions_at_a_glance", "title": "Scope at a glance | Options at a glance", "level": 1, "required": true, "source": "derived", "guidance": "Coverage by area per version and delivery weeks. Effort table internal only." },
+        { "key": "version_detail", "title": "Scope options", "level": 1, "required": "versions:multiple", "source": "engine+derived", "guidance": "One H2 per version: subtitle, what it covers, what it leaves out." },
+        { "key": "requirements", "title": "Requirements", "level": 1, "required": true, "source": "derived", "guidance": "Per module: requirement table (ID, requirement, priority, included in) and each user story with its acceptance criteria (Given / when / then). IDs exactly as in the specification." },
+        { "key": "quality_requirements", "title": "Quality requirements", "level": 1, "required": true, "source": "derived", "guidance": "NFRs in scope: target, condition and how it is verified." },
+        { "key": "assumptions", "title": "Assumptions and dependencies", "level": 1, "required": true, "source": "derived+engine" },
+        { "key": "out_of_scope", "title": "Out of scope", "level": 1, "required": true, "source": "derived", "guidance": "The specification's out-of-scope list plus requirements in no version of this brief." },
+        { "key": "timeline", "title": "Timeline", "level": 1, "required": true, "source": "derived+engine", "guidance": "Six delivery stages, the engine's timeline paragraph and weeks per stage per version." },
+        { "key": "change_control", "title": "Change control and acceptance", "level": 1, "required": true, "source": "human", "guidance": "Human-authored. Never generated." },
+        { "key": "commercial", "title": "Commercial terms", "level": 1, "required": "audience:manager|client_priced", "source": "pricing", "guidance": "Only when the setup includes pricing, and only in priced copies." },
+        { "key": "next_steps", "title": "Next steps", "level": 1, "required": true, "source": "fixed" },
+        { "key": "acceptance_signature", "title": "Sign-off", "level": 1, "required": true, "source": "frame", "guidance": "Option selected row only with multiple versions." },
+        { "key": "terms", "title": "Appendix A. Terms", "level": 1, "required": "if_applicable", "source": "legal_kit" },
+        { "key": "appendix_requirements", "title": "Appendix B. Requirements by option", "level": 1, "required": "versions:multiple", "source": "derived" }
+      ]
+    }
+  },
+  "lint": {
+    "voiceBannedPhrases": [
+      "seamless",
+      "seamlessly",
+      "cutting-edge",
+      "state-of-the-art",
+      "world-class",
+      "elite",
+      "revolutionize",
+      "revolutionise",
+      "game-changer",
+      "game-changing",
+      "next-generation",
+      "unlock",
+      "supercharge",
+      "effortless",
+      "beautifully simple",
+      "no-compromise",
+      "robust rather than aspirational",
+      "AI-powered",
+      "AI-accelerated",
+      "zero downtime",
+      "zero architectural changes",
+      "guarantee",
+      "guaranteed",
+      "ROI",
+      "10x",
+      "3x",
+      "digital workforce",
+      "digital foundation",
+      "best-in-class",
+      "leverage",
+      "synergy",
+      "intelligent",
+      "smart"
+    ],
+    "vagueTerms": [
+      "fast",
+      "quick",
+      "easy",
+      "simple",
+      "intuitive",
+      "user-friendly",
+      "flexible",
+      "scalable",
+      "secure",
+      "modern",
+      "as needed",
+      "if necessary",
+      "etc.",
+      "and/or",
+      "TBD",
+      "some",
+      "many",
+      "several",
+      "support",
+      "handle",
+      "optimize",
+      "minimal"
+    ],
+    "commercialLexicon": {
+      "$comment": "Flag in any block outside derived.commercial_terms. Hits are reviewed, not auto-failed, because domain examples may contain client money (e.g. a PKR 4,650 bill in a use case). The hard check is the PROP-04 canary: exact pricing-store values must never appear outside the pricing module's output.",
+      "patterns": [
+        {
+          "pattern": "\\b(investment|fee|fees|deposit|retainer|down ?payment|instal?ments?|payment (schedule|terms|structure|milestone)|milestone payment|final payment|invoice (issues|is issued|due)|due within \\d+ (business )?days)\\b",
+          "flags": "giu"
+        },
+        {
+          "pattern": "\\b(price|prices|pricing|priced|quote|quoted|cost|costs|budget|rate|rates)\\b(?=[^.]{0,40}\\b(project|engagement|module|add-?on|option|tier|support|incident|hour|month|per)\\b)",
+          "flags": "giu"
+        },
+        {
+          "pattern": "\\b(fixed[- ]price|at no (additional|extra) (charge|cost)|free of charge|complimentary|days free|no recurring (licen[cs]e )?fees?|non-refundable)\\b",
+          "flags": "giu"
+        },
+        {
+          "pattern": "\\b(penalty|penalties|deduction|liquidated damages|late payment)\\b",
+          "flags": "giu"
+        },
+        {
+          "pattern": "(?:[$€£₨]|\\b(?:USD|PKR|EUR|GBP|Rs\\.?)\\s?)\\d[\\d,]*(?:\\.\\d+)?(?:\\s?(?:k|K|m|M))?",
+          "flags": "gu"
+        },
+        {
+          "pattern": "\\b\\d{1,3}\\s?%\\s?(due|of (the )?total|deposit|upfront|on signing)\\b",
+          "flags": "gu"
+        }
+      ]
+    }
+  }
+}

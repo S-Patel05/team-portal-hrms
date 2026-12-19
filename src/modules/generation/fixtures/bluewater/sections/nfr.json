@@ -1,0 +1,149 @@
+{
+  "sectionKey": "nfr",
+  "classification": "none",
+  "paragraphs": [],
+  "bullets": [],
+  "tables": [],
+  "diagrams": [],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [
+    {
+      "anchor": "",
+      "localId": "NF-N1",
+      "title": "Job sheets work without signal",
+      "category": "reliability",
+      "statement": "Technicians can open assigned jobs and record time, parts, notes and photos with no network connection.",
+      "metric": "Share of job sheet actions available offline; time to send queued entries",
+      "threshold": "100% of actions offline; queued entries sent within 60 seconds of signal returning",
+      "condition": "Phone in airplane mode for up to 8 hours with up to 10 jobs and 60 photos queued",
+      "method": "Scripted UAT on one iPhone and one Android phone in airplane mode, 3 runs",
+      "priority": "must",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A004",
+        "quote": "Half the marinas have no signal on the dock.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "localId": "NF-N2",
+      "title": "Job board load time",
+      "category": "performance",
+      "statement": "The job board opens quickly for the office.",
+      "metric": "Time until the job board is usable (p95)",
+      "threshold": "2 seconds or less",
+      "condition": "5,000 jobs stored, 150 open, office broadband",
+      "method": "Automated browser test in UAT, 50 loads",
+      "priority": "should",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Typical responsiveness target for a daily office screen."
+      }
+    },
+    {
+      "anchor": "",
+      "localId": "NF-N3",
+      "title": "Availability in working hours",
+      "category": "availability",
+      "statement": "The platform is available to office users and for technician sync.",
+      "metric": "Monthly availability between 6:00 and 20:00 Eastern Time",
+      "threshold": "99.5% or higher",
+      "condition": "Excluding announced maintenance outside those hours",
+      "method": "External uptime monitor, monthly report",
+      "priority": "should",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Business-hours availability target for a small operations team."
+      }
+    },
+    {
+      "anchor": "",
+      "localId": "NF-N4",
+      "title": "Supported phones",
+      "category": "other",
+      "statement": "The technician app runs on technicians' own phones.",
+      "metric": "Supported operating systems",
+      "threshold": "iOS 17 or later and Android 12 or later",
+      "condition": "Personal phones, current and previous major OS version",
+      "method": "UAT on at least two iPhone and two Android models",
+      "priority": "must",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "E016",
+        "quote": "They all use their own phones, iPhone and Andriod, so it has to work on both.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "localId": "NF-N5",
+      "title": "No location tracking",
+      "category": "privacy",
+      "statement": "The technician app records when a technician checks in to a job but not where the phone is.",
+      "metric": "Location permissions requested by the app",
+      "threshold": "0",
+      "condition": "Both iOS and Android builds",
+      "method": "Review of app permissions on a test phone and in the store listings",
+      "priority": "must",
+      "provenance": {
+        "kind": "client_stated",
+        "evidenceId": "A002",
+        "quote": "No live GPS tracking, the guys would hate that.",
+        "note": ""
+      }
+    },
+    {
+      "anchor": "",
+      "localId": "NF-N6",
+      "title": "Photo retention",
+      "category": "compliance",
+      "statement": "Job photos are kept for later questions from owners or the insurer.",
+      "metric": "Retention period of job photos after the job is closed",
+      "threshold": "7 years",
+      "condition": "All job photos",
+      "method": "Retention job test with back-dated photos",
+      "priority": "should",
+      "provenance": {
+        "kind": "assumption",
+        "evidenceId": "",
+        "quote": "",
+        "note": "Default retention until Bluewater confirms."
+      }
+    },
+    {
+      "anchor": "",
+      "localId": "NF-N7",
+      "title": "Accessible office screens",
+      "category": "accessibility",
+      "statement": "Office screens can be used with a keyboard and a screen reader.",
+      "metric": "WCAG 2.2 conformance of office screens",
+      "threshold": "Level AA, 0 critical issues",
+      "condition": "Job board, vessel registry and due-soon list",
+      "method": "Automated axe scan plus a manual keyboard pass before go-live",
+      "priority": "should",
+      "provenance": {
+        "kind": "standard_practice",
+        "evidenceId": "",
+        "quote": "",
+        "note": "WCAG 2.2 AA is the accepted accessibility baseline for business web apps."
+      }
+    }
+  ],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}

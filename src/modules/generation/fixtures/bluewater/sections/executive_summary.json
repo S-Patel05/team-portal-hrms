@@ -1,0 +1,38 @@
+{
+  "sectionKey": "executive_summary",
+  "classification": "none",
+  "paragraphs": [
+    {
+      "anchor": "",
+      "text": "Bluewater Yacht Services looks after about 60 managed yachts and walk-in repair work with 14 technicians. Every job is written into a Google Sheet, technicians record their work on paper job sheets, and the office admin re-types each sheet into QuickBooks Online. Invoices go out one to two weeks after the work, and the Excel fleet list that should trigger scheduled services is not checked in time.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "This specification describes one platform that removes the re-typing and the missed services without replacing what works. QuickBooks Online stays the accounting system and ADP stays the payroll provider. The company builds what is missing: a vessel registry, a job board for the office, and a job sheet on technicians' phones that works without signal. Closed jobs become draft invoices in QuickBooks Online, due services are raised automatically for the operations manager to confirm, and owners receive start and finish emails with photos.",
+      "tone": "plain"
+    },
+    {
+      "anchor": "",
+      "text": "What this document is not: it does not set prices, payment terms or legal terms, and it is not a contract. Those are in the signed agreement.",
+      "tone": "note"
+    }
+  ],
+  "bullets": [],
+  "tables": [],
+  "diagrams": [],
+  "requirements": [],
+  "stories": [],
+  "nfrs": [],
+  "useCases": [],
+  "edgeCases": [],
+  "acceptance": {
+    "milestone": "",
+    "conditions": []
+  },
+  "glossary": [],
+  "assumptions": [],
+  "risks": [],
+  "openQuestions": [],
+  "outOfScope": []
+}
